@@ -163,7 +163,7 @@ final class ContentDecodingTests: XCTestCase {
             "district": "Wuchang",
             "tags": ["history"],
             "coordinate": {
-                "id": "coord-1",
+                "id": "550E8400-E29B-41D4-A716-446655440000",
                 "latitude": 30.5613,
                 "longitude": 114.4122
             },
