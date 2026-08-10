@@ -1,0 +1,135 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master, develop]
+  pull_request:
+    branches: [main, master]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-test:
+    name: Build & Test (SPM)
+    runs-on: macos-15
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Select latest Xcode
+        run: |
+          ls /Applications/ | grep -i xcode | sort -V | tail -1 | while read xcode; do
+            sudo xcode-select -s "/Applications/$xcode/Contents/Developer"
+          done
+          xcodebuild -version
+
+      - name: Remove Xcode project (use SPM only)
+        run: rm -rf RealWuhan.xcodeproj
+
+      - name: Resolve simulator destination
+        id: sim
+        run: |
+          DEST=$(xcrun simctl list devices available -j | python3 -c "
+          import json, sys
+          data = json.load(sys.stdin)
+          best = None
+          for runtime, devices in data['devices'].items():
+              if 'iOS' in runtime:
+                  for d in devices:
+                      if d['isAvailable']:
+                          ver = runtime.split('.')[-1]
+                          if best is None or ver > best[0]:
+                              best = (ver, d['udid'])
+          if best:
+              print(f'platform=iOS Simulator,id={best[1]}')
+          else:
+              print('ERROR', file=sys.stderr)
+              sys.exit(1)
+          ")
+          echo "destination=$DEST" >> $GITHUB_OUTPUT
+          echo "Using: $DEST"
+
+      - name: Build & test via Swift Package Manager
+        run: |
+          set -o pipefail
+          xcodebuild test \
+            -scheme RealWuhan \
+            -destination "${{ steps.sim.outputs.destination }}" \
+            -derivedDataPath ./DerivedData \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            DEVELOPMENT_TEAM="" \
+            2>&1 | xcpretty --report html --output test-results.html
+
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results
+          path: test-results.html
+          if-no-files-found: ignore
+          retention-days: 14
+
+  build-xcodeproj:
+    name: Build via xcodegen (Release config)
+    runs-on: macos-15
+    timeout-minutes: 30
+    needs: build-and-test
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Select latest Xcode
+        run: |
+          ls /Applications/ | grep -i xcode | sort -V | tail -1 | while read xcode; do
+            sudo xcode-select -s "/Applications/$xcode/Contents/Developer"
+          done
+          xcodebuild -version
+
+      - name: Install xcodegen
+        run: brew install xcodegen
+
+      - name: Remove Package.swift and stale project
+        run: |
+          rm -f Package.swift
+          rm -rf RealWuhan.xcodeproj
+
+      - name: Generate Xcode project
+        run: xcodegen generate
+
+      - name: Resolve simulator destination
+        id: sim
+        run: |
+          DEST=$(xcrun simctl list devices available -j | python3 -c "
+          import json, sys
+          data = json.load(sys.stdin)
+          for runtime, devices in data['devices'].items():
+              if 'iOS' in runtime:
+                  for d in devices:
+                      if d['isAvailable']:
+                          print(f'platform=iOS Simulator,id={d[\"udid\"]}')
+                          sys.exit(0)
+          sys.exit(1)
+          ")
+          echo "destination=$DEST" >> $GITHUB_OUTPUT
+
+      - name: Build Release
+        run: |
+          set -o pipefail
+          xcodebuild build \
+            -project RealWuhan.xcodeproj \
+            -scheme RealWuhan \
+            -destination "${{ steps.sim.outputs.destination }}" \
+            -configuration Release \
+            -derivedDataPath ./DerivedData \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            DEVELOPMENT_TEAM="" \
+            2>&1 | xcpretty

@@ -1,0 +1,184 @@
+{
+  "contentVersion": "20260808",
+  "items": [
+    {
+      "id": "place-hubei-museum",
+      "name": "Hubei Provincial Museum",
+      "category": "museum",
+      "district": "Wuchang",
+      "tags": [
+        "history",
+        "culture"
+      ],
+      "coordinate": {
+        "id": "82c165db-92d0-4415-9b0d-5f02fa6b4f6f",
+        "latitude": 30.5613,
+        "longitude": 114.4122
+      },
+      "address": "156 Donghu Rd, Wuchang District, Wuhan",
+      "hours": "Tue-Sun 09:00-17:00",
+      "paymentMethods": [
+        "Mobile pay",
+        "Card",
+        "Cash"
+      ],
+      "englishFriendly": true,
+      "localTips": "Bring passport/ID and arrive early for the bell exhibit.",
+      "updatedAt": "2026-08-08T04:22:09.815Z",
+      "cityId": "wuhan",
+      "media": {
+        "id": "5bc48ef3-a3c4-4f41-af44-af03b242fa94",
+        "coverImage": null
+      }
+    },
+    {
+      "id": "place-east-lake",
+      "name": "East Lake",
+      "category": "park",
+      "district": "Hongshan",
+      "tags": [
+        "nature",
+        "cycling"
+      ],
+      "coordinate": {
+        "id": "3db49163-823d-46ec-946d-a22bb460a732",
+        "latitude": 30.5488,
+        "longitude": 114.4121
+      },
+      "address": "East Lake Scenic Area, Hongshan District, Wuhan",
+      "hours": "Open 24 hours",
+      "paymentMethods": [
+        "Card",
+        "Cash"
+      ],
+      "englishFriendly": true,
+      "localTips": "Use the cycling path near Luojiashan entrance.",
+      "updatedAt": "2026-08-08T04:22:09.815Z",
+      "cityId": "wuhan",
+      "media": {
+        "id": "8e64381a-eb00-4f56-b4ed-9e7b578c786c",
+        "coverImage": null
+      }
+    },
+    {
+      "id": "place-yellow-crane-tower",
+      "name": "Yellow Crane Tower",
+      "category": "landmark",
+      "district": "Wuchang",
+      "tags": [
+        "history",
+        "viewpoint"
+      ],
+      "coordinate": {
+        "id": "50ac9092-89c8-491a-a6f8-6b457f7c8c4f",
+        "latitude": 30.5495,
+        "longitude": 114.3025
+      },
+      "address": "1 Snake Hill Rd, Wuchang District, Wuhan",
+      "hours": "08:30-17:00",
+      "paymentMethods": [
+        "Card",
+        "Mobile pay"
+      ],
+      "englishFriendly": true,
+      "localTips": "Buy tickets early and go at sunset for skyline views.",
+      "updatedAt": "2026-08-08T04:22:09.815Z",
+      "cityId": "wuhan",
+      "media": {
+        "id": "477c987f-abe3-4395-a2d0-57fa9e376fe3",
+        "coverImage": null
+      }
+    },
+    {
+      "id": "place-jianghan-road",
+      "name": "Jianghan Road and Bund",
+      "category": "neighborhood",
+      "district": "Jianghan",
+      "tags": [
+        "shopping",
+        "food",
+        "walking"
+      ],
+      "coordinate": {
+        "id": "952ccc81-1e7b-4058-afbd-70734c2b6e2f",
+        "latitude": 30.5807,
+        "longitude": 114.2829
+      },
+      "address": "Jianghan Road Pedestrian Street, Jianghan District, Wuhan",
+      "hours": "Open 24 hours",
+      "paymentMethods": [
+        "Cash",
+        "Card",
+        "Mobile pay"
+      ],
+      "englishFriendly": true,
+      "localTips": "Morning and evenings are quieter than midday.",
+      "updatedAt": "2026-08-08T04:22:09.815Z",
+      "cityId": "wuhan",
+      "media": {
+        "id": "22b6a170-6982-4c06-bde3-ddfc49ba8a41",
+        "coverImage": null
+      }
+    },
+    {
+      "id": "place-wuhan-museum",
+      "name": "Wuhan Museum",
+      "category": "museum",
+      "district": "Qiaokou",
+      "tags": [
+        "history",
+        "culture"
+      ],
+      "coordinate": {
+        "id": "02b6a130-61d4-4094-8c4b-038c3d03e433",
+        "latitude": 30.5818,
+        "longitude": 114.2673
+      },
+      "address": "188 Qiaokou Rd, Qiaokou District, Wuhan",
+      "hours": "Tue-Sun 09:00-17:00",
+      "paymentMethods": [
+        "Card",
+        "Cash"
+      ],
+      "englishFriendly": true,
+      "localTips": "Use this as a quick overview of Hubei history before the provincial museum.",
+      "updatedAt": "2026-08-08T04:22:09.815Z",
+      "cityId": "wuhan",
+      "media": {
+        "id": "cffb605a-f0ff-4d44-8f6b-e3f072d20c67",
+        "coverImage": null
+      }
+    },
+    {
+      "id": "place-wuhan-marco-polo-hotel",
+      "name": "Wuhan Marco Polo",
+      "category": "hotel",
+      "district": "Jianghan",
+      "tags": [
+        "hotel",
+        "river-view",
+        "bund"
+      ],
+      "coordinate": {
+        "id": "6789eba4-95e7-4a0a-a6f2-032bcfa8e9c5",
+        "latitude": 30.5914,
+        "longitude": 114.2891
+      },
+      "address": "5 Wuhan Bund, Jianghan District, Wuhan",
+      "hours": "Check-in 14:00, check-out 12:00",
+      "paymentMethods": [
+        "Mobile pay",
+        "Card",
+        "Cash"
+      ],
+      "englishFriendly": true,
+      "localTips": "Ask for a Yangtze-facing room for the Bund skyline view at dusk.",
+      "updatedAt": "2026-08-08T04:22:09.815Z",
+      "cityId": "wuhan",
+      "media": {
+        "id": "e6a79988-8fc8-4b25-9106-973a2ece5f32",
+        "coverImage": null
+      }
+    }
+  ]
+}

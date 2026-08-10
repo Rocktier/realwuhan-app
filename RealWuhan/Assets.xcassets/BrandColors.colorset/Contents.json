@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>colors</key>
+	<array>
+			<dict>
+				<key>color</key>
+				<dict>
+					<key>color-space</key>
+					<string>srgb</string>
+					<key>components</key>
+					<dict>
+						<key>alpha</key>
+						<string>1</string>
+						<key>blue</key>
+						<string>0.74</string>
+						<key>green</key>
+						<string>0.40</string>
+						<key>red</key>
+						<string>0.18</string>
+					</dict>
+				</dict>
+				<key>idiom</key>
+				<string>universal</string>
+		</dict>
+	</array>
+	<key>info</key>
+	<dict>
+		<key>author</key>
+		<string>xcode</string>
+		<key>version</key>
+		<integer>1</integer>
+	</dict>
+</dict>
+</plist>

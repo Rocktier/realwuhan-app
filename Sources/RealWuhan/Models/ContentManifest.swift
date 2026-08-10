@@ -1,0 +1,164 @@
+import Foundation
+
+struct ContentManifest: Codable, Identifiable, Equatable {
+    let id: String
+    let appVersion: String
+    let contentVersion: String
+    let generatedAt: Date
+    let cities: [CityPackageSummary]
+    let latestArticles: [ArticleSummary]
+}
+
+struct CityPackageSummary: Codable, Identifiable, Equatable {
+    let id: String
+    let cityName: String
+    let version: String
+    let sizeMB: Int
+    let required: Bool
+    let downloadURL: URL
+    let checksum: String?
+    let changelog: [String]
+}
+
+struct ArticleSummary: Codable, Identifiable, Equatable {
+    let id: String
+    let slug: String
+    let title: String
+    let summary: String
+    let publishedAt: Date
+    let updatedAt: Date
+    let tags: [String]
+    let offlineCapable: Bool
+    let contentURL: URL?
+    let canonicalURL: String?
+    let website: String?
+    let cityIds: [String]
+    let bodyBlocks: [BodyBlock]?
+
+    init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.id = try container.decode(String.self, forKey: .id)
+        self.slug = try container.decode(String.self, forKey: .slug)
+        self.title = Self.cleanTitle(try container.decode(String.self, forKey: .title))
+        self.summary = Self.cleanSummary(try container.decode(String.self, forKey: .summary))
+        self.publishedAt = try container.decode(Date.self, forKey: .publishedAt)
+        self.updatedAt = try container.decode(Date.self, forKey: .updatedAt)
+        self.tags = try container.decodeIfPresent([String].self, forKey: .tags) ?? []
+        self.offlineCapable = try container.decodeIfPresent(Bool.self, forKey: .offlineCapable) ?? true
+        self.contentURL = try container.decodeIfPresent(URL.self, forKey: .contentURL)
+        self.canonicalURL = try container.decodeIfPresent(String.self, forKey: .canonicalURL)
+        self.website = try container.decodeIfPresent(String.self, forKey: .website)
+        self.cityIds = try container.decodeIfPresent([String].self, forKey: .cityIds) ?? []
+        self.bodyBlocks = try container.decodeIfPresent([BodyBlock].self, forKey: .bodyBlocks)
+    }
+
+    /// Removes description text that was accidentally merged into the title by the frontmatter parser.
+    private static func cleanTitle(_ raw: String) -> String {
+        var title = raw
+        // Pattern: "Title"\ndescription: "..." — strip from the first quote+newline or \ndescription: onwards
+        if let range = title.range(of: "\"\\ndescription:") {
+            title = String(title[..<range.lowerBound])
+        }
+        if let range = title.range(of: "\ndescription:") {
+            title = String(title[..<range.lowerBound])
+        }
+        // Remove trailing quote
+        title = title.trimmingCharacters(in: .whitespacesAndNewlines)
+        if title.hasSuffix("\"") {
+            title = String(title.dropLast())
+        }
+        return title.trimmingCharacters(in: .whitespacesAndNewlines)
+    }
+
+    /// Strips markdown heading markers and cleans up summary text for display.
+    private static func cleanSummary(_ raw: String) -> String {
+        var summary = raw
+        // Remove markdown headers like ## or ###
+        summary = summary.replacingOccurrences(of: "^#{1,6}\\s*", with: "", options: .regularExpression)
+        // Remove markdown bold/italic markers
+        summary = summary.replacingOccurrences(of: "\\*{1,2}([^*]+)\\*{1,2}", with: "$1", options: .regularExpression)
+        // Collapse whitespace
+        summary = summary.replacingOccurrences(of: "\\s+", with: " ", options: .regularExpression)
+        return summary.trimmingCharacters(in: .whitespacesAndNewlines)
+    }
+}
+
+typealias Article = ArticleSummary
+
+struct BodyBlock: Codable, Identifiable, Equatable {
+    var id: String { _id ?? UUID().uuidString }
+    private let _id: String?
+    let type: String
+    let value: String?
+    let imageID: String?
+    let caption: String?
+    let annotationSetID: String?
+
+    enum CodingKeys: String, CodingKey {
+        case _id = "id"
+        case type, value, imageID, caption, annotationSetID
+    }
+
+    init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        self._id = try container.decodeIfPresent(String.self, forKey: ._id)
+        self.type = try container.decodeIfPresent(String.self, forKey: .type) ?? "text"
+        self.value = try container.decodeIfPresent(String.self, forKey: .value)
+        self.imageID = try container.decodeIfPresent(String.self, forKey: .imageID)
+        self.caption = try container.decodeIfPresent(String.self, forKey: .caption)
+        self.annotationSetID = try container.decodeIfPresent(String.self, forKey: .annotationSetID)
+    }
+
+    init(id: String? = nil, type: String, value: String?, imageID: String? = nil, caption: String? = nil, annotationSetID: String? = nil) {
+        self._id = id
+        self.type = type
+        self.value = value
+        self.imageID = imageID
+        self.caption = caption
+        self.annotationSetID = annotationSetID
+    }
+}
+
+struct Place: Codable, Identifiable, Equatable, Hashable {
+    let id: String
+    let name: String
+    let category: String
+    let district: String
+    let tags: [String]
+    let coordinate: Coordinate?
+    let address: String
+    let hours: String?
+    let paymentMethods: [String]
+    let englishFriendly: Bool?
+    let localTips: String?
+    let updatedAt: Date
+    let cityId: String
+    let media: PlaceMedia?
+}
+
+struct PlaceMedia: Codable, Identifiable, Equatable, Hashable {
+    let id: String
+    let coverImage: String?
+}
+
+struct Coordinate: Codable, Identifiable, Equatable, Hashable {
+    let id: UUID
+    let latitude: Double
+    let longitude: Double
+}
+
+struct Tip: Codable, Identifiable, Equatable {
+    let id: String
+    let category: String
+    let title: String
+    let body: String
+    let priority: String
+    let offlineCapable: Bool
+    let updatedAt: Date
+    let cityIds: [String]
+}
+
+struct ContentListWrapper<T: Codable>: Codable {
+    let contentVersion: String
+    let items: [T]
+}

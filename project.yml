@@ -1,0 +1,56 @@
+name: RealWuhan
+options:
+  bundleIdPrefix: app.realwuhan
+  deploymentTarget:
+    iOS: "17.0"
+  xcodeVersion: "16.0"
+  generateEmptyDirectories: false
+configs:
+  Debug: debug
+  Release: release
+settings:
+  base:
+    PRODUCT_BUNDLE_IDENTIFIER: app.realwuhan.offline
+    PRODUCT_NAME: RealWuhan
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    DEVELOPMENT_ASSET_PATHS: RealWuhan
+    GENERATE_INFOPLIST_FILE: "NO"
+    INFOPLIST_FILE: RealWuhan/Info.plist
+    SWIFT_VERSION: "6.0"
+    TARGETED_DEVICE_FAMILY: "1,2"
+    SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD: "NO"
+    ENABLE_PREVIEWS: "YES"
+    ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES: "YES"
+    CODE_SIGN_STYLE: Automatic
+    CODE_SIGN_IDENTITY: "Apple Development"
+    DEVELOPMENT_TEAM: 2N5G2W4ZY5
+targets:
+  RealWuhan:
+    type: application
+    platform: iOS
+    sources:
+      - Sources/RealWuhan
+      - RealWuhan/Info.plist
+      - content
+    info:
+      path: RealWuhan/Info.plist
+    settings:
+      base:
+        INFOPLIST_KEY_UILaunchScreen_Generation: "NO"
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: "NO"
+    scheme:
+      shared: true
+      testTargets:
+        - RealWuhanTests
+
+  RealWuhanTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - Tests/RealWuhanTests
+    dependencies:
+      - target: RealWuhan
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: "YES"
