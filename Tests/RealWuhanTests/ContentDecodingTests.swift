@@ -178,8 +178,8 @@ final class ContentDecodingTests: XCTestCase {
 
         let place = try decoder.decode(Place.self, from: json)
         XCTAssertEqual(place.name, "Test Museum")
-        XCTAssertEqual(place.coordinate?.latitude, 30.5613, accuracy: 0.0001)
-        XCTAssertEqual(place.coordinate?.longitude, 114.4122, accuracy: 0.0001)
+        XCTAssertEqual(place.coordinate?.latitude ?? 0, 30.5613, accuracy: 0.0001)
+        XCTAssertEqual(place.coordinate?.longitude ?? 0, 114.4122, accuracy: 0.0001)
         XCTAssertTrue(place.englishFriendly == true)
     }
 }
