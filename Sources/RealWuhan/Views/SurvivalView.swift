@@ -121,14 +121,7 @@ struct SurvivalView: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(DesignSystem.Space.lg)
-        .background(
-            RoundedRectangle(cornerRadius: DesignSystem.Radius.lg, style: .continuous)
-                .fill(DesignSystem.card)
-                .overlay(
-                    RoundedRectangle(cornerRadius: DesignSystem.Radius.lg, style: .continuous)
-                        .stroke(DesignSystem.divider, lineWidth: 0.5)
-                )
-        )
+        .cardSurface()
     }
 
     /// Renders tip body text with tappable phone numbers for emergency calls.
@@ -251,14 +244,7 @@ struct SurvivalView: View {
             }
         }
         .padding(DesignSystem.Space.lg)
-        .background(
-            RoundedRectangle(cornerRadius: DesignSystem.Radius.lg, style: .continuous)
-                .fill(DesignSystem.card)
-                .overlay(
-                    RoundedRectangle(cornerRadius: DesignSystem.Radius.lg, style: .continuous)
-                        .stroke(DesignSystem.divider, lineWidth: 0.5)
-                )
-        )
+        .cardSurface()
     }
 
     private var emptyState: some View {

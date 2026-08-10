@@ -1,7 +1,6 @@
 import Network
 import SwiftUI
 
-@available(iOS 13.0, macOS 10.14, *)
 @MainActor
 final class NetworkMonitor: ObservableObject {
     static let shared = NetworkMonitor()

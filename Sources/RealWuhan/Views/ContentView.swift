@@ -3,7 +3,6 @@ import SwiftUI
 struct ContentView: View {
     @State private var selection: Tab = .home
     @StateObject private var networkMonitor = NetworkMonitor.shared
-    @Environment(\.scenePhase) private var scenePhase
 
     enum Tab: Hashable {
         case home, stories, places, survival, settings
@@ -34,14 +33,6 @@ struct ContentView: View {
         .tint(DesignSystem.accent)
         .onChange(of: selection) { _, _ in
             haptics(.light)
-        }
-        .onAppear {
-            ContentClient.bootstrapOfflineCacheOnce()
-        }
-        .onChange(of: scenePhase) { _, phase in
-            if phase == .active {
-                ContentClient.bootstrapOfflineCacheOnce()
-            }
         }
     }
 

@@ -104,70 +104,6 @@ public struct DesignSystem {
         public static let pill = CGFloat(999)
     }
 
-    // MARK: - Status
-
-    public struct StatusViewModel: Identifiable {
-        public let id = UUID()
-        public let isOnline: Bool
-        public let isLoading: Bool
-        public let refreshDate: Date?
-        public let onlineMessage: String
-        public let offlineMessage: String
-
-        public init(isOnline: Bool, isLoading: Bool, refreshDate: Date?, onlineMessage: String = "Live updates ready", offlineMessage: String = "Bundled data available") {
-            self.isOnline = isOnline
-            self.isLoading = isLoading
-            self.refreshDate = refreshDate
-            self.onlineMessage = onlineMessage
-            self.offlineMessage = offlineMessage
-        }
-    }
-
-    @MainActor
-    public struct StatusPill: View {
-        let title: String
-        let message: String
-        var isActive: Bool = false
-
-        public init(title: String, message: String, isActive: Bool = false) {
-            self.title = title
-            self.message = message
-            self.isActive = isActive
-        }
-
-        public var body: some View {
-            HStack(spacing: Space.sm) {
-                Circle()
-                    .fill(isActive ? warmGreen : inkFaint)
-                    .frame(width: 7, height: 7)
-                VStack(alignment: .leading, spacing: 1) {
-                    Text(title)
-                        .font(Typeface.caption.weight(.semibold))
-                        .foregroundStyle(textPrimary)
-                    Text(message)
-                        .font(Typeface.caption2)
-                        .foregroundStyle(textSecondary)
-                }
-                Spacer(minLength: 0)
-            }
-            .padding(.vertical, 10)
-            .padding(.horizontal, Space.md)
-            .background(
-                RoundedRectangle(cornerRadius: Radius.md, style: .continuous)
-                    .fill(card)
-                    .overlay(
-                        RoundedRectangle(cornerRadius: Radius.md, style: .continuous)
-                            .stroke(divider, lineWidth: 0.5)
-                    )
-            )
-        }
-    }
-
-    @MainActor
-    public static func statusPill(title: String, message: String, isActive: Bool) -> some View {
-        StatusPill(title: title, message: message, isActive: isActive)
-    }
-
     // MARK: - Section primitives
 
     public static func sectionLabel(_ text: String) -> some View {
@@ -177,50 +113,6 @@ public struct DesignSystem {
             .foregroundStyle(textSecondary)
             .padding(.top, Space.md)
             .padding(.bottom, Space.xs)
-    }
-
-    public static func sectionDivider() -> some View {
-        Divider()
-            .overlay(divider)
-            .padding(.leading, Space.md)
-    }
-
-    // MARK: - Info rows
-
-    public struct InfoRow: View {
-        let title: String
-        let value: String
-        var isPrimary: Bool = false
-        var icon: Image? = nil
-
-        public init(title: String, value: String, isPrimary: Bool = false, icon: Image? = nil) {
-            self.title = title
-            self.value = value
-            self.isPrimary = isPrimary
-            self.icon = icon
-        }
-
-        public var body: some View {
-            HStack(spacing: Space.sm) {
-                if let icon {
-                    icon
-                        .font(.subheadline)
-                        .foregroundStyle(isPrimary ? accent : textSecondary)
-                        .frame(width: 24, alignment: .center)
-                }
-                Text(title)
-                    .font(Typeface.subheadline)
-                    .foregroundStyle(textPrimary)
-                Spacer()
-                Text(value)
-                    .font(Typeface.subheadline)
-                    .foregroundStyle(isPrimary ? accent : textSecondary)
-                    .fontWeight(isPrimary ? .medium : .regular)
-                    .lineLimit(1)
-            }
-            .padding(.vertical, 12)
-            .padding(.horizontal, Space.md)
-        }
     }
 }
 
@@ -243,8 +135,16 @@ extension View {
         opacity(disabled ? 0.4 : 1)
     }
 
-    public func dsSurfaceCard<C: View>(@ViewBuilder _ content: () -> C) -> some View {
-        modifier(SurfaceCardContent(content: content()))
+    /// Shared card background — eliminates repeated RoundedRectangle+fill+stroke across views.
+    public func cardSurface(cornerRadius: CGFloat = DesignSystem.Radius.lg) -> some View {
+        background(
+            RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
+                .fill(DesignSystem.card)
+                .overlay(
+                    RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
+                        .stroke(DesignSystem.divider, lineWidth: 0.5)
+                )
+        )
     }
 }
 
@@ -259,22 +159,6 @@ struct ModernListBackground: ViewModifier {
 }
 
 struct CardListCell: ViewModifier {
-    func body(content: Content) -> some View {
-        content
-            .padding(DesignSystem.Space.md)
-            .background(
-                RoundedRectangle(cornerRadius: DesignSystem.Radius.lg, style: .continuous)
-                    .fill(DesignSystem.card)
-                    .overlay(
-                        RoundedRectangle(cornerRadius: DesignSystem.Radius.lg, style: .continuous)
-                            .stroke(DesignSystem.divider, lineWidth: 0.5)
-                    )
-            )
-    }
-}
-
-struct SurfaceCardContent<C: View>: ViewModifier {
-    let content: C
     func body(content: Content) -> some View {
         content
             .padding(DesignSystem.Space.md)

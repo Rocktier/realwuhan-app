@@ -201,14 +201,7 @@ struct PlacesView: View {
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(DesignSystem.Space.lg)
-            .background(
-                RoundedRectangle(cornerRadius: DesignSystem.Radius.lg, style: .continuous)
-                    .fill(DesignSystem.card)
-                    .overlay(
-                        RoundedRectangle(cornerRadius: DesignSystem.Radius.lg, style: .continuous)
-                            .stroke(DesignSystem.divider, lineWidth: 0.5)
-                    )
-            )
+            .cardSurface()
         }
         .buttonStyle(.plain)
         .navigationDestination(item: $selectedPlace) { placeDetail($0) }
@@ -218,7 +211,7 @@ struct PlacesView: View {
 
     @ViewBuilder
     private func paymentBadges(_ methods: [String]) -> some View {
-        FlexibleHStack(spacing: DesignSystem.Space.xs) {
+        FlowLayout(spacing: DesignSystem.Space.xs) {
             ForEach(methods, id: \.self) { method in
                 Text(method)
                     .font(DesignSystem.Typeface.caption2.weight(.medium))
@@ -362,14 +355,7 @@ struct PlacesView: View {
             .tint(DesignSystem.accent)
         }
         .padding(DesignSystem.Space.lg)
-        .background(
-            RoundedRectangle(cornerRadius: DesignSystem.Radius.lg, style: .continuous)
-                .fill(DesignSystem.card)
-                .overlay(
-                    RoundedRectangle(cornerRadius: DesignSystem.Radius.lg, style: .continuous)
-                        .stroke(DesignSystem.divider, lineWidth: 0.5)
-                )
-        )
+        .cardSurface()
     }
 
     private var emptyState: some View {
@@ -404,20 +390,6 @@ struct PlacesView: View {
         .padding(.vertical, DesignSystem.Space.xxl)
     }
 }
-
-// MARK: - FlexibleHStack
-
-struct FlexibleHStack<Content: View>: View {
-    let spacing: CGFloat
-    @ViewBuilder let content: () -> Content
-
-    var body: some View {
-        FlowLayout(spacing: spacing) {
-            content()
-        }
-    }
-}
-
 struct FlowLayout: Layout {
     let spacing: CGFloat
 

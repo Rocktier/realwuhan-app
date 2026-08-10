@@ -179,14 +179,7 @@ struct HomeView: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(DesignSystem.Space.lg)
-        .background(
-            RoundedRectangle(cornerRadius: DesignSystem.Radius.lg, style: .continuous)
-                .fill(DesignSystem.card)
-                .overlay(
-                    RoundedRectangle(cornerRadius: DesignSystem.Radius.lg, style: .continuous)
-                        .stroke(DesignSystem.divider, lineWidth: 0.5)
-                )
-        )
+        .cardSurface()
     }
 
     // MARK: - Quick access
@@ -241,8 +234,6 @@ struct HomeView: View {
         .buttonStyle(.plain)
     }
 
-    // MARK: - Status
-
     @ViewBuilder
     private var statusSection: some View {
         VStack(alignment: .leading, spacing: 0) {
@@ -296,14 +287,7 @@ struct HomeView: View {
                     .padding(.horizontal, DesignSystem.Space.md)
                 }
             }
-            .background(
-                RoundedRectangle(cornerRadius: DesignSystem.Radius.lg, style: .continuous)
-                    .fill(DesignSystem.card)
-                    .overlay(
-                        RoundedRectangle(cornerRadius: DesignSystem.Radius.lg, style: .continuous)
-                            .stroke(DesignSystem.divider, lineWidth: 0.5)
-                    )
-            )
+            .cardSurface()
         }
     }
 
@@ -390,13 +374,6 @@ struct HomeView: View {
                     .padding(.top, DesignSystem.Space.xs)
             }
         }
-        .background(
-            RoundedRectangle(cornerRadius: DesignSystem.Radius.lg, style: .continuous)
-                .fill(DesignSystem.card)
-                .overlay(
-                    RoundedRectangle(cornerRadius: DesignSystem.Radius.lg, style: .continuous)
-                        .stroke(DesignSystem.divider, lineWidth: 0.5)
-                )
-        )
+        .cardSurface()
     }
 }

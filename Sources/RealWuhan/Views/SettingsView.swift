@@ -1,6 +1,5 @@
 import SwiftUI
 
-@available(iOS 15.0, macOS 11.0, *)
 struct SettingsView: View {
     @AppStorage("contentVersion") private var contentVersion = ""
     @AppStorage("packageVersion") private var packageVersion = ""
@@ -96,14 +95,7 @@ struct SettingsView: View {
                 settingsRow(title: "Package version", value: packageVersion)
             }
         }
-        .background(
-            RoundedRectangle(cornerRadius: DesignSystem.Radius.lg, style: .continuous)
-                .fill(DesignSystem.card)
-                .overlay(
-                    RoundedRectangle(cornerRadius: DesignSystem.Radius.lg, style: .continuous)
-                        .stroke(DesignSystem.divider, lineWidth: 0.5)
-                )
-        )
+        .cardSurface()
     }
 
     private func settingsRow(title: String, value: String) -> some View {
@@ -136,14 +128,7 @@ struct SettingsView: View {
             }
             .padding(DesignSystem.Space.lg)
         }
-        .background(
-            RoundedRectangle(cornerRadius: DesignSystem.Radius.lg, style: .continuous)
-                .fill(DesignSystem.card)
-                .overlay(
-                    RoundedRectangle(cornerRadius: DesignSystem.Radius.lg, style: .continuous)
-                        .stroke(DesignSystem.divider, lineWidth: 0.5)
-                )
-        )
+        .cardSurface()
     }
 
     // MARK: - Refresh

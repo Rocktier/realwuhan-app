@@ -1,6 +1,5 @@
 import Foundation
 
-@available(iOS 15.0, macOS 12.0, *)
 enum ContentClient {
     static let session: URLSession = {
         let config = URLSessionConfiguration.default
@@ -43,35 +42,30 @@ enum ContentClient {
         return bundledTips()
     }
 
-    @available(iOS 15.0, macOS 12.0, *)
     static func fetchManifest() async throws -> ContentManifest {
         let url = Config.baseURL.appendingPathComponent(Config.manifestPath)
         let (data, _) = try await session.data(from: url)
         return try ContentClient.decoder.decode(ContentManifest.self, from: data)
     }
 
-    @available(iOS 15.0, macOS 12.0, *)
     static func fetchArticles() async throws -> [ArticleSummary] {
         let url = Config.baseURL.appendingPathComponent("\(Config.contentPath)/articles.json")
         let (data, _) = try await session.data(from: url)
         return try ContentClient.decoder.decode([ArticleSummary].self, from: data)
     }
 
-    @available(iOS 15.0, macOS 12.0, *)
     static func fetchPlaces() async throws -> [Place] {
         let url = Config.baseURL.appendingPathComponent("\(Config.contentPath)/places.json")
         let (data, _) = try await session.data(from: url)
         return try ContentClient.decoder.decode([Place].self, from: data)
     }
 
-    @available(iOS 15.0, macOS 12.0, *)
     static func fetchTips() async throws -> [Tip] {
         let url = Config.baseURL.appendingPathComponent("\(Config.contentPath)/tips.json")
         let (data, _) = try await session.data(from: url)
         return try ContentClient.decoder.decode([Tip].self, from: data)
     }
 
-    @available(iOS 15.0, macOS 12.0, *)
     static func fetchArticleDetail(slug: String) async throws -> Article? {
         let url = Config.baseURL.appendingPathComponent("\(Config.contentPath)/articles/\(slug).json")
         let (data, _) = try await session.data(from: url)
@@ -105,10 +99,6 @@ enum ContentClient {
 
     static func bundledTips() -> [Tip] {
         fetchLocalWrapperList("tips.json") ?? []
-    }
-
-    static func article(from summary: ArticleSummary) -> Article {
-        summary
     }
 
     private static func fetchLocalWrapperList<T: Codable>(_ filename: String) -> [T]? {

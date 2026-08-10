@@ -13,7 +13,7 @@ final class ArticleDetailViewModel: ObservableObject {
         isLoading = true
         defer { isLoading = false }
 
-        let bundled = ContentClient.article(from: summary)
+        let bundled = summary
         self.article = bundled
         self.source = .bundled
 
@@ -116,14 +116,7 @@ struct ArticleDetailView: View {
             }
         }
         .padding(DesignSystem.Space.lg)
-        .background(
-            RoundedRectangle(cornerRadius: DesignSystem.Radius.lg, style: .continuous)
-                .fill(DesignSystem.card)
-                .overlay(
-                    RoundedRectangle(cornerRadius: DesignSystem.Radius.lg, style: .continuous)
-                        .stroke(DesignSystem.divider, lineWidth: 0.5)
-                )
-        )
+        .cardSurface()
     }
 
     private func combinedBodyText(for article: Article) -> String? {
@@ -163,13 +156,6 @@ struct ArticleDetailView: View {
             }
         }
         .padding(DesignSystem.Space.lg)
-        .background(
-            RoundedRectangle(cornerRadius: DesignSystem.Radius.lg, style: .continuous)
-                .fill(DesignSystem.card)
-                .overlay(
-                    RoundedRectangle(cornerRadius: DesignSystem.Radius.lg, style: .continuous)
-                        .stroke(DesignSystem.divider, lineWidth: 0.5)
-                )
-        )
+        .cardSurface()
     }
 }

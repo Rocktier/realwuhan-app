@@ -58,7 +58,6 @@ final class ArticleListViewModel: ObservableObject {
     }
 }
 
-@available(iOS 15.0, macOS 11.0, *)
 struct ArticleListView: View {
     @State private var viewModel = ArticleListViewModel()
 
@@ -130,14 +129,7 @@ struct ArticleListView: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(DesignSystem.Space.lg)
-        .background(
-            RoundedRectangle(cornerRadius: DesignSystem.Radius.lg, style: .continuous)
-                .fill(DesignSystem.card)
-                .overlay(
-                    RoundedRectangle(cornerRadius: DesignSystem.Radius.lg, style: .continuous)
-                        .stroke(DesignSystem.divider, lineWidth: 0.5)
-                )
-        )
+        .cardSurface()
     }
 
     // MARK: - States
@@ -172,14 +164,7 @@ struct ArticleListView: View {
             .tint(DesignSystem.accent)
         }
         .padding(DesignSystem.Space.lg)
-        .background(
-            RoundedRectangle(cornerRadius: DesignSystem.Radius.lg, style: .continuous)
-                .fill(DesignSystem.card)
-                .overlay(
-                    RoundedRectangle(cornerRadius: DesignSystem.Radius.lg, style: .continuous)
-                        .stroke(DesignSystem.divider, lineWidth: 0.5)
-                )
-        )
+        .cardSurface()
     }
 
     private var emptyState: some View {

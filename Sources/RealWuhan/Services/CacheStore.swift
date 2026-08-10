@@ -76,12 +76,6 @@ enum CacheStore {
         cacheDirectory().appendingPathComponent("bundled-manifest-seeded.json")
     }
 
-    static func seedFromBundledManifestIfNeeded() async {
-        guard !FileManager.default.fileExists(atPath: manifestVersionFile().path) else { return }
-        await seedFromBundledManifest()
-    }
-
-    @available(iOS 15.0, macOS 12.0, *)
     static func seedFromBundledManifest() async {
         let manifest = ContentClient.bundledManifest()
         let contentVersion = manifest?.contentVersion ?? ContentClient.bundledContentVersion
