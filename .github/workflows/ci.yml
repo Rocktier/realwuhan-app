@@ -137,12 +137,12 @@ jobs:
             DEVELOPMENT_TEAM="" \
             2>&1 | xcpretty
 
-  auto-tag:
-    name: Auto-tag & Release
-    runs-on: ubuntu-latest
+  tag-and-release:
+    name: Tag & Release
+    runs-on: macos-15
     needs: [build-and-test, build-xcodeproj]
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    timeout-minutes: 5
+    timeout-minutes: 40
 
     steps:
       - name: Checkout
@@ -154,19 +154,53 @@ jobs:
         id: ver
         run: |
           LATEST=$(git describe --tags --abbrev=0 2>/dev/null || echo "v0.0.0")
-          echo "Latest tag: $LATEST"
           BASE=${LATEST#v}
           MAJOR=$(echo "$BASE" | cut -d. -f1)
           MINOR=$(echo "$BASE" | cut -d. -f2)
           PATCH=$(echo "$BASE" | cut -d. -f3)
           PATCH=$((PATCH + 1))
           NEW_TAG="v${MAJOR}.${MINOR}.${PATCH}"
-          echo "New tag: $NEW_TAG"
           echo "tag=$NEW_TAG" >> $GITHUB_OUTPUT
+          echo "version=${NEW_TAG#v}" >> $GITHUB_OUTPUT
+          echo "Next release: $NEW_TAG"
 
-      - name: Create and push tag
+      - name: Select latest Xcode
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git tag -a "${{ steps.ver.outputs.tag }}" -m "Auto-release ${{ steps.ver.outputs.tag }} from ${{ github.sha }}"
-          git push origin "${{ steps.ver.outputs.tag }}"
+          ls /Applications/ | grep -i xcode | sort -V | tail -1 | while read xcode; do
+            sudo xcode-select -s "/Applications/$xcode/Contents/Developer"
+          done
+          xcodebuild -version
+
+      - name: Install xcodegen
+        run: brew install xcodegen
+
+      - name: Generate Xcode project with version
+        run: |
+          sed -i '' "s/MARKETING_VERSION: \"[^\"]*\"/MARKETING_VERSION: \"${{ steps.ver.outputs.version }}\"/" project.yml
+          rm -f Package.swift && rm -rf RealWuhan.xcodeproj
+          xcodegen generate
+
+      - name: Create unsigned archive
+        run: |
+          ARCHIVE_PATH="$RUNNER_TEMP/RealWuhan.xcarchive"
+          xcodebuild archive \
+            -project RealWuhan.xcodeproj \
+            -scheme RealWuhan \
+            -archivePath "$ARCHIVE_PATH" \
+            -configuration Release \
+            -destination "generic/platform=iOS" \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" DEVELOPMENT_TEAM=""
+          cd "$RUNNER_TEMP" && zip -r RealWuhan.xcarchive.zip RealWuhan.xcarchive
+          echo "ZIP_PATH=$RUNNER_TEMP/RealWuhan.xcarchive.zip" >> $GITHUB_ENV
+
+      - name: Create tag and GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.ver.outputs.tag }}
+          name: RealWuhan ${{ steps.ver.outputs.tag }}
+          body: |
+            Auto-release from commit ${{ github.sha }}
+
+            **Unsigned archive** — no Apple Developer certificate.
+            To generate a signed .ipa: unzip, open in Xcode Organizer, export with a valid signing identity.
+          files: ${{ env.ZIP_PATH }}
