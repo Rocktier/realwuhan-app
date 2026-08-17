@@ -29,7 +29,12 @@ struct RemoteArticleRepository: ArticleRepository {
         if let cached = try? cache.loadArticles(), !cached.isEmpty {
             return cached
         }
-        return await client.bundledArticles()
+        let articles = await client.bundledArticles()
+        // Warm the cache on first offline load so later launches survive without the bundle.
+        if !articles.isEmpty {
+            try? await cache.saveArticles(articles)
+        }
+        return articles
     }
 }
 
