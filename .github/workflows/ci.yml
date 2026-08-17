@@ -55,7 +55,7 @@ jobs:
           set -o pipefail
           xcodebuild test \
             -packagePath . \
-            -scheme RealWuhan-Package \
+            -scheme RealWuhan \
             -destination "${{ steps.sim.outputs.destination }}" \
             -derivedDataPath ./DerivedData \
             CODE_SIGNING_ALLOWED=NO \
@@ -63,6 +63,11 @@ jobs:
             CODE_SIGN_IDENTITY="" \
             DEVELOPMENT_TEAM="" \
             2>&1 | xcpretty --report html --output test-results.html
+
+      - name: Diagnose SPM test failure
+        if: failure()
+        run: |
+          xcodebuild -packagePath . -list 2>&1 | head -40
 
       - name: Upload test results
         if: always()
