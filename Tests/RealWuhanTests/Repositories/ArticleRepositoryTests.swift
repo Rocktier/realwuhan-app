@@ -8,7 +8,7 @@ final class ArticleRepositoryTests: XCTestCase {
 
         let repo = RemoteArticleRepository(client: client, cache: cache)
 
-        let articles = try await repo.fetchLatestArticles()
+        let articles = try await repo.offlineFirstArticles()
         XCTAssertFalse(articles.isEmpty)
 
         let cached = try cache.loadArticles()
