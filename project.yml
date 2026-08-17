@@ -39,6 +39,8 @@ targets:
       base:
         INFOPLIST_KEY_UILaunchScreen_Generation: "NO"
         INFOPLIST_KEY_UIApplicationSceneManifest_Generation: "NO"
+        SKIP_INSTALL: "YES"
+        SWIFT_INSTALL_MODULES: "NO"
     scheme:
       shared: true
       testTargets:
@@ -55,3 +57,7 @@ targets:
       base:
         GENERATE_INFOPLIST_FILE: "YES"
         ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES: "NO"
+        SWIFT_INSTALL_MODULES: "NO"
+        SWIFT_EMIT_MODULE: "NO"
+        SKIP_INSTALL: "YES"
+        SKIP_INSTALL: "YES"
