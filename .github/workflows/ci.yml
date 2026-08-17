@@ -55,7 +55,6 @@ jobs:
           set -o pipefail
           xcodebuild test \
             -packagePath . \
-            -scheme RealWuhan \
             -destination "${{ steps.sim.outputs.destination }}" \
             -derivedDataPath ./DerivedData \
             CODE_SIGNING_ALLOWED=NO \
