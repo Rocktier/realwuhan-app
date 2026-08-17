@@ -58,8 +58,8 @@ final class PackageViewModel: ObservableObject {
         isDownloading = false
     }
 
-    func remove() async {
-        await repository.removePackage(for: cityId)
+    func remove() {
+        repository.removePackage(for: cityId)
         isInstalled = false
         errorMessage = nil
     }

@@ -24,14 +24,17 @@ final class HomeViewModel: ObservableObject {
     }
 
     private let articleRepo: ArticleRepository
+    private let client: ContentClient
 
     init(
+        client: ContentClient = ContentClient.shared,
         articleRepo: ArticleRepository = RemoteArticleRepository(
             client: ContentClient.shared,
             cache: FileCacheStore.shared
         ),
         packageViewModel: PackageViewModel? = nil
     ) {
+        self.client = client
         self.articleRepo = articleRepo
         self.packageViewModel = packageViewModel ?? PackageViewModel()
     }
@@ -40,14 +43,14 @@ final class HomeViewModel: ObservableObject {
         isLoading = true
         defer { isLoading = false }
         do {
-            let result = try await ContentClient.shared.fetchManifest()
+            let result = try await client.fetchManifest()
             self.manifest = result
             await applyVersions(from: result)
             self.remoteRefreshDate = Date()
             UserDefaults.standard.set(self.remoteRefreshDate, forKey: "remoteContentDate")
             self.errorMessage = nil
         } catch {
-            self.manifest = await ContentClient.shared.bundledManifest()
+            self.manifest = await client.bundledManifest()
             await applyVersions(from: manifest)
             self.remoteRefreshDate = nil
             UserDefaults.standard.removeObject(forKey: "remoteContentDate")
@@ -57,7 +60,7 @@ final class HomeViewModel: ObservableObject {
 
     @MainActor
     private func applyVersions(from manifest: ContentManifest?) async {
-        self.bundledContentVersion = await ContentClient.shared.bundledContentVersion
+        self.bundledContentVersion = await client.bundledContentVersion
         self.packageVersion = manifest?.cities.first?.version
     }
 }
@@ -258,7 +261,7 @@ struct HomeView: View {
                     }
 
                     Button(role: .destructive) {
-                        Task { await viewModel.packageViewModel.remove() }
+                        viewModel.packageViewModel.remove()
                     } label: {
                         Text("Remove package")
                             .font(DesignSystem.Typeface.subheadline.weight(.medium))

@@ -9,6 +9,12 @@ final class ArticleDetailViewModel: ObservableObject {
 
     enum ContentSource { case unknown, bundled, remote }
 
+    private let client: ContentClient
+
+    init(client: ContentClient = ContentClient.shared) {
+        self.client = client
+    }
+
     func load(article summary: ArticleSummary) async {
         isLoading = true
         defer { isLoading = false }
@@ -18,7 +24,7 @@ final class ArticleDetailViewModel: ObservableObject {
         self.source = .bundled
 
         do {
-            let remote = try await ContentClient.shared.fetchArticleDetail(slug: summary.slug)
+            let remote = try await client.fetchArticleDetail(slug: summary.slug)
             if let remote {
                 self.article = remote
                 self.source = .remote

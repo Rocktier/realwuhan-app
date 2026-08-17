@@ -46,7 +46,11 @@ final class PlacesViewModel: ObservableObject {
     }
 
     func loadBundled() async {
-        places = await ContentClient.shared.bundledPlaces()
+        if let cached = try? await repository.offlineFirstPlaces() {
+            places = cached
+        } else {
+            places = []
+        }
         isOnline = false
         errorMessage = nil
     }

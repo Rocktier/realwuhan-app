@@ -20,7 +20,11 @@ final class ArticleListViewModel: ObservableObject {
     deinit { loadTask?.cancel() }
 
     func loadBundled() async {
-        articles = await ContentClient.shared.bundledArticles()
+        if let cached = try? await repository.offlineFirstArticles() {
+            articles = cached
+        } else {
+            articles = []
+        }
         isOnline = false
         errorMessage = nil
     }

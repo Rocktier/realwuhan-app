@@ -54,3 +54,4 @@ targets:
     settings:
       base:
         GENERATE_INFOPLIST_FILE: "YES"
+        ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES: "NO"
