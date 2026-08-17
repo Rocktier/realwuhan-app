@@ -30,19 +30,12 @@ jobs:
           done
           xcodebuild -version
 
-      - name: Install xcodegen
-        run: brew install xcodegen
-
-      - name: Generate Xcode project
-        run: xcodegen generate
-
       - name: Resolve simulator destination
         id: sim
         run: |
           DEST=$(xcrun simctl list devices available -j | python3 -c "
           import json, sys
           data = json.load(sys.stdin)
-          best = None
           for runtime, devices in data['devices'].items():
               if 'iOS' in runtime:
                   for d in devices:
@@ -62,11 +55,11 @@ jobs:
       - name: Install xcpretty
         run: gem install xcpretty --no-document
 
-      - name: Build & test via Xcode
+      - name: Build & test via SPM
         run: |
           set -o pipefail
           xcodebuild test \
-            -project RealWuhan.xcodeproj \
+            -packagePath . \
             -scheme RealWuhan \
             -destination "${{ steps.sim.outputs.destination }}" \
             -derivedDataPath ./DerivedData \
