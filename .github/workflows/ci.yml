@@ -179,8 +179,11 @@ jobs:
             -configuration Release \
             -destination "generic/platform=iOS" \
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" DEVELOPMENT_TEAM=""
-          cd "$RUNNER_TEMP" && zip -r RealWuhan.xcarchive.zip RealWuhan.xcarchive
-          echo "ZIP_PATH=$RUNNER_TEMP/RealWuhan.xcarchive.zip" >> $GITHUB_ENV
+          # Package the archived .app into an unsigned .ipa (standard Payload layout).
+          mkdir -p "$RUNNER_TEMP/Payload"
+          cp -R "$ARCHIVE_PATH/Products/Applications/RealWuhan.app" "$RUNNER_TEMP/Payload/"
+          cd "$RUNNER_TEMP" && zip -r RealWuhan.ipa Payload -x "*.DS_Store"
+          echo "IPA_PATH=$RUNNER_TEMP/RealWuhan.ipa" >> $GITHUB_ENV
 
       - name: Create tag and GitHub Release
         uses: softprops/action-gh-release@v2
@@ -190,6 +193,6 @@ jobs:
           body: |
             Auto-release from commit ${{ github.sha }}
 
-            **Unsigned archive** — no Apple Developer certificate.
-            To generate a signed .ipa: unzip, open in Xcode Organizer, export with a valid signing identity.
-          files: ${{ env.ZIP_PATH }}
+            **Unsigned .ipa** — no Apple Developer certificate.
+            To install on a device, sign the .ipa with your own Apple Developer identity (Xcode, Apple Configurator, or a sideloading tool).
+          files: ${{ env.IPA_PATH }}
