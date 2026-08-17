@@ -1,6 +1,6 @@
 import Foundation
 
-final class FileCacheStore: CacheStoreProtocol {
+final class FileCacheStore: CacheStoreProtocol, @unchecked Sendable {
     static let shared = FileCacheStore()
     private let fileManager: FileManager
     private let userDefaults: UserDefaults

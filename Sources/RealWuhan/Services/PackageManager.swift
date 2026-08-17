@@ -17,7 +17,7 @@ protocol PackageManaging {
     func removeInstalledPackage(for cityId: String)
 }
 
-final class PackageManager: PackageManaging {
+final class PackageManager: PackageManaging, @unchecked Sendable {
     static let shared = PackageManager()
     private let fileManager: FileManager
 

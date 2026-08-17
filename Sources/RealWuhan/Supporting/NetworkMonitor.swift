@@ -7,7 +7,7 @@ protocol NetworkMonitoring: ObservableObject {
     func stop()
 }
 
-final class NetworkMonitor: NetworkMonitoring {
+final class NetworkMonitor: NetworkMonitoring, @unchecked Sendable {
     static let shared = NetworkMonitor()
     private let monitor: NWPathMonitor
     private let queue: DispatchQueue
@@ -24,8 +24,9 @@ final class NetworkMonitor: NetworkMonitoring {
 
     func start() {
         monitor.pathUpdateHandler = { [weak self] path in
+            let online = path.status == .satisfied
             Task { @MainActor in
-                self?.isOnline = path.status == .satisfied
+                self?.isOnline = online
             }
         }
         monitor.start(queue: queue)
