@@ -32,7 +32,7 @@ final class ContentDecodingTests: XCTestCase {
         }
         """.data(using: .utf8)!
 
-        let manifest = try decoder.decode(ContentManifest.self, from: json)
+        let manifest = try Self.decoder.decode(ContentManifest.self, from: json)
         XCTAssertEqual(manifest.contentVersion, "20260808")
         XCTAssertEqual(manifest.id, "test")
         // Verify the date was decoded correctly (not a reference date or zero)
@@ -56,7 +56,7 @@ final class ContentDecodingTests: XCTestCase {
         }
         """.data(using: .utf8)!
 
-        let article = try decoder.decode(ArticleSummary.self, from: json)
+        let article = try Self.decoder.decode(ArticleSummary.self, from: json)
         XCTAssertEqual(article.title, "Test Title")
         let calendar = Calendar(identifier: .gregorian)
         let month = calendar.component(.month, from: article.publishedAt)
@@ -73,7 +73,7 @@ final class ContentDecodingTests: XCTestCase {
         }
         """.data(using: .utf8)!
 
-        let block = try decoder.decode(BodyBlock.self, from: json)
+        let block = try Self.decoder.decode(BodyBlock.self, from: json)
         XCTAssertEqual(block.type, "text")
         XCTAssertEqual(block.value, "Hello world")
         // id should be auto-generated, not empty
@@ -89,7 +89,7 @@ final class ContentDecodingTests: XCTestCase {
         }
         """.data(using: .utf8)!
 
-        let block = try decoder.decode(BodyBlock.self, from: json)
+        let block = try Self.decoder.decode(BodyBlock.self, from: json)
         XCTAssertEqual(block.id, "block-123")
     }
 
@@ -110,7 +110,7 @@ final class ContentDecodingTests: XCTestCase {
         }
         """.data(using: .utf8)!
 
-        let article = try decoder.decode(ArticleSummary.self, from: json)
+        let article = try Self.decoder.decode(ArticleSummary.self, from: json)
         XCTAssertEqual(article.title, "3 Days in Wuhan: A Local's Itinerary")
     }
 
@@ -131,7 +131,7 @@ final class ContentDecodingTests: XCTestCase {
         }
         """.data(using: .utf8)!
 
-        let article = try decoder.decode(ArticleSummary.self, from: json)
+        let article = try Self.decoder.decode(ArticleSummary.self, from: json)
         XCTAssertFalse(article.summary.contains("##"))
         XCTAssertTrue(article.summary.contains("Before You Read This"))
     }
@@ -152,7 +152,7 @@ final class ContentDecodingTests: XCTestCase {
         }
         """.data(using: .utf8)!
 
-        let tip = try decoder.decode(Tip.self, from: json)
+        let tip = try Self.decoder.decode(Tip.self, from: json)
         XCTAssertEqual(tip.title, "Keep emergency numbers")
         XCTAssertEqual(tip.priority, "high")
     }
@@ -181,7 +181,7 @@ final class ContentDecodingTests: XCTestCase {
         }
         """.data(using: .utf8)!
 
-        let place = try decoder.decode(Place.self, from: json)
+        let place = try Self.decoder.decode(Place.self, from: json)
         XCTAssertEqual(place.name, "Test Museum")
         XCTAssertEqual(place.coordinate?.latitude ?? 0, 30.5613, accuracy: 0.0001)
         XCTAssertEqual(place.coordinate?.longitude ?? 0, 114.4122, accuracy: 0.0001)
