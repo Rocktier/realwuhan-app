@@ -1,5 +1,6 @@
 import SwiftUI
 
+#if os(iOS)
 @main
 struct RealWuhanApp: App {
     @StateObject private var networkMonitor = NetworkMonitor.shared
@@ -13,3 +14,4 @@ struct RealWuhanApp: App {
         }
     }
 }
+#endif
