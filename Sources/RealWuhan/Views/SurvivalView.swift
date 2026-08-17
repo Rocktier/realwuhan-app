@@ -8,6 +8,14 @@ final class SurvivalViewModel: ObservableObject {
     @Published var isOnline = false
     @Published var searchQuery = ""
     private var loadTask: Task<Void, Never>?
+    private let repository: TipRepository
+
+    init(repository: TipRepository = RemoteTipRepository(
+        client: ContentClient.shared,
+        cache: FileCacheStore.shared
+    )) {
+        self.repository = repository
+    }
 
     deinit { loadTask?.cancel() }
 
@@ -36,19 +44,18 @@ final class SurvivalViewModel: ObservableObject {
             guard let self else { return }
             await MainActor.run { self.isLoading = true }
             do {
-                let remote = try await ContentClient.fetchTips()
+                let remote = try await repository.fetchTips()
                 await MainActor.run {
                     self.tips = remote
                     self.isOnline = true
                     self.errorMessage = nil
                 }
-                try? await CacheStore.saveTips(remote)
             } catch {
-                let cached = await ContentClient.offlineFirstTips()
+                let cached = try? await repository.offlineFirstTips()
                 await MainActor.run {
-                    self.tips = cached
+                    self.tips = cached ?? []
                     self.isOnline = false
-                    self.errorMessage = cached.isEmpty ? error.localizedDescription : nil
+                    self.errorMessage = cached?.isEmpty ?? true ? error.localizedDescription : nil
                 }
             }
             await MainActor.run { self.isLoading = false }
@@ -91,10 +98,13 @@ struct SurvivalView: View {
                 .padding(.bottom, DesignSystem.Space.xxl)
             }
             .navigationTitle("Survival")
-            .navigationBarTitleDisplayMode(.large)
             .modernListBackground()
             .dsOfflineBanner(isOnline: viewModel.isOnline, message: viewModel.isOnline ? "" : "Offline: showing cached tips")
+            #if os(iOS)
             .searchable(text: $viewModel.searchQuery, placement: .navigationBarDrawer, prompt: "Search tips")
+            #else
+            .searchable(text: $viewModel.searchQuery, prompt: "Search tips")
+            #endif
             .refreshable { await viewModel.load() }
             .task { await viewModel.load() }
         }
@@ -104,7 +114,7 @@ struct SurvivalView: View {
 
     @ViewBuilder
     private func tipCard(_ tip: Tip) -> some View {
-        VStack(alignment: .leading, spacing: DesignSystem.Space.sm) {
+        VStack(alignment: .leading, spacing: DesignSystem.Space.md) {
             HStack(alignment: .firstTextBaseline) {
                 Text(tip.title)
                     .font(DesignSystem.Typeface.headline)
@@ -121,7 +131,7 @@ struct SurvivalView: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(DesignSystem.Space.lg)
-        .cardSurface()
+        .nothingCard()
     }
 
     /// Renders tip body text with tappable phone numbers for emergency calls.
@@ -197,25 +207,19 @@ struct SurvivalView: View {
 
     @ViewBuilder
     private func priorityBadge(_ priority: String) -> some View {
-        switch priority.lowercased().trimmingCharacters(in: .whitespacesAndNewlines) {
-        case "high":
-            Text("High")
-                .font(DesignSystem.Typeface.caption2.weight(.semibold))
-                .padding(.horizontal, 8)
-                .padding(.vertical, 3)
-                .background(DesignSystem.warmRed.opacity(0.12))
-                .foregroundStyle(DesignSystem.warmRed)
-                .clipShape(Capsule())
-        case "medium":
-            Text("Helpful")
-                .font(DesignSystem.Typeface.caption2.weight(.semibold))
-                .padding(.horizontal, 8)
-                .padding(.vertical, 3)
-                .background(DesignSystem.accent.opacity(0.12))
-                .foregroundStyle(DesignSystem.accent)
-                .clipShape(Capsule())
-        default:
+        let normalized = priority.lowercased().trimmingCharacters(in: .whitespacesAndNewlines)
+        if normalized.isEmpty {
             EmptyView()
+        } else {
+            Text(normalized == "high" ? "High" : "Helpful")
+                .font(DesignSystem.Typeface.caption2.weight(.semibold))
+                .padding(.horizontal, 10)
+                .padding(.vertical, 5)
+                .background(
+                    Capsule()
+                        .fill(DesignSystem.card)
+                )
+                .foregroundStyle(DesignSystem.textTertiary)
         }
     }
 
@@ -244,7 +248,7 @@ struct SurvivalView: View {
             }
         }
         .padding(DesignSystem.Space.lg)
-        .cardSurface()
+        .nothingCard()
     }
 
     private var emptyState: some View {
@@ -256,7 +260,7 @@ struct SurvivalView: View {
                 .font(DesignSystem.Typeface.headline)
                 .foregroundStyle(DesignSystem.textPrimary)
             Text("Pull to refresh when online.")
-                .font(DesignSystem.Typeface.subheadline)
+                .font(DesignSystem.Typeface.body)
                 .foregroundStyle(DesignSystem.textSecondary)
         }
         .frame(maxWidth: .infinity)
@@ -272,7 +276,7 @@ struct SurvivalView: View {
                 .font(DesignSystem.Typeface.headline)
                 .foregroundStyle(DesignSystem.textPrimary)
             Text("Try a different search term.")
-                .font(DesignSystem.Typeface.subheadline)
+                .font(DesignSystem.Typeface.body)
                 .foregroundStyle(DesignSystem.textSecondary)
         }
         .frame(maxWidth: .infinity)

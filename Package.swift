@@ -3,7 +3,7 @@ import PackageDescription
 
 let package = Package(
     name: "RealWuhan",
-    platforms: [.iOS(.v17), .macOS(.v12)],
+    platforms: [.iOS(.v17), .macOS(.v13)],
     products: [
         .library(name: "RealWuhan", targets: ["RealWuhan"])
     ],

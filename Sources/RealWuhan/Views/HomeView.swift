@@ -3,93 +3,61 @@ import SwiftUI
 @MainActor
 final class HomeViewModel: ObservableObject {
     @Published var manifest: ContentManifest?
-    @Published var bundledContentVersion = ContentClient.bundledContentVersion
-    @Published var isPackageInstalled = false
+    @Published var bundledContentVersion = "?"
     @Published var isLoading = false
-    @Published var isUpdating = false
     @Published var errorMessage: String?
     @Published var remoteRefreshDate: Date?
     @Published var packageVersion: String?
-    @Published var downloadProgress: Double = 0
-    @Published var downloadProgressLabel = ""
 
     @Published var appVersion: String = {
         Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "?"
     }()
 
+    let packageViewModel: PackageViewModel
+
     var featuredArticle: ArticleSummary? {
-        manifest?.latestArticles.first ?? (try? CacheStore.loadArticles())?.first
+        manifest?.latestArticles.first ?? (try? FileCacheStore.shared.loadArticles())?.first
     }
 
     var isOnline: Bool {
         NetworkMonitor.shared.isOnline
     }
 
+    private let articleRepo: ArticleRepository
+
+    init(
+        articleRepo: ArticleRepository = RemoteArticleRepository(
+            client: ContentClient.shared,
+            cache: FileCacheStore.shared
+        ),
+        packageViewModel: PackageViewModel? = nil
+    ) {
+        self.articleRepo = articleRepo
+        self.packageViewModel = packageViewModel ?? PackageViewModel()
+    }
+
     func load() async {
         isLoading = true
         defer { isLoading = false }
         do {
-            let result = try await ContentClient.fetchManifest()
+            let result = try await ContentClient.shared.fetchManifest()
             self.manifest = result
-            applyVersions(from: result)
-            isPackageInstalled = PackageManager.isPackageInstalled(for: result.cities.first?.id ?? "wuhan")
+            await applyVersions(from: result)
             self.remoteRefreshDate = Date()
             UserDefaults.standard.set(self.remoteRefreshDate, forKey: "remoteContentDate")
+            self.errorMessage = nil
         } catch {
-            self.manifest = ContentClient.bundledManifest()
-            applyVersions(from: manifest)
-            isPackageInstalled = PackageManager.isPackageInstalled(for: manifest?.cities.first?.id ?? "wuhan")
+            self.manifest = await ContentClient.shared.bundledManifest()
+            await applyVersions(from: manifest)
             self.remoteRefreshDate = nil
             UserDefaults.standard.removeObject(forKey: "remoteContentDate")
-            errorMessage = error.localizedDescription
+            self.errorMessage = error.localizedDescription
         }
-    }
-
-    func downloadPackage() async {
-        guard let manifest, let summary = manifest.cities.first else { return }
-        isUpdating = true
-        downloadProgress = 0
-        downloadProgressLabel = ""
-        defer { isUpdating = false }
-        do {
-            let tempURL = FileManager.default.temporaryDirectory.appendingPathComponent("\(summary.id)-package.zip")
-            try await PackageManager.downloadPackage(from: summary.downloadURL, to: tempURL, progress: { [weak self] fraction in
-                guard let self else { return }
-                Task { @MainActor in
-                    self.downloadProgress = min(max(fraction, 0), 1)
-                    self.downloadProgressLabel = "Downloading… \(Int(self.downloadProgress * 100))%"
-                }
-            })
-            self.downloadProgress = 1
-            self.downloadProgressLabel = "Installing…"
-            if let checksum = summary.checksum, !PackageManager.verifyChecksum(for: tempURL, expected: checksum) {
-                errorMessage = "Package checksum mismatch. Please try again."
-                return
-            }
-            self.downloadProgressLabel = "Finishing…"
-            try await PackageManager.installPackage(from: tempURL, for: summary.id)
-            isPackageInstalled = true
-            downloadProgress = 0
-            downloadProgressLabel = ""
-            errorMessage = nil
-        } catch {
-            errorMessage = error.localizedDescription
-            isPackageInstalled = PackageManager.isPackageInstalled(for: manifest.cities.first?.id ?? summary.id)
-        }
-    }
-
-    func removePackage() async {
-        let cityId = manifest?.cities.first?.id ?? "wuhan"
-        isUpdating = true
-        defer { isUpdating = false }
-        PackageManager.removeInstalledPackage(for: cityId)
-        isPackageInstalled = false
-        errorMessage = nil
     }
 
     @MainActor
-    private func applyVersions(from manifest: ContentManifest?) {
-        self.bundledContentVersion = ContentClient.bundledContentVersion
+    private func applyVersions(from manifest: ContentManifest?) async {
+        self.bundledContentVersion = await ContentClient.shared.bundledContentVersion
         self.packageVersion = manifest?.cities.first?.version
     }
 }
@@ -117,12 +85,12 @@ struct HomeView: View {
                 .padding(.top, DesignSystem.Space.sm)
                 .padding(.bottom, DesignSystem.Space.xxl)
             }
-            .navigationTitle("Wuhan")
-            .navigationBarTitleDisplayMode(.large)
+            .navigationTitle("Pocket Wuhan")
             .modernListBackground()
             .dsOfflineBanner(isOnline: networkMonitor.isOnline, message: "Offline — showing bundled city data")
             .refreshable { await viewModel.load() }
             .toolbar {
+                #if os(iOS)
                 ToolbarItem(placement: .topBarTrailing) {
                     Button {
                         Task { await viewModel.load() }
@@ -134,6 +102,7 @@ struct HomeView: View {
                     .dsDisabledOpacity(viewModel.isLoading)
                     .accessibilityLabel("Refresh content")
                 }
+                #endif
             }
             .task { await viewModel.load() }
         }
@@ -143,11 +112,11 @@ struct HomeView: View {
 
     @ViewBuilder
     private func featuredCard(_ article: ArticleSummary) -> some View {
-        VStack(alignment: .leading, spacing: DesignSystem.Space.sm) {
+        VStack(alignment: .leading, spacing: DesignSystem.Space.md) {
             Text("FEATURED")
-                .font(DesignSystem.Typeface.caption.weight(.semibold))
-                .tracking(1)
-                .foregroundStyle(DesignSystem.accent)
+                .font(DesignSystem.Typeface.overline)
+                .tracking(1.6)
+                .foregroundStyle(DesignSystem.textTertiary)
 
             Text(article.title)
                 .font(DesignSystem.Typeface.title2)
@@ -155,7 +124,7 @@ struct HomeView: View {
                 .lineLimit(3)
 
             Text(article.summary)
-                .font(DesignSystem.Typeface.subheadline)
+                .font(DesignSystem.Typeface.body)
                 .foregroundStyle(DesignSystem.textSecondary)
                 .lineLimit(3)
 
@@ -164,14 +133,14 @@ struct HomeView: View {
                     .font(DesignSystem.Typeface.caption)
                     .foregroundStyle(DesignSystem.textTertiary)
 
-                if let url = ContentClient.canonicalURL(for: article) {
+                if let url = ContentClient.shared.canonicalURL(for: article) {
                     Link(destination: url) {
                         HStack(spacing: 4) {
                             Text("Read on realwuhan.com")
                             Image(systemName: "arrow.up.right")
                         }
                         .font(DesignSystem.Typeface.caption.weight(.medium))
-                        .foregroundStyle(DesignSystem.accent)
+                        .foregroundStyle(DesignSystem.textTertiary)
                     }
                 }
             }
@@ -179,7 +148,7 @@ struct HomeView: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(DesignSystem.Space.lg)
-        .cardSurface()
+        .nothingCard()
     }
 
     // MARK: - Quick access
@@ -209,7 +178,7 @@ struct HomeView: View {
                     .frame(width: 44, height: 44)
                     .background(
                         Circle()
-                            .fill(DesignSystem.accent.opacity(0.1))
+                            .fill(DesignSystem.accentLight)
                     )
                 Text(title)
                     .font(DesignSystem.Typeface.subheadline.weight(.medium))
@@ -222,72 +191,43 @@ struct HomeView: View {
             }
             .frame(maxWidth: .infinity)
             .padding(.vertical, DesignSystem.Space.md)
-            .background(
-                RoundedRectangle(cornerRadius: DesignSystem.Radius.md, style: .continuous)
-                    .fill(DesignSystem.card)
-                    .overlay(
-                        RoundedRectangle(cornerRadius: DesignSystem.Radius.md, style: .continuous)
-                            .stroke(DesignSystem.divider, lineWidth: 0.5)
-                    )
-            )
+            .nothingCard(cornerRadius: DesignSystem.Radius.md)
         }
         .buttonStyle(.plain)
     }
 
     @ViewBuilder
     private var statusSection: some View {
-        VStack(alignment: .leading, spacing: 0) {
+        VStack(alignment: .leading, spacing: DesignSystem.Space.sm) {
             DesignSystem.sectionLabel("App status")
 
-            VStack(spacing: 0) {
-                HStack {
-                    Text("App version")
-                    Spacer()
-                    Text(viewModel.appVersion)
-                        .foregroundStyle(DesignSystem.textSecondary)
-                }
-                .font(DesignSystem.Typeface.subheadline)
-                .padding(.vertical, 12)
-                .padding(.horizontal, DesignSystem.Space.md)
-
-                Divider().overlay(DesignSystem.divider).padding(.leading, DesignSystem.Space.md)
-
-                HStack {
-                    Text("Content version")
-                    Spacer()
-                    Text(viewModel.bundledContentVersion)
-                        .foregroundStyle(DesignSystem.textSecondary)
-                }
-                .font(DesignSystem.Typeface.subheadline)
-                .padding(.vertical, 12)
-                .padding(.horizontal, DesignSystem.Space.md)
-
-                Divider().overlay(DesignSystem.divider).padding(.leading, DesignSystem.Space.md)
-
-                HStack {
-                    Text("Sync status")
-                    Spacer()
-                    Text(viewModel.isOnline ? "Synced" : "Offline")
-                        .foregroundStyle(viewModel.isOnline ? DesignSystem.warmGreen : DesignSystem.textSecondary)
-                }
-                .font(DesignSystem.Typeface.subheadline)
-                .padding(.vertical, 12)
-                .padding(.horizontal, DesignSystem.Space.md)
-
+            VStack(alignment: .leading, spacing: DesignSystem.Space.md) {
+                statusRow(title: "App version", value: viewModel.appVersion)
+                statusRow(title: "Content version", value: viewModel.bundledContentVersion)
+                statusRow(
+                    title: "Sync status",
+                    value: viewModel.isOnline ? "Synced" : "Offline",
+                    tint: viewModel.isOnline ? DesignSystem.warmGreen : DesignSystem.textTertiary
+                )
                 if let pkg = viewModel.packageVersion {
-                    Divider().overlay(DesignSystem.divider).padding(.leading, DesignSystem.Space.md)
-                    HStack {
-                        Text("City package")
-                        Spacer()
-                        Text(pkg)
-                            .foregroundStyle(DesignSystem.textSecondary)
-                    }
-                    .font(DesignSystem.Typeface.subheadline)
-                    .padding(.vertical, 12)
-                    .padding(.horizontal, DesignSystem.Space.md)
+                    statusRow(title: "City package", value: pkg)
                 }
             }
-            .cardSurface()
+            .padding(DesignSystem.Space.lg)
+            .nothingCard()
+        }
+    }
+
+    @ViewBuilder
+    private func statusRow(title: String, value: String, tint: Color = DesignSystem.textSecondary) -> some View {
+        HStack {
+            Text(title)
+                .font(DesignSystem.Typeface.subheadline)
+                .foregroundStyle(DesignSystem.textSecondary)
+            Spacer()
+            Text(value)
+                .font(DesignSystem.Typeface.subheadline.weight(.medium))
+                .foregroundStyle(tint)
         }
     }
 
@@ -298,7 +238,7 @@ struct HomeView: View {
         VStack(alignment: .leading, spacing: DesignSystem.Space.sm) {
             DesignSystem.sectionLabel("Offline package")
 
-            if viewModel.isPackageInstalled {
+            if viewModel.packageViewModel.isInstalled {
                 VStack(alignment: .leading, spacing: DesignSystem.Space.md) {
                     HStack(spacing: DesignSystem.Space.md) {
                         Image(systemName: "checkmark.circle.fill")
@@ -318,14 +258,16 @@ struct HomeView: View {
                     }
 
                     Button(role: .destructive) {
-                        Task { await viewModel.removePackage() }
+                        Task { await viewModel.packageViewModel.remove() }
                     } label: {
                         Text("Remove package")
-                            .font(DesignSystem.Typeface.subheadline)
+                            .font(DesignSystem.Typeface.subheadline.weight(.medium))
                     }
-                    .disabled(viewModel.isUpdating)
+                    .disabled(viewModel.packageViewModel.isDownloading)
+                    .buttonStyle(.plain)
                 }
                 .padding(DesignSystem.Space.lg)
+                .nothingCard()
             } else {
                 VStack(alignment: .leading, spacing: DesignSystem.Space.md) {
                     VStack(alignment: .leading, spacing: DesignSystem.Space.xs) {
@@ -333,7 +275,7 @@ struct HomeView: View {
                             .font(DesignSystem.Typeface.headline)
                             .foregroundStyle(DesignSystem.textPrimary)
                     Text("Stories, places, and survival tips available without mobile data.")
-                        .font(DesignSystem.Typeface.subheadline)
+                        .font(DesignSystem.Typeface.body)
                         .foregroundStyle(DesignSystem.textSecondary)
 
                     if !networkMonitor.isOnline {
@@ -345,35 +287,40 @@ struct HomeView: View {
                     }
 
                     Button {
-                        Task { await viewModel.downloadPackage() }
+                        guard let summary = viewModel.manifest?.cities.first else { return }
+                        Task { await viewModel.packageViewModel.download(from: summary.downloadURL, checksum: summary.checksum) }
                     } label: {
                         HStack {
-                            if viewModel.isUpdating {
-                                ProgressView(value: viewModel.downloadProgress)
-                                    .tint(.white)
+                            if viewModel.packageViewModel.isDownloading {
+                                ProgressView(value: viewModel.packageViewModel.downloadProgress)
+                                    .tint(.black)
                             } else {
                                 Image(systemName: "arrow.down.circle.fill")
                             }
-                            Text(viewModel.downloadProgressLabel.isEmpty ? "Download" : viewModel.downloadProgressLabel)
+                            Text(viewModel.packageViewModel.downloadLabel.isEmpty ? "Download" : viewModel.packageViewModel.downloadLabel)
                                 .font(DesignSystem.Typeface.subheadline.weight(.medium))
                         }
                         .frame(maxWidth: .infinity)
-                        .padding(.vertical, 12)
+                        .padding(.vertical, 14)
                     }
-                    .buttonStyle(.borderedProminent)
-                    .tint(DesignSystem.accent)
-                    .disabled(viewModel.isUpdating || viewModel.isLoading || !networkMonitor.isOnline)
+                    .buttonStyle(.plain)
+                    .tint(.black)
+                    .background(
+                        RoundedRectangle(cornerRadius: DesignSystem.Radius.md, style: .continuous)
+                            .fill(DesignSystem.accent)
+                    )
+                    .disabled(viewModel.packageViewModel.isDownloading || viewModel.isLoading || !networkMonitor.isOnline)
                 }
                 .padding(DesignSystem.Space.lg)
+                .nothingCard()
             }
 
-            if let error = viewModel.errorMessage {
+            if let error = viewModel.packageViewModel.errorMessage {
                 Text(error)
                     .font(DesignSystem.Typeface.caption)
                     .foregroundStyle(DesignSystem.warmRed)
                     .padding(.top, DesignSystem.Space.xs)
             }
         }
-        .cardSurface()
     }
 }

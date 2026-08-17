@@ -18,7 +18,7 @@ final class ArticleDetailViewModel: ObservableObject {
         self.source = .bundled
 
         do {
-            let remote = try await ContentClient.fetchArticleDetail(slug: summary.slug)
+            let remote = try await ContentClient.shared.fetchArticleDetail(slug: summary.slug)
             if let remote {
                 self.article = remote
                 self.source = .remote
@@ -57,17 +57,17 @@ struct ArticleDetailView: View {
             .padding(.bottom, DesignSystem.Space.xxl)
         }
         .navigationTitle("Story")
-        .navigationBarTitleDisplayMode(.inline)
         .modernListBackground()
         .toolbar {
+            #if os(iOS)
             ToolbarItem(placement: .topBarTrailing) {
-                if let url = ContentClient.canonicalURL(for: article) {
+                if let url = ContentClient.shared.canonicalURL(for: article) {
                     ShareLink(item: url)
                         .tint(DesignSystem.accent)
                 }
             }
             ToolbarItem(placement: .bottomBar) {
-                if let url = ContentClient.canonicalURL(for: article) {
+                if let url = ContentClient.shared.canonicalURL(for: article) {
                     Button {
                         openURL(url)
                     } label: {
@@ -76,6 +76,7 @@ struct ArticleDetailView: View {
                     .tint(DesignSystem.accent)
                 }
             }
+            #endif
         }
         .task { await viewModel.load(article: article) }
     }
@@ -102,21 +103,21 @@ struct ArticleDetailView: View {
                     .textSelection(.enabled)
             }
 
-            if let url = ContentClient.canonicalURL(for: article) {
+            if let url = ContentClient.shared.canonicalURL(for: article) {
                 Button {
                     openURL(url)
                 } label: {
                     Label("Open on realwuhan.com", systemImage: "safari")
                         .frame(maxWidth: .infinity)
-                        .padding(.vertical, 10)
+                        .padding(.vertical, 12)
                 }
-                .buttonStyle(.borderedProminent)
-                .tint(DesignSystem.accent)
+                .buttonStyle(.plain)
+                .tint(DesignSystem.textTertiary)
                 .padding(.top, DesignSystem.Space.md)
             }
         }
         .padding(DesignSystem.Space.lg)
-        .cardSurface()
+        .nothingCard()
     }
 
     private func combinedBodyText(for article: Article) -> String? {
@@ -149,13 +150,13 @@ struct ArticleDetailView: View {
                     .font(DesignSystem.Typeface.subheadline)
                     .foregroundStyle(DesignSystem.warmRed)
             }
-            if let url = ContentClient.canonicalURL(for: article) {
+            if let url = ContentClient.shared.canonicalURL(for: article) {
                 Link("Open on realwuhan.com", destination: url)
                     .font(DesignSystem.Typeface.subheadline.weight(.medium))
-                    .tint(DesignSystem.accent)
+                    .tint(DesignSystem.textTertiary)
             }
         }
         .padding(DesignSystem.Space.lg)
-        .cardSurface()
+        .nothingCard()
     }
 }

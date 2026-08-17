@@ -56,10 +56,40 @@ jobs:
           echo "destination=$DEST" >> $GITHUB_OUTPUT
           echo "Using: $DEST"
 
-      - name: Build & test via Swift Package Manager
+      - name: Install xcodegen
+        run: brew install xcodegen
+
+      - name: Generate Xcode project
+        run: xcodegen generate
+
+      - name: Resolve simulator destination
+        id: sim
+        run: |
+          DEST=$(xcrun simctl list devices available -j | python3 -c "
+          import json, sys
+          data = json.load(sys.stdin)
+          best = None
+          for runtime, devices in data['devices'].items():
+              if 'iOS' in runtime:
+                  for d in devices:
+                      if d['isAvailable']:
+                          ver = runtime.split('.')[-1]
+                          if best is None or ver > best[0]:
+                              best = (ver, d['udid'])
+          if best:
+              print(f'platform=iOS Simulator,id={best[1]}')
+          else:
+              print('ERROR', file=sys.stderr)
+              sys.exit(1)
+          ")
+          echo "destination=$DEST" >> $GITHUB_OUTPUT
+          echo "Using: $DEST"
+
+      - name: Build & test via Xcode
         run: |
           set -o pipefail
           xcodebuild test \
+            -project RealWuhan.xcodeproj \
             -scheme RealWuhan \
             -destination "${{ steps.sim.outputs.destination }}" \
             -derivedDataPath ./DerivedData \

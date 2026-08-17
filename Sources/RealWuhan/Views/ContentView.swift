@@ -31,14 +31,16 @@ struct ContentView: View {
                 .tag(Tab.settings)
         }
         .tint(DesignSystem.accent)
+        #if os(iOS)
         .onChange(of: selection) { _, _ in
             haptics(.light)
         }
-    }
-
-    private func haptics(_ style: UIImpactFeedbackGenerator.FeedbackStyle) {
-        #if os(iOS)
-        UIImpactFeedbackGenerator(style: style).impactOccurred()
         #endif
     }
+
+    #if os(iOS)
+    private func haptics(_ style: UIImpactFeedbackGenerator.FeedbackStyle) {
+        UIImpactFeedbackGenerator(style: style).impactOccurred()
+    }
+    #endif
 }

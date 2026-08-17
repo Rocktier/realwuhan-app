@@ -8,8 +8,22 @@ final class ArticleListViewModel: ObservableObject {
     @Published var isOnline = false
     @Published var searchQuery = ""
     private var loadTask: Task<Void, Never>?
+    private let repository: ArticleRepository
+
+    init(repository: ArticleRepository = RemoteArticleRepository(
+        client: ContentClient.shared,
+        cache: FileCacheStore.shared
+    )) {
+        self.repository = repository
+    }
 
     deinit { loadTask?.cancel() }
+
+    func loadBundled() async {
+        articles = await ContentClient.shared.bundledArticles()
+        isOnline = false
+        errorMessage = nil
+    }
 
     func load() async {
         await cancelScheduledLoad()
@@ -17,20 +31,19 @@ final class ArticleListViewModel: ObservableObject {
             guard let self else { return }
             await MainActor.run { self.isLoading = true }
             do {
-                let remote = try await ContentClient.fetchArticles()
+                let remote = try await repository.fetchLatestArticles()
                 await MainActor.run {
                     self.articles = remote
                     self.isOnline = true
                     self.errorMessage = nil
                 }
-                try? await CacheStore.saveArticles(remote)
             } catch is CancellationError {
             } catch {
-                let cached = await ContentClient.offlineFirstArticles()
+                let cached = try? await repository.offlineFirstArticles()
                 await MainActor.run {
-                    self.articles = cached
+                    self.articles = cached ?? []
                     self.isOnline = false
-                    self.errorMessage = cached.isEmpty ? error.localizedDescription : "Offline — showing cached stories."
+                    self.errorMessage = cached?.isEmpty ?? true ? error.localizedDescription : "Offline — showing cached stories."
                 }
             }
             await MainActor.run { self.isLoading = false }
@@ -91,10 +104,13 @@ struct ArticleListView: View {
                 .padding(.bottom, DesignSystem.Space.xxl)
             }
             .navigationTitle("Stories")
-            .navigationBarTitleDisplayMode(.large)
             .modernListBackground()
             .dsOfflineBanner(isOnline: viewModel.isOnline, message: viewModel.isOnline ? "" : "Offline: showing cached stories")
+            #if os(iOS)
             .searchable(text: $viewModel.searchQuery, placement: .navigationBarDrawer, prompt: "Search stories")
+            #else
+            .searchable(text: $viewModel.searchQuery, prompt: "Search stories")
+            #endif
             .refreshable { await viewModel.load() }
             .task { await viewModel.load() }
         }
@@ -104,22 +120,22 @@ struct ArticleListView: View {
 
     @ViewBuilder
     private func articleCard(_ article: ArticleSummary) -> some View {
-        VStack(alignment: .leading, spacing: DesignSystem.Space.sm) {
+        VStack(alignment: .leading, spacing: DesignSystem.Space.md) {
             Text(article.title)
                 .font(DesignSystem.Typeface.headline)
                 .foregroundStyle(DesignSystem.textPrimary)
                 .lineLimit(2)
 
             Text(article.summary)
-                .font(DesignSystem.Typeface.subheadline)
+                .font(DesignSystem.Typeface.body)
                 .foregroundStyle(DesignSystem.textSecondary)
                 .lineLimit(2)
 
             HStack(spacing: DesignSystem.Space.sm) {
                 if let firstTag = article.tags.first {
                     Text(firstTag)
-                        .font(DesignSystem.Typeface.caption.weight(.medium))
-                        .foregroundStyle(DesignSystem.accent)
+                        .font(DesignSystem.Typeface.caption2.weight(.medium))
+                        .foregroundStyle(DesignSystem.textTertiary)
                 }
                 Spacer()
                 Text(FormattingHelpers.shortDateString(from: article.publishedAt))
@@ -129,7 +145,7 @@ struct ArticleListView: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(DesignSystem.Space.lg)
-        .cardSurface()
+        .nothingCard()
     }
 
     // MARK: - States
@@ -156,15 +172,13 @@ struct ArticleListView: View {
                     .foregroundStyle(DesignSystem.warmRed)
             }
             Button("Show bundled") {
-                viewModel.articles = ContentClient.bundledArticles()
-                viewModel.isOnline = false
-                viewModel.errorMessage = nil
+                Task { await viewModel.loadBundled() }
             }
             .font(DesignSystem.Typeface.subheadline.weight(.medium))
-            .tint(DesignSystem.accent)
+            .tint(DesignSystem.textTertiary)
         }
         .padding(DesignSystem.Space.lg)
-        .cardSurface()
+        .nothingCard()
     }
 
     private var emptyState: some View {
@@ -176,7 +190,7 @@ struct ArticleListView: View {
                 .font(DesignSystem.Typeface.headline)
                 .foregroundStyle(DesignSystem.textPrimary)
             Text("Pull to refresh when online.")
-                .font(DesignSystem.Typeface.subheadline)
+                .font(DesignSystem.Typeface.body)
                 .foregroundStyle(DesignSystem.textSecondary)
         }
         .frame(maxWidth: .infinity)
@@ -192,7 +206,7 @@ struct ArticleListView: View {
                 .font(DesignSystem.Typeface.headline)
                 .foregroundStyle(DesignSystem.textPrimary)
             Text("Try a different search term.")
-                .font(DesignSystem.Typeface.subheadline)
+                .font(DesignSystem.Typeface.body)
                 .foregroundStyle(DesignSystem.textSecondary)
         }
         .frame(maxWidth: .infinity)

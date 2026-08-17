@@ -9,6 +9,14 @@ final class PlacesViewModel: ObservableObject {
     @Published var searchQuery = ""
     @Published var selectedCategory: String?
     private var loadTask: Task<Void, Never>?
+    private let repository: PlaceRepository
+
+    init(repository: PlaceRepository = RemotePlaceRepository(
+        client: ContentClient.shared,
+        cache: FileCacheStore.shared
+    )) {
+        self.repository = repository
+    }
 
     deinit { loadTask?.cancel() }
 
@@ -37,25 +45,30 @@ final class PlacesViewModel: ObservableObject {
         !searchQuery.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
     }
 
+    func loadBundled() async {
+        places = await ContentClient.shared.bundledPlaces()
+        isOnline = false
+        errorMessage = nil
+    }
+
     func load() async {
         await cancelScheduledLoad()
         loadTask = Task { [weak self] in
             guard let self else { return }
             await MainActor.run { self.isLoading = true }
             do {
-                let remote = try await ContentClient.fetchPlaces()
+                let remote = try await repository.fetchPlaces()
                 await MainActor.run {
                     self.places = remote
                     self.isOnline = true
                     self.errorMessage = nil
                 }
-                try? await CacheStore.savePlaces(remote)
             } catch {
-                let cached = (try? CacheStore.loadPlaces()) ?? ContentClient.bundledPlaces()
+                let cached = try? await repository.offlineFirstPlaces()
                 await MainActor.run {
-                    self.places = cached
+                    self.places = cached ?? []
                     self.isOnline = false
-                    self.errorMessage = cached.isEmpty ? error.localizedDescription : "Offline — showing cached places."
+                    self.errorMessage = cached?.isEmpty ?? true ? error.localizedDescription : "Offline — showing cached places."
                 }
             }
             await MainActor.run { self.isLoading = false }
@@ -103,10 +116,13 @@ struct PlacesView: View {
                 .padding(.bottom, DesignSystem.Space.xxl)
             }
             .navigationTitle("Places")
-            .navigationBarTitleDisplayMode(.large)
             .modernListBackground()
             .dsOfflineBanner(isOnline: viewModel.isOnline, message: viewModel.isOnline ? "" : "Offline: showing cached places")
+            #if os(iOS)
             .searchable(text: $viewModel.searchQuery, placement: .navigationBarDrawer, prompt: "Search places")
+            #else
+            .searchable(text: $viewModel.searchQuery, prompt: "Search places")
+            #endif
             .refreshable { await viewModel.load() }
             .task { await viewModel.load() }
         }
@@ -134,17 +150,13 @@ struct PlacesView: View {
         Button(action: action) {
             Text(title)
                 .font(DesignSystem.Typeface.caption.weight(.medium))
-                .padding(.horizontal, 12)
-                .padding(.vertical, 7)
+                .padding(.horizontal, 14)
+                .padding(.vertical, 8)
                 .background(
                     Capsule()
                         .fill(isSelected ? DesignSystem.accent : DesignSystem.card)
                 )
                 .foregroundStyle(isSelected ? DesignSystem.textOnAccent : DesignSystem.textSecondary)
-                .overlay(
-                    Capsule()
-                        .stroke(DesignSystem.divider, lineWidth: isSelected ? 0 : 0.5)
-                )
         }
         .buttonStyle(.plain)
     }
@@ -156,7 +168,7 @@ struct PlacesView: View {
         Button {
             selectedPlace = place
         } label: {
-            VStack(alignment: .leading, spacing: DesignSystem.Space.sm) {
+            VStack(alignment: .leading, spacing: DesignSystem.Space.md) {
                 HStack(alignment: .firstTextBaseline) {
                     Text(place.name)
                         .font(DesignSystem.Typeface.headline)
@@ -165,16 +177,16 @@ struct PlacesView: View {
                     if place.englishFriendly == true {
                         Label("English OK", systemImage: "checkmark.seal.fill")
                             .font(DesignSystem.Typeface.caption2.weight(.medium))
-                            .foregroundStyle(DesignSystem.accent)
+                            .foregroundStyle(DesignSystem.textTertiary)
                     }
                 }
 
                 HStack(spacing: DesignSystem.Space.xs) {
                     Image(systemName: "mappin.circle.fill")
                         .font(.caption)
-                        .foregroundStyle(DesignSystem.accent)
+                        .foregroundStyle(DesignSystem.textTertiary)
                     Text(place.address)
-                        .font(DesignSystem.Typeface.subheadline)
+                        .font(DesignSystem.Typeface.body)
                         .foregroundStyle(DesignSystem.textSecondary)
                         .lineLimit(2)
                 }
@@ -195,35 +207,53 @@ struct PlacesView: View {
                 if let tip = place.localTips, !tip.isEmpty {
                     Text(tip)
                         .font(DesignSystem.Typeface.caption)
-                        .foregroundStyle(DesignSystem.accent)
+                        .foregroundStyle(DesignSystem.textTertiary)
                         .lineLimit(2)
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(DesignSystem.Space.lg)
-            .cardSurface()
+            .nothingCard()
         }
         .buttonStyle(.plain)
+        #if os(iOS)
         .navigationDestination(item: $selectedPlace) { placeDetail($0) }
+        #endif
     }
 
     // MARK: - Payment badges
 
     @ViewBuilder
     private func paymentBadges(_ methods: [String]) -> some View {
+        #if os(iOS)
         FlowLayout(spacing: DesignSystem.Space.xs) {
             ForEach(methods, id: \.self) { method in
                 Text(method)
                     .font(DesignSystem.Typeface.caption2.weight(.medium))
-                    .padding(.horizontal, 8)
-                    .padding(.vertical, 3)
+                    .padding(.horizontal, 10)
+                    .padding(.vertical, 6)
                     .background(
                         Capsule()
-                            .fill(paymentColor(for: method).opacity(0.1))
+                            .fill(DesignSystem.card)
                     )
-                    .foregroundStyle(paymentColor(for: method))
+                    .foregroundStyle(DesignSystem.textTertiary)
             }
         }
+        #else
+        HStack(spacing: DesignSystem.Space.xs) {
+            ForEach(methods, id: \.self) { method in
+                Text(method)
+                    .font(DesignSystem.Typeface.caption2.weight(.medium))
+                    .padding(.horizontal, 10)
+                    .padding(.vertical, 6)
+                    .background(
+                        Capsule()
+                            .fill(DesignSystem.card)
+                    )
+                    .foregroundStyle(DesignSystem.textTertiary)
+            }
+        }
+        #endif
     }
 
     private func paymentColor(for method: String) -> Color {
@@ -242,8 +272,9 @@ struct PlacesView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: DesignSystem.Space.lg) {
                 Text(place.category.capitalized)
-                    .font(DesignSystem.Typeface.caption.weight(.semibold))
-                    .foregroundStyle(DesignSystem.accent)
+                    .font(DesignSystem.Typeface.overline)
+                    .tracking(1.2)
+                    .foregroundStyle(DesignSystem.textTertiary)
                     .padding(.top, DesignSystem.Space.xs)
 
                 Text(place.name)
@@ -273,16 +304,13 @@ struct PlacesView: View {
                     VStack(alignment: .leading, spacing: DesignSystem.Space.xs) {
                         Label("Local tip", systemImage: "lightbulb.fill")
                             .font(DesignSystem.Typeface.subheadline.weight(.semibold))
-                            .foregroundStyle(DesignSystem.accent)
+                            .foregroundStyle(DesignSystem.textTertiary)
                         Text(tip)
                             .font(DesignSystem.Typeface.body)
                             .foregroundStyle(DesignSystem.textSecondary)
                     }
                     .padding(DesignSystem.Space.lg)
-                    .background(
-                        RoundedRectangle(cornerRadius: DesignSystem.Radius.lg, style: .continuous)
-                            .fill(DesignSystem.accent.opacity(0.06))
-                    )
+                    .nothingCard()
                 }
 
                 Button {
@@ -290,17 +318,20 @@ struct PlacesView: View {
                 } label: {
                     Label("Open in Maps", systemImage: "map")
                         .frame(maxWidth: .infinity)
-                        .padding(.vertical, 12)
+                        .padding(.vertical, 14)
                 }
-                .buttonStyle(.borderedProminent)
-                .tint(DesignSystem.accent)
+                .buttonStyle(.plain)
+                .tint(DesignSystem.textTertiary)
+                .background(
+                    RoundedRectangle(cornerRadius: DesignSystem.Radius.md, style: .continuous)
+                        .fill(DesignSystem.card)
+                )
             }
             .padding(.horizontal, DesignSystem.Space.lg)
             .padding(.bottom, DesignSystem.Space.xxl)
         }
         .modernListBackground()
         .navigationTitle(place.name)
-        .navigationBarTitleDisplayMode(.inline)
     }
 
     /// Opens Apple Maps using coordinates when available (more reliable in China), falls back to name search.
@@ -347,15 +378,13 @@ struct PlacesView: View {
                     .foregroundStyle(DesignSystem.warmRed)
             }
             Button("Show bundled") {
-                viewModel.places = ContentClient.bundledPlaces()
-                viewModel.isOnline = false
-                viewModel.errorMessage = nil
+                Task { await viewModel.loadBundled() }
             }
             .font(DesignSystem.Typeface.subheadline.weight(.medium))
-            .tint(DesignSystem.accent)
+            .tint(DesignSystem.textTertiary)
         }
         .padding(DesignSystem.Space.lg)
-        .cardSurface()
+        .nothingCard()
     }
 
     private var emptyState: some View {
@@ -367,7 +396,7 @@ struct PlacesView: View {
                 .font(DesignSystem.Typeface.headline)
                 .foregroundStyle(DesignSystem.textPrimary)
             Text("Pull to refresh when online.")
-                .font(DesignSystem.Typeface.subheadline)
+                .font(DesignSystem.Typeface.body)
                 .foregroundStyle(DesignSystem.textSecondary)
         }
         .frame(maxWidth: .infinity)
@@ -383,13 +412,14 @@ struct PlacesView: View {
                 .font(DesignSystem.Typeface.headline)
                 .foregroundStyle(DesignSystem.textPrimary)
             Text("Try a different search term or category.")
-                .font(DesignSystem.Typeface.subheadline)
+                .font(DesignSystem.Typeface.body)
                 .foregroundStyle(DesignSystem.textSecondary)
         }
         .frame(maxWidth: .infinity)
         .padding(.vertical, DesignSystem.Space.xxl)
     }
 }
+#if os(iOS)
 struct FlowLayout: Layout {
     let spacing: CGFloat
 
@@ -432,3 +462,4 @@ struct FlowLayout: Layout {
         }
     }
 }
+#endif

@@ -1,29 +1,56 @@
 import Foundation
 import CryptoKit
 
-enum PackageManager {
-    static func packageDirectory() -> URL {
-        let docs = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first!
+protocol PackageManaging {
+    func packageDirectory() -> URL
+    func installedPackageURL(for cityId: String) -> URL
+    func installedManifestURL(for cityId: String) -> URL
+    func extractedDirectory(for cityId: String) -> URL
+    func isPackageInstalled(for cityId: String) -> Bool
+    func downloadPackage(
+        from url: URL,
+        to destination: URL,
+        progress: @escaping @Sendable (Double) -> Void
+    ) async throws
+    func verifyChecksum(for fileURL: URL, expected checksum: String?) -> Bool
+    func installPackage(from downloadedFileURL: URL, for cityId: String) async throws
+    func removeInstalledPackage(for cityId: String)
+}
+
+final class PackageManager: PackageManaging {
+    static let shared = PackageManager()
+    private let fileManager: FileManager
+
+    init(fileManager: FileManager = .default) {
+        self.fileManager = fileManager
+    }
+
+    func packageDirectory() -> URL {
+        let docs = fileManager.urls(for: .documentDirectory, in: .userDomainMask).first!
         return docs.appendingPathComponent("city-packages", isDirectory: true)
     }
 
-    static func installedPackageURL(for cityId: String) -> URL {
+    func installedPackageURL(for cityId: String) -> URL {
         packageDirectory().appendingPathComponent("\(cityId).zip")
     }
 
-    static func installedManifestURL(for cityId: String) -> URL {
+    func installedManifestURL(for cityId: String) -> URL {
         packageDirectory().appendingPathComponent("\(cityId)-manifest.json")
     }
 
-    static func extractedDirectory(for cityId: String) -> URL {
+    func extractedDirectory(for cityId: String) -> URL {
         packageDirectory().appendingPathComponent("\(cityId)-extracted", isDirectory: true)
     }
 
-    static func isPackageInstalled(for cityId: String) -> Bool {
-        FileManager.default.fileExists(atPath: installedManifestURL(for: cityId).path)
+    func isPackageInstalled(for cityId: String) -> Bool {
+        fileManager.fileExists(atPath: installedManifestURL(for: cityId).path)
     }
 
-    static func downloadPackage(from url: URL, to destination: URL, progress: @escaping @Sendable (Double) -> Void = { _ in }) async throws {
+    func downloadPackage(
+        from url: URL,
+        to destination: URL,
+        progress: @escaping @Sendable (Double) -> Void = { _ in }
+    ) async throws {
         try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<Void, Error>) in
             let task = DownloadTask(url: url, destination: destination, progress: progress, completion: { result in
                 switch result {
@@ -35,7 +62,7 @@ enum PackageManager {
         }
     }
 
-    static func verifyChecksum(for fileURL: URL, expected checksum: String?) -> Bool {
+    func verifyChecksum(for fileURL: URL, expected checksum: String?) -> Bool {
         guard let checksum, checksum.hasPrefix("sha256:") else { return true }
         let expectedHex = String(checksum.dropFirst(7))
         guard let data = try? Data(contentsOf: fileURL) else { return false }
@@ -43,25 +70,25 @@ enum PackageManager {
         return hash.lowercased() == expectedHex.lowercased()
     }
 
-    static func installPackage(from downloadedFileURL: URL, for cityId: String) async throws {
+    func installPackage(from downloadedFileURL: URL, for cityId: String) async throws {
         let destinationURL = installedPackageURL(for: cityId)
         let workDirectory = extractedDirectory(for: cityId)
-        if FileManager.default.fileExists(atPath: workDirectory.path) {
-            try FileManager.default.removeItem(at: workDirectory)
+        if fileManager.fileExists(atPath: workDirectory.path) {
+            try fileManager.removeItem(at: workDirectory)
         }
-        try FileManager.default.createDirectory(at: workDirectory, withIntermediateDirectories: true)
+        try fileManager.createDirectory(at: workDirectory, withIntermediateDirectories: true)
 
-        guard FileManager.default.fileExists(atPath: downloadedFileURL.path) else {
+        guard fileManager.fileExists(atPath: downloadedFileURL.path) else {
             throw NSError(domain: "PackageManager", code: 3, userInfo: [NSLocalizedDescriptionKey: "Downloaded package file is missing."])
         }
 
-        if FileManager.default.fileExists(atPath: destinationURL.path) {
-            try FileManager.default.removeItem(at: destinationURL)
+        if fileManager.fileExists(atPath: destinationURL.path) {
+            try fileManager.removeItem(at: destinationURL)
         }
-        try FileManager.default.copyItem(at: downloadedFileURL, to: destinationURL)
+        try fileManager.copyItem(at: downloadedFileURL, to: destinationURL)
 
         let installedManifestURL = installedManifestURL(for: cityId)
-        try FileManager.default.createDirectory(at: installedManifestURL.deletingLastPathComponent(), withIntermediateDirectories: true)
+        try fileManager.createDirectory(at: installedManifestURL.deletingLastPathComponent(), withIntermediateDirectories: true)
         let packageSummary = CityPackageSummary(
             id: cityId,
             cityName: "",
@@ -75,14 +102,14 @@ enum PackageManager {
         try JSONEncoder().encode(packageSummary).write(to: installedManifestURL, options: .atomic)
     }
 
-    static func removeInstalledPackage(for cityId: String) {
+    func removeInstalledPackage(for cityId: String) {
         let urls = [
             installedPackageURL(for: cityId),
             installedManifestURL(for: cityId),
             extractedDirectory(for: cityId)
         ]
-        for url in urls where FileManager.default.fileExists(atPath: url.path) {
-            try? FileManager.default.removeItem(at: url)
+        for url in urls where fileManager.fileExists(atPath: url.path) {
+            try? fileManager.removeItem(at: url)
         }
     }
 }
