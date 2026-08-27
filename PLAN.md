@@ -24,9 +24,15 @@ Ship an offline-first iOS companion for travelers in Wuhan, using `https://realw
 - Show versions, refresh controls, and download progress.
 - Load Places and Survival from bundled/cached content first, then refresh online.
 
-## Phase 4: Verification
+## Phase 4: CI Verification
 
-- Build on simulator SDK from Xcode 15+.
+- Build and test via GitHub Actions using xcodegen (no local Xcode needed).
+- CI runs on every push to main/master/develop branches.
+- Can also be triggered manually via `workflow_dispatch`.
+
+## Phase 5: Verification
+
+- Build on GitHub Actions macOS runners (macos-15).
 - Install an iOS Simulator runtime first if Xcode shows no destinations.
 - Document README, setup notes, and content sync workflow in the project folder.
 - Regenerate the bundled content package from `scripts/generate-content-package.ts` when website copy changes.
@@ -34,5 +40,8 @@ Ship an offline-first iOS companion for travelers in Wuhan, using `https://realw
 ## Status
 
 - Completed: offline-first content seeding, article detail offline text rendering, content sync generator, README/SETUP/CONTENT_SYNC docs.
-- In progress: Places and Survival view offline-first wiring, Settings version fallback robustness.
-- Next: validate in Xcode after simulator runtime install; iterate UI/content acceptance.
+- Completed: Places and Survival offline-first wiring with bundled fallback.
+- Completed: NetworkMonitor start on app launch.
+- Completed: SettingsView version persistence and bundled fallback on refresh.
+- Completed: CI verification via GitHub Actions (build + test on push/PR/manual).
+- Next: push to GitHub, trigger CI, fix any build failures; then use iPhone SE for real-device testing.

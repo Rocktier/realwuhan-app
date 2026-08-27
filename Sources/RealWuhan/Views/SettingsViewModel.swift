@@ -45,6 +45,14 @@ final class SettingsViewModel: ObservableObject {
     var isOnline: Bool { networkMonitor.isOnline }
 
     func loadInitialVersions() async {
+        // First try persisted versions from previous refreshes
+        if !storedContentVersion.isEmpty {
+            contentVersion = storedContentVersion
+            packageVersion = storedPackageVersion
+            lastRefreshDate = storedLastRefreshDate
+            return
+        }
+        // Fall back to bundled manifest
         let manifest = await client.bundledManifest()
         if let version = manifest?.contentVersion {
             contentVersion = version
@@ -82,7 +90,23 @@ final class SettingsViewModel: ObservableObject {
             }
             errorMessage = nil
         } catch {
-            errorMessage = "Refresh failed: \(error.localizedDescription)"
+            // Fall back to bundled content when remote refresh fails
+            let manifest = await client.bundledManifest()
+            if let version = manifest?.contentVersion {
+                contentVersion = version
+                storedContentVersion = version
+            }
+            if let summary = manifest?.cities.first {
+                packageVersion = summary.version
+                storedPackageVersion = summary.version
+            }
+            let formatter = DateFormatter()
+            formatter.dateStyle = .medium
+            formatter.timeStyle = .short
+            formatter.locale = Locale(identifier: "en_US_POSIX")
+            lastRefreshDate = "\(formatter.string(from: Date())) (bundled)"
+            storedLastRefreshDate = lastRefreshDate
+            errorMessage = "Refresh failed — using bundled content. \(error.localizedDescription)"
         }
         isRefreshing = false
     }

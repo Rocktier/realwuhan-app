@@ -10,6 +10,7 @@ struct RealWuhanApp: App {
                 ContentView()
                 .environmentObject(networkMonitor)
                 .tint(DesignSystem.accent)
+                .onAppear { networkMonitor.start() }
                 .task { await ContentClient.shared.bootstrapOfflineCacheOnce() }
         }
     }

@@ -38,6 +38,16 @@ final class SurvivalViewModel: ObservableObject {
         return tips.sorted { (order[$0.priority.lowercased()] ?? 3) < (order[$1.priority.lowercased()] ?? 3) }
     }
 
+    func loadBundled() async {
+        if let cached = try? await repository.offlineFirstTips() {
+            tips = cached
+        } else {
+            tips = []
+        }
+        isOnline = false
+        errorMessage = nil
+    }
+
     func load() async {
         await cancelScheduledLoad()
         loadTask = Task { [weak self] in
@@ -246,6 +256,11 @@ struct SurvivalView: View {
                     .font(DesignSystem.Typeface.subheadline)
                     .foregroundStyle(DesignSystem.warmRed)
             }
+            Button("Show bundled") {
+                Task { await viewModel.loadBundled() }
+            }
+            .font(DesignSystem.Typeface.subheadline.weight(.medium))
+            .tint(DesignSystem.textTertiary)
         }
         .padding(DesignSystem.Space.lg)
         .nothingCard()
