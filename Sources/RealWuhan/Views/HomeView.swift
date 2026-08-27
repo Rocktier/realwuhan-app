@@ -91,7 +91,7 @@ struct HomeView: View {
                 Section("Articles") {
                     ForEach(results.articles) { article in
                         NavigationLink {
-                            ArticleDetailView(slug: article.slug)
+                            ArticleDetailView(article: article)
                         } label: {
                             VStack(alignment: .leading, spacing: 2) {
                                 Text(article.title)
@@ -181,7 +181,6 @@ struct HomeView: View {
                 #endif
             }
             .task { await viewModel.load() }
-        }
     }
 
     // MARK: - Featured
