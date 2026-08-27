@@ -137,11 +137,17 @@ struct HomeView: View {
                 }
             }
             if results.articles.isEmpty && results.places.isEmpty && results.tips.isEmpty {
+                #if os(iOS)
                 ContentUnavailableView.search(text: searchVM.searchText)
+                #else
+                ContentUnavailableView("No Results", systemImage: "magnifyingglass")
+                #endif
             }
         }
+        #if os(iOS)
         .listStyle(.insetGrouped)
         .scrollDismissesKeyboard(.immediately)
+        #endif
     }
 
     private var homeContent: some View {

@@ -7,45 +7,72 @@ on:
     branches: [main, master]
   workflow_dispatch:
 
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   test:
-    name: Test
+    name: Test (xcodegen + simulator)
     runs-on: macos-15
     timeout-minutes: 15
 
     steps:
       - uses: actions/checkout@v4
 
-      - name: Select Xcode
-        run: xcodebuild -version
-
-      - name: Run SPM tests
+      - name: Select latest Xcode
         run: |
-          set -o pipefail
-          xcodebuild test \
-            -scheme RealWuhan \
-            -destination 'platform=iOS Simulator,name=iPhone 16 Pro' \
-            -skipPackagePluginValidation \
-            CODE_SIGNING_ALLOWED=NO \
-            2>&1 | xcpretty
-
-  build:
-    name: Build
-    runs-on: macos-15
-    timeout-minutes: 15
-
-    steps:
-      - uses: actions/checkout@v4
-
-      - name: Select Xcode
-        run: xcodebuild -version
+          ls /Applications/ | grep -i xcode | sort -V | tail -1 | while read xcode; do
+            sudo xcode-select -s "/Applications/$xcode/Contents/Developer"
+          done
+          xcodebuild -version
 
       - name: Install tools
-        run: brew install xcodegen
+        run: |
+          brew install xcodegen
+          gem install xcpretty --no-document
 
       - name: Generate project
         run: |
-          rm -f RealWuhan.xcodeproj
+          rm -f Package.swift RealWuhan.xcodeproj
+          xcodegen generate
+
+      - name: Run tests (xcodebuild + simulator)
+        run: |
+          set -o pipefail
+          xcodebuild test \
+            -project RealWuhan.xcodeproj \
+            -scheme RealWuhan \
+            -sdk iphonesimulator \
+            -destination 'platform=iOS Simulator,name=iPhone 16 Pro' \
+            -skipPackagePluginValidation \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" DEVELOPMENT_TEAM="" \
+            2>&1 | xcpretty
+
+  build:
+    name: Build (xcodegen)
+    runs-on: macos-15
+    timeout-minutes: 15
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Select latest Xcode
+        run: |
+          ls /Applications/ | grep -i xcode | sort -V | tail -1 | while read xcode; do
+            sudo xcode-select -s "/Applications/$xcode/Contents/Developer"
+          done
+          xcodebuild -version
+
+      - name: Install tools
+        run: |
+          brew install xcodegen
+          gem install xcpretty --no-document
+
+      - name: Generate project
+        run: |
+          rm -f Package.swift RealWuhan.xcodeproj
           xcodegen generate
 
       - name: Build (Release)
