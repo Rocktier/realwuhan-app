@@ -8,10 +8,31 @@ on:
   workflow_dispatch:
 
 jobs:
-  build-and-test:
-    name: Build & Test
+  test:
+    name: Test
     runs-on: macos-15
-    timeout-minutes: 30
+    timeout-minutes: 15
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Select Xcode
+        run: xcodebuild -version
+
+      - name: Run SPM tests
+        run: |
+          set -o pipefail
+          xcodebuild test \
+            -scheme RealWuhan \
+            -destination 'platform=iOS Simulator,name=iPhone 16 Pro' \
+            -skipPackagePluginValidation \
+            CODE_SIGNING_ALLOWED=NO \
+            2>&1 | xcpretty
+
+  build:
+    name: Build
+    runs-on: macos-15
+    timeout-minutes: 15
 
     steps:
       - uses: actions/checkout@v4
@@ -20,47 +41,20 @@ jobs:
         run: xcodebuild -version
 
       - name: Install tools
-        run: |
-          brew install xcodegen
-          gem install xcpretty --no-document
+        run: brew install xcodegen
 
       - name: Generate project
         run: |
-          rm -f Package.swift RealWuhan.xcodeproj
+          rm -f RealWuhan.xcodeproj
           xcodegen generate
 
-      - name: Resolve simulator
-        id: sim
-        run: |
-          DEST=$(xcrun simctl list devices available -j | python3 -c "
-          import json,sys
-          d=json.load(sys.stdin)['devices']
-          for r in d:
-            if 'iOS' in r:
-              for v in d[r]:
-                if v['isAvailable']:
-                  print(f'platform=iOS Simulator,id={v[\"udid\"]}');sys.exit(0)
-          sys.exit(1)
-          ")
-          echo "destination=$DEST" >> $GITHUB_OUTPUT
-
-      - name: Build & test
+      - name: Build (Release)
         run: |
           set -o pipefail
-          xcodebuild build-for-testing \
+          xcodebuild build \
             -project RealWuhan.xcodeproj \
             -scheme RealWuhan \
-            -destination "${{ steps.sim.outputs.destination }}" \
-            -configuration Debug \
-            -derivedDataPath ./DerivedData \
-            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO \
-            CODE_SIGN_IDENTITY="" DEVELOPMENT_TEAM="" \
-            2>&1 | xcpretty && \
-          xcodebuild test-without-building \
-            -project RealWuhan.xcodeproj \
-            -scheme RealWuhan \
-            -destination "${{ steps.sim.outputs.destination }}" \
-            -configuration Debug \
+            -configuration Release \
             -derivedDataPath ./DerivedData \
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO \
             CODE_SIGN_IDENTITY="" DEVELOPMENT_TEAM="" \
