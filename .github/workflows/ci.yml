@@ -28,15 +28,14 @@ jobs:
           xcodebuild -version
 
       - name: Install tools
-        run: |
-          brew install xcodegen
+        run: brew install xcodegen
 
       - name: Generate project
         run: |
           rm -f Package.swift RealWuhan.xcodeproj
           xcodegen generate
 
-      - name: Run tests (xcodebuild + simulator)
+      - name: Build and test
         run: |
           xcodebuild test \
             -project RealWuhan.xcodeproj \

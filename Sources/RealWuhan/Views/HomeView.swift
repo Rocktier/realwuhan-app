@@ -79,7 +79,7 @@ struct HomeView: View {
                 searchResultsView
             }
         }
-        .searchable(text: $searchVM.searchText, placement: .tabBar, prompt: "Search articles, places, tips…")
+        .searchable(text: $searchVM.searchText, prompt: "Search articles, places, tips…")
         .task { await searchVM.load() }
     }
 
