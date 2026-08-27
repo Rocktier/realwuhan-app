@@ -68,10 +68,83 @@ final class HomeViewModel: ObservableObject {
 struct HomeView: View {
     @StateObject private var networkMonitor = NetworkMonitor.shared
     @StateObject private var viewModel = HomeViewModel()
+    @StateObject private var searchVM = SearchViewModel()
     @Binding var tabSelection: ContentView.Tab
 
     var body: some View {
         NavigationStack {
+            if searchVM.searchText.isEmpty {
+                homeContent
+            } else {
+                searchResultsView
+            }
+        }
+        .searchable(text: $searchVM.searchText, placement: .tabBar, prompt: "Search articles, places, tips…")
+        .task { await searchVM.load() }
+    }
+
+    @ViewBuilder
+    private var searchResultsView: some View {
+        let results = searchVM.search(searchVM.searchText)
+        List {
+            if !results.articles.isEmpty {
+                Section("Articles") {
+                    ForEach(results.articles) { article in
+                        NavigationLink {
+                            ArticleDetailView(slug: article.slug)
+                        } label: {
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(article.title)
+                                    .font(DesignSystem.Typeface.subheadline.weight(.medium))
+                                    .foregroundStyle(DesignSystem.textPrimary)
+                                    .lineLimit(1)
+                                Text(article.summary)
+                                    .font(DesignSystem.Typeface.caption)
+                                    .foregroundStyle(DesignSystem.textTertiary)
+                                    .lineLimit(1)
+                            }
+                        }
+                    }
+                }
+            }
+            if !results.places.isEmpty {
+                Section("Places") {
+                    ForEach(results.places) { place in
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(place.name)
+                                .font(DesignSystem.Typeface.subheadline.weight(.medium))
+                                .foregroundStyle(DesignSystem.textPrimary)
+                            Text("\(place.category) · \(place.district)")
+                                .font(DesignSystem.Typeface.caption)
+                                .foregroundStyle(DesignSystem.textTertiary)
+                        }
+                    }
+                }
+            }
+            if !results.tips.isEmpty {
+                Section("Tips") {
+                    ForEach(results.tips) { tip in
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(tip.title)
+                                .font(DesignSystem.Typeface.subheadline.weight(.medium))
+                                .foregroundStyle(DesignSystem.textPrimary)
+                            Text(tip.body)
+                                .font(DesignSystem.Typeface.caption)
+                                .foregroundStyle(DesignSystem.textTertiary)
+                                .lineLimit(2)
+                        }
+                    }
+                }
+            }
+            if results.articles.isEmpty && results.places.isEmpty && results.tips.isEmpty {
+                ContentUnavailableView.search(text: searchVM.searchText)
+            }
+        }
+        .listStyle(.insetGrouped)
+        .scrollDismissesKeyboard(.immediately)
+    }
+
+    private var homeContent: some View {
             ScrollView {
                 VStack(spacing: DesignSystem.Space.xl) {
                     if let article = viewModel.featuredArticle {

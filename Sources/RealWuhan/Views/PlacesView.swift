@@ -1,4 +1,5 @@
 import SwiftUI
+import MapKit
 
 @MainActor
 final class PlacesViewModel: ObservableObject {
@@ -89,35 +90,17 @@ final class PlacesViewModel: ObservableObject {
 struct PlacesView: View {
     @State private var viewModel = PlacesViewModel()
     @State private var selectedPlace: Place?
+    @State private var showMap = false
     @Environment(\.openURL) private var openURL
 
     var body: some View {
         NavigationStack {
-            ScrollView {
-                VStack(spacing: DesignSystem.Space.md) {
-                    if !viewModel.categories.isEmpty {
-                        categoryFilter
-                    }
-
-                    if viewModel.isLoading && viewModel.places.isEmpty {
-                        loadingView
-                    } else if let error = viewModel.errorMessage, viewModel.places.isEmpty {
-                        errorView(error: error)
-                    } else if viewModel.filteredPlaces.isEmpty {
-                        if viewModel.hasSearchText || viewModel.selectedCategory != nil {
-                            searchEmptyState
-                        } else {
-                            emptyState
-                        }
-                    } else {
-                        ForEach(viewModel.filteredPlaces) { place in
-                            placeCard(place)
-                        }
-                    }
+            Group {
+                if showMap {
+                    placesMap
+                } else {
+                    placesList
                 }
-                .padding(.horizontal, DesignSystem.Space.lg)
-                .padding(.top, DesignSystem.Space.sm)
-                .padding(.bottom, DesignSystem.Space.xxl)
             }
             .navigationTitle("Places")
             .modernListBackground()
@@ -129,6 +112,64 @@ struct PlacesView: View {
             #endif
             .refreshable { await viewModel.load() }
             .task { await viewModel.load() }
+            .toolbar {
+                #if os(iOS)
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button {
+                        showMap.toggle()
+                    } label: {
+                        Image(systemName: showMap ? "list.bullet" : "map")
+                    }
+                    .tint(DesignSystem.accent)
+                }
+                #endif
+            }
+        }
+    }
+
+    // MARK: - Map
+
+    private var placesMap: some View {
+        let places = viewModel.filteredPlaces
+        return Map {
+            ForEach(places) { place in
+                if let coord = place.coordinate {
+                    Marker(place.name, coordinate: CLLocationCoordinate2D(
+                        latitude: coord.latitude,
+                        longitude: coord.longitude
+                    ))
+                    .tint(DesignSystem.accent)
+                }
+            }
+        }
+    }
+
+    private var placesList: some View {
+        ScrollView {
+            VStack(spacing: DesignSystem.Space.md) {
+                if !viewModel.categories.isEmpty {
+                    categoryFilter
+                }
+
+                if viewModel.isLoading && viewModel.places.isEmpty {
+                    loadingView
+                } else if let error = viewModel.errorMessage, viewModel.places.isEmpty {
+                    errorView(error: error)
+                } else if viewModel.filteredPlaces.isEmpty {
+                    if viewModel.hasSearchText || viewModel.selectedCategory != nil {
+                        searchEmptyState
+                    } else {
+                        emptyState
+                    }
+                } else {
+                    ForEach(viewModel.filteredPlaces) { place in
+                        placeCard(place)
+                    }
+                }
+            }
+            .padding(.horizontal, DesignSystem.Space.lg)
+            .padding(.top, DesignSystem.Space.sm)
+            .padding(.bottom, DesignSystem.Space.xxl)
         }
     }
 
