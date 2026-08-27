@@ -33,7 +33,6 @@ targets:
     sources:
       - Sources/RealWuhan
       - RealWuhan/Info.plist
-      - RealWuhan/Assets.xcassets
       - content
     info:
       path: RealWuhan/Info.plist
@@ -41,6 +40,7 @@ targets:
       base:
         INFOPLIST_KEY_UILaunchScreen_Generation: "NO"
         INFOPLIST_KEY_UIApplicationSceneManifest_Generation: "NO"
+        SWIFT_INSTALL_MODULES: "NO"
     scheme:
       shared: true
       testTargets:
@@ -58,6 +58,5 @@ targets:
         GENERATE_INFOPLIST_FILE: "YES"
         ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES: "NO"
         SWIFT_INSTALL_MODULES: "NO"
-        SWIFT_INSTALL_OBJC_HEADER: "NO"
         SWIFT_EMIT_MODULE: "NO"
         SKIP_INSTALL: "YES"
