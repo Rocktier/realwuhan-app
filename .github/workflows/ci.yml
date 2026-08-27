@@ -35,14 +35,24 @@ jobs:
           rm -f Package.swift RealWuhan.xcodeproj
           xcodegen generate
 
-      - name: Build and test
+      - name: Build for testing
         run: |
-          xcodebuild test \
+          xcodebuild build-for-testing \
             -project RealWuhan.xcodeproj \
             -scheme RealWuhan \
             -sdk iphonesimulator \
             -destination 'platform=iOS Simulator,name=iPhone 16 Pro' \
             -skipPackagePluginValidation \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" DEVELOPMENT_TEAM=""
+
+      - name: Test without building
+        run: |
+          xcodebuild test-without-building \
+            -project RealWuhan.xcodeproj \
+            -scheme RealWuhan \
+            -sdk iphonesimulator \
+            -destination 'platform=iOS Simulator,name=iPhone 16 Pro' \
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO \
             CODE_SIGN_IDENTITY="" DEVELOPMENT_TEAM=""
 
