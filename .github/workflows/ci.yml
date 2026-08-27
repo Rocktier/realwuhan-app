@@ -47,7 +47,16 @@ jobs:
       - name: Build & test
         run: |
           set -o pipefail
-          xcodebuild test \
+          xcodebuild build-for-testing \
+            -project RealWuhan.xcodeproj \
+            -scheme RealWuhan \
+            -destination "${{ steps.sim.outputs.destination }}" \
+            -configuration Debug \
+            -derivedDataPath ./DerivedData \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" DEVELOPMENT_TEAM="" \
+            2>&1 | xcpretty && \
+          xcodebuild test-without-building \
             -project RealWuhan.xcodeproj \
             -scheme RealWuhan \
             -destination "${{ steps.sim.outputs.destination }}" \
