@@ -13,7 +13,7 @@ concurrency:
 
 jobs:
   test:
-    name: Test (xcodegen + simulator)
+    name: Test (SPM + simulator)
     runs-on: macos-15
     timeout-minutes: 15
 
@@ -27,32 +27,19 @@ jobs:
           done
           xcodebuild -version
 
-      - name: Install tools
-        run: brew install xcodegen
-
-      - name: Generate project
+      - name: Resolve package dependencies
         run: |
-          rm -f Package.swift RealWuhan.xcodeproj
-          xcodegen generate
+          xcodebuild -resolvePackageDependencies \
+            -scheme RealWuhan \
+            CODE_SIGNING_ALLOWED=NO
 
-      - name: Build for testing
+      - name: Test
         run: |
-          xcodebuild build-for-testing \
-            -project RealWuhan.xcodeproj \
+          xcodebuild test \
             -scheme RealWuhan \
             -sdk iphonesimulator \
             -destination 'platform=iOS Simulator,name=iPhone 16 Pro' \
             -skipPackagePluginValidation \
-            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO \
-            CODE_SIGN_IDENTITY="" DEVELOPMENT_TEAM=""
-
-      - name: Test without building
-        run: |
-          xcodebuild test-without-building \
-            -project RealWuhan.xcodeproj \
-            -scheme RealWuhan \
-            -sdk iphonesimulator \
-            -destination 'platform=iOS Simulator,name=iPhone 16 Pro' \
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO \
             CODE_SIGN_IDENTITY="" DEVELOPMENT_TEAM=""
 
