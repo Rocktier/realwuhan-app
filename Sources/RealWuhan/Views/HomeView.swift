@@ -69,6 +69,8 @@ struct HomeView: View {
     @StateObject private var networkMonitor = NetworkMonitor.shared
     @StateObject private var viewModel = HomeViewModel()
     @StateObject private var searchVM = SearchViewModel()
+    @StateObject private var favStore = FavoritesStore.shared
+    @StateObject private var favVM = FavoritesViewModel()
     @Binding var tabSelection: ContentView.Tab
 
     var body: some View {
@@ -162,6 +164,8 @@ struct HomeView: View {
                     statusSection
 
                     offlinePackageSection
+
+                    bookmarksSection
                 }
                 .padding(.horizontal, DesignSystem.Space.lg)
                 .padding(.top, DesignSystem.Space.sm)
@@ -402,6 +406,67 @@ struct HomeView: View {
                     .foregroundStyle(DesignSystem.warmRed)
                     .padding(.top, DesignSystem.Space.xs)
             }
+        }
+    }
+
+    // MARK: - Bookmarks section
+
+    @ViewBuilder
+    private var bookmarksSection: some View {
+        if !favStore.isEmpty {
+            VStack(alignment: .leading, spacing: DesignSystem.Space.sm) {
+                DesignSystem.sectionLabel("Bookmarks")
+
+                VStack(alignment: .leading, spacing: DesignSystem.Space.md) {
+                    ForEach(favStore.recentItems) { item in
+                        HStack(spacing: DesignSystem.Space.sm) {
+                            Image(systemName: iconForFavoriteType(item.type))
+                                .font(.caption)
+                                .foregroundStyle(DesignSystem.textTertiary)
+                                .frame(width: 20)
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(item.title)
+                                    .font(DesignSystem.Typeface.subheadline.weight(.medium))
+                                    .foregroundStyle(DesignSystem.textPrimary)
+                                    .lineLimit(1)
+                                Text(item.summary)
+                                    .font(DesignSystem.Typeface.caption)
+                                    .foregroundStyle(DesignSystem.textTertiary)
+                                    .lineLimit(1)
+                            }
+                            Spacer()
+                            Button {
+                                favStore.remove(item.id)
+                            } label: {
+                                Image(systemName: "xmark")
+                                    .font(.caption2)
+                                    .foregroundStyle(DesignSystem.textTertiary)
+                            }
+                            .buttonStyle(.plain)
+                        }
+                    }
+
+                    if favStore.totalCount > 5 {
+                        NavigationLink {
+                            BookmarksListView()
+                        } label: {
+                            Text("View all (\(favStore.totalCount))")
+                                .font(DesignSystem.Typeface.subheadline.weight(.medium))
+                                .foregroundStyle(DesignSystem.textTertiary)
+                        }
+                    }
+                }
+                .padding(DesignSystem.Space.lg)
+                .nothingCard()
+            }
+        }
+    }
+
+    private func iconForFavoriteType(_ type: FavoriteItem.FavoriteType) -> String {
+        switch type {
+        case .article: return "book"
+        case .place: return "mappin"
+        case .tip: return "lightbulb"
         }
     }
 }

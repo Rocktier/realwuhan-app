@@ -91,7 +91,21 @@ struct PlacesView: View {
     @State private var viewModel = PlacesViewModel()
     @State private var selectedPlace: Place?
     @State private var showMap = false
+    @State private var sortByNearest = false
+    @StateObject private var favStore = FavoritesStore.shared
+    @StateObject private var locationService = LocationService.shared
     @Environment(\.openURL) private var openURL
+
+    private var sortedPlaces: [Place] {
+        let filtered = viewModel.filteredPlaces
+        guard sortByNearest, let userLoc = locationService.userLocation else { return filtered }
+        return filtered.sorted { a, b in
+            guard let ca = a.coordinate, let cb = b.coordinate else { return false }
+            let locA = CLLocation(latitude: ca.latitude, longitude: ca.longitude)
+            let locB = CLLocation(latitude: cb.latitude, longitude: cb.longitude)
+            return userLoc.distance(from: locA) < userLoc.distance(from: locB)
+        }
+    }
 
     var body: some View {
         NavigationStack {
@@ -112,6 +126,7 @@ struct PlacesView: View {
             #endif
             .refreshable { await viewModel.load() }
             .task { await viewModel.load() }
+            .onAppear { locationService.requestPermission() }
             .toolbar {
                 #if os(iOS)
                 ToolbarItem(placement: .topBarTrailing) {
@@ -155,14 +170,14 @@ struct PlacesView: View {
                     loadingView
                 } else if let error = viewModel.errorMessage, viewModel.places.isEmpty {
                     errorView(error: error)
-                } else if viewModel.filteredPlaces.isEmpty {
+                } else if sortedPlaces.isEmpty {
                     if viewModel.hasSearchText || viewModel.selectedCategory != nil {
                         searchEmptyState
                     } else {
                         emptyState
                     }
                 } else {
-                    ForEach(viewModel.filteredPlaces) { place in
+                    ForEach(sortedPlaces) { place in
                         placeCard(place)
                     }
                 }
@@ -178,12 +193,20 @@ struct PlacesView: View {
     private var categoryFilter: some View {
         ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: DesignSystem.Space.sm) {
-                categoryChip(title: "All", isSelected: viewModel.selectedCategory == nil) {
+                categoryChip(title: "All", isSelected: viewModel.selectedCategory == nil && !sortByNearest) {
                     viewModel.selectedCategory = nil
+                    sortByNearest = false
+                }
+                if locationService.isAuthorized {
+                    categoryChip(title: "Nearest", isSelected: sortByNearest) {
+                        sortByNearest = true
+                        viewModel.selectedCategory = nil
+                    }
                 }
                 ForEach(viewModel.categories, id: \.self) { category in
-                    categoryChip(title: category, isSelected: viewModel.selectedCategory == category) {
+                    categoryChip(title: category, isSelected: viewModel.selectedCategory == category && !sortByNearest) {
                         viewModel.selectedCategory = category
+                        sortByNearest = false
                     }
                 }
             }
@@ -219,6 +242,20 @@ struct PlacesView: View {
                         .font(DesignSystem.Typeface.headline)
                         .foregroundStyle(DesignSystem.textPrimary)
                     Spacer()
+                    Button {
+                        favStore.toggle(FavoriteItem(
+                            id: place.id,
+                            type: .place,
+                            title: place.name,
+                            summary: "\(place.category) · \(place.district)",
+                            dateSaved: Date()
+                        ))
+                    } label: {
+                        Image(systemName: favStore.isSaved(place.id) ? "star.fill" : "star")
+                            .font(.caption)
+                            .foregroundStyle(favStore.isSaved(place.id) ? DesignSystem.warmAmber : DesignSystem.textTertiary)
+                    }
+                    .buttonStyle(.plain)
                     if place.englishFriendly == true {
                         Label("English OK", systemImage: "checkmark.seal.fill")
                             .font(DesignSystem.Typeface.caption2.weight(.medium))
@@ -234,6 +271,15 @@ struct PlacesView: View {
                         .font(DesignSystem.Typeface.body)
                         .foregroundStyle(DesignSystem.textSecondary)
                         .lineLimit(2)
+                    Spacer()
+                    if let dist = distanceString(for: place) {
+                        Text(dist)
+                            .font(DesignSystem.Typeface.caption2.weight(.medium))
+                            .foregroundStyle(DesignSystem.textTertiary)
+                            .padding(.horizontal, 8)
+                            .padding(.vertical, 3)
+                            .background(Capsule().fill(DesignSystem.card))
+                    }
                 }
 
                 HStack(spacing: DesignSystem.Space.md) {
@@ -308,6 +354,14 @@ struct PlacesView: View {
         case "mobile pay": return DesignSystem.warmAmber
         default: return DesignSystem.textTertiary
         }
+    }
+
+    private func distanceString(for place: Place) -> String? {
+        guard let distance = locationService.distance(to: place) else { return nil }
+        if distance < 1000 {
+            return "\(Int(distance)) m"
+        }
+        return String(format: "%.1f km", distance / 1000)
     }
 
     // MARK: - Place detail

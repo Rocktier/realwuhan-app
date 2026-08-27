@@ -81,27 +81,18 @@ final class SurvivalViewModel: ObservableObject {
 
 struct SurvivalView: View {
     @State private var viewModel = SurvivalViewModel()
+    @StateObject private var metroVM = MetroViewModel()
+    @StateObject private var phraseVM = PhrasebookViewModel()
+    @StateObject private var favStore = FavoritesStore.shared
     @Environment(\.openURL) private var openURL
 
     var body: some View {
         NavigationStack {
             ScrollView {
-                VStack(spacing: DesignSystem.Space.md) {
-                    if viewModel.isLoading && viewModel.tips.isEmpty {
-                        loadingView
-                    } else if let error = viewModel.errorMessage, viewModel.tips.isEmpty {
-                        errorView(error: error)
-                    } else if viewModel.filteredTips.isEmpty {
-                        if viewModel.hasSearchText {
-                            searchEmptyState
-                        } else {
-                            emptyState
-                        }
-                    } else {
-                        ForEach(viewModel.filteredTips) { tip in
-                            tipCard(tip)
-                        }
-                    }
+                VStack(spacing: DesignSystem.Space.xl) {
+                    metroSection
+                    phrasesSection
+                    tipsSection
                 }
                 .padding(.horizontal, DesignSystem.Space.lg)
                 .padding(.top, DesignSystem.Space.sm)
@@ -117,6 +108,213 @@ struct SurvivalView: View {
             #endif
             .refreshable { await viewModel.load() }
             .task { await viewModel.load() }
+            .task { metroVM.load() }
+            .task { phraseVM.load() }
+        }
+    }
+
+    // MARK: - Metro section
+
+    @ViewBuilder
+    private var metroSection: some View {
+        VStack(alignment: .leading, spacing: DesignSystem.Space.sm) {
+            DesignSystem.sectionLabel("Transport")
+
+            if metroVM.isLoading {
+                HStack {
+                    ProgressView().tint(DesignSystem.accent)
+                    Text("Loading metro…")
+                        .font(DesignSystem.Typeface.caption)
+                        .foregroundStyle(DesignSystem.textSecondary)
+                }
+                .padding(.vertical, DesignSystem.Space.sm)
+            } else if let error = metroVM.errorMessage {
+                Text(error)
+                    .font(DesignSystem.Typeface.caption)
+                    .foregroundStyle(DesignSystem.warmRed)
+                    .padding(.vertical, DesignSystem.Space.sm)
+            } else {
+                VStack(alignment: .leading, spacing: DesignSystem.Space.sm) {
+                    ForEach(metroVM.lines) { line in
+                        NavigationLink {
+                            metroLineDetail(line)
+                        } label: {
+                            HStack {
+                                Circle()
+                                    .fill(line.color)
+                                    .frame(width: 12, height: 12)
+                                Text(line.name)
+                                    .font(DesignSystem.Typeface.subheadline.weight(.medium))
+                                    .foregroundStyle(DesignSystem.textPrimary)
+                                Text(line.nameZh)
+                                    .font(DesignSystem.Typeface.caption)
+                                    .foregroundStyle(DesignSystem.textTertiary)
+                                Spacer()
+                                Text("\(line.stations.count) stations")
+                                    .font(DesignSystem.Typeface.caption2)
+                                    .foregroundStyle(DesignSystem.textTertiary)
+                                Image(systemName: "chevron.right")
+                                    .font(.caption2)
+                                    .foregroundStyle(DesignSystem.textTertiary)
+                            }
+                            .padding(.vertical, 6)
+                        }
+                        .buttonStyle(.plain)
+                    }
+                }
+                .padding(DesignSystem.Space.lg)
+                .nothingCard()
+            }
+        }
+    }
+
+    @ViewBuilder
+    private func metroLineDetail(_ line: MetroLine) -> some View {
+        List {
+            Section {
+                ForEach(line.stations) { station in
+                    HStack {
+                        Circle()
+                            .fill(line.color)
+                            .frame(width: 8, height: 8)
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(station.name)
+                                .font(DesignSystem.Typeface.subheadline.weight(.medium))
+                                .foregroundStyle(DesignSystem.textPrimary)
+                            Text(station.nameZh)
+                                .font(DesignSystem.Typeface.caption)
+                                .foregroundStyle(DesignSystem.textTertiary)
+                        }
+                        Spacer()
+                        if station.isInterchange {
+                            Image(systemName: "arrow.triangle.swap")
+                                .font(.caption2)
+                                .foregroundStyle(DesignSystem.warmAmber)
+                        }
+                    }
+                    .padding(.vertical, 2)
+                }
+            } header: {
+                HStack {
+                    Circle().fill(line.color).frame(width: 16, height: 16)
+                    Text("\(line.name) \(line.nameZh)")
+                        .font(DesignSystem.Typeface.headline)
+                }
+            }
+        }
+        .listStyle(.insetGrouped)
+        .navigationTitle(line.name)
+    }
+
+    // MARK: - Phrases section
+
+    @ViewBuilder
+    private var phrasesSection: some View {
+        VStack(alignment: .leading, spacing: DesignSystem.Space.sm) {
+            DesignSystem.sectionLabel("Phrasebook")
+
+            if phraseVM.isLoading {
+                HStack {
+                    ProgressView().tint(DesignSystem.accent)
+                    Text("Loading phrases…")
+                        .font(DesignSystem.Typeface.caption)
+                        .foregroundStyle(DesignSystem.textSecondary)
+                }
+                .padding(.vertical, DesignSystem.Space.sm)
+            } else if let error = phraseVM.errorMessage {
+                Text(error)
+                    .font(DesignSystem.Typeface.caption)
+                    .foregroundStyle(DesignSystem.warmRed)
+                    .padding(.vertical, DesignSystem.Space.sm)
+            } else {
+                VStack(alignment: .leading, spacing: DesignSystem.Space.sm) {
+                    ForEach(phraseVM.categories) { category in
+                        NavigationLink {
+                            phraseCategoryDetail(category)
+                        } label: {
+                            HStack {
+                                Image(systemName: category.icon)
+                                    .font(.subheadline)
+                                    .foregroundStyle(DesignSystem.accent)
+                                    .frame(width: 28)
+                                Text(category.name)
+                                    .font(DesignSystem.Typeface.subheadline.weight(.medium))
+                                    .foregroundStyle(DesignSystem.textPrimary)
+                                Spacer()
+                                let count = phraseVM.phrases.filter { $0.category == category.id }.count
+                                Text("\(count)")
+                                    .font(DesignSystem.Typeface.caption2)
+                                    .foregroundStyle(DesignSystem.textTertiary)
+                                Image(systemName: "chevron.right")
+                                    .font(.caption2)
+                                    .foregroundStyle(DesignSystem.textTertiary)
+                            }
+                            .padding(.vertical, 6)
+                        }
+                        .buttonStyle(.plain)
+                    }
+                }
+                .padding(DesignSystem.Space.lg)
+                .nothingCard()
+            }
+        }
+    }
+
+    @ViewBuilder
+    private func phraseCategoryDetail(_ category: PhraseCategory) -> some View {
+        let phrases = phraseVM.phrases.filter { $0.category == category.id }
+        List {
+            ForEach(phrases) { phrase in
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(phrase.english)
+                        .font(DesignSystem.Typeface.subheadline.weight(.medium))
+                        .foregroundStyle(DesignSystem.textPrimary)
+                    HStack(spacing: 8) {
+                        Text(phrase.chinese)
+                            .font(DesignSystem.Typeface.subheadline)
+                            .foregroundStyle(DesignSystem.textSecondary)
+                        Text(phrase.pinyin)
+                            .font(DesignSystem.Typeface.caption)
+                            .foregroundStyle(DesignSystem.textTertiary)
+                    }
+                }
+                .padding(.vertical, 4)
+                .swipeActions {
+                    Button {
+                        phraseVM.speak(phrase)
+                    } label: {
+                        Label("Speak", systemImage: "speaker.wave.2.fill")
+                    }
+                    .tint(DesignSystem.accent)
+                }
+            }
+        }
+        .listStyle(.insetGrouped)
+        .navigationTitle(category.name)
+    }
+
+    // MARK: - Tips section
+
+    @ViewBuilder
+    private var tipsSection: some View {
+        VStack(alignment: .leading, spacing: DesignSystem.Space.sm) {
+            DesignSystem.sectionLabel("Survival Tips")
+
+            if viewModel.isLoading && viewModel.tips.isEmpty {
+                loadingView
+            } else if let error = viewModel.errorMessage, viewModel.tips.isEmpty {
+                errorView(error: error)
+            } else if viewModel.filteredTips.isEmpty {
+                if viewModel.hasSearchText {
+                    searchEmptyState
+                } else {
+                    emptyState
+                }
+            } else {
+                ForEach(viewModel.filteredTips) { tip in
+                    tipCard(tip)
+                }
+            }
         }
     }
 
@@ -130,6 +328,20 @@ struct SurvivalView: View {
                     .font(DesignSystem.Typeface.headline)
                     .foregroundStyle(DesignSystem.textPrimary)
                 Spacer()
+                Button {
+                    favStore.toggle(FavoriteItem(
+                        id: tip.id,
+                        type: .tip,
+                        title: tip.title,
+                        summary: tip.body,
+                        dateSaved: Date()
+                    ))
+                } label: {
+                    Image(systemName: favStore.isSaved(tip.id) ? "star.fill" : "star")
+                        .font(.caption)
+                        .foregroundStyle(favStore.isSaved(tip.id) ? DesignSystem.warmAmber : DesignSystem.textTertiary)
+                }
+                .buttonStyle(.plain)
                 priorityBadge(tip.priority)
             }
 

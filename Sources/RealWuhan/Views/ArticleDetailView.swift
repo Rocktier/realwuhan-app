@@ -45,6 +45,7 @@ final class ArticleDetailViewModel: ObservableObject {
 struct ArticleDetailView: View {
     let article: ArticleSummary
     @State private var viewModel = ArticleDetailViewModel()
+    @StateObject private var favStore = FavoritesStore.shared
     @Environment(\.openURL) private var openURL
 
     var body: some View {
@@ -67,9 +68,23 @@ struct ArticleDetailView: View {
         .toolbar {
             #if os(iOS)
             ToolbarItem(placement: .topBarTrailing) {
-                if let url = ContentClient.shared.canonicalURL(for: article) {
-                    ShareLink(item: url)
-                        .tint(DesignSystem.accent)
+                HStack(spacing: 4) {
+                    Button {
+                        favStore.toggle(FavoriteItem(
+                            id: article.id,
+                            type: .article,
+                            title: article.title,
+                            summary: article.summary,
+                            dateSaved: Date()
+                        ))
+                    } label: {
+                        Image(systemName: favStore.isSaved(article.id) ? "star.fill" : "star")
+                            .foregroundStyle(favStore.isSaved(article.id) ? DesignSystem.warmAmber : DesignSystem.accent)
+                    }
+                    if let url = ContentClient.shared.canonicalURL(for: article) {
+                        ShareLink(item: url)
+                            .tint(DesignSystem.accent)
+                    }
                 }
             }
             ToolbarItem(placement: .bottomBar) {

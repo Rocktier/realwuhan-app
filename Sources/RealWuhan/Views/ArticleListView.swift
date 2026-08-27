@@ -77,6 +77,7 @@ final class ArticleListViewModel: ObservableObject {
 
 struct ArticleListView: View {
     @State private var viewModel = ArticleListViewModel()
+    @StateObject private var favStore = FavoritesStore.shared
 
     var body: some View {
         NavigationStack {
@@ -125,10 +126,27 @@ struct ArticleListView: View {
     @ViewBuilder
     private func articleCard(_ article: ArticleSummary) -> some View {
         VStack(alignment: .leading, spacing: DesignSystem.Space.md) {
-            Text(article.title)
-                .font(DesignSystem.Typeface.headline)
-                .foregroundStyle(DesignSystem.textPrimary)
-                .lineLimit(2)
+            HStack(alignment: .firstTextBaseline) {
+                Text(article.title)
+                    .font(DesignSystem.Typeface.headline)
+                    .foregroundStyle(DesignSystem.textPrimary)
+                    .lineLimit(2)
+                Spacer()
+                Button {
+                    favStore.toggle(FavoriteItem(
+                        id: article.id,
+                        type: .article,
+                        title: article.title,
+                        summary: article.summary,
+                        dateSaved: Date()
+                    ))
+                } label: {
+                    Image(systemName: favStore.isSaved(article.id) ? "star.fill" : "star")
+                        .font(.caption)
+                        .foregroundStyle(favStore.isSaved(article.id) ? DesignSystem.warmAmber : DesignSystem.textTertiary)
+                }
+                .buttonStyle(.plain)
+            }
 
             Text(article.summary)
                 .font(DesignSystem.Typeface.body)
