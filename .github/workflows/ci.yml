@@ -30,7 +30,6 @@ jobs:
       - name: Install tools
         run: |
           brew install xcodegen
-          gem install xcpretty --no-document
 
       - name: Generate project
         run: |
@@ -39,7 +38,6 @@ jobs:
 
       - name: Run tests (xcodebuild + simulator)
         run: |
-          set -o pipefail
           xcodebuild test \
             -project RealWuhan.xcodeproj \
             -scheme RealWuhan \
@@ -47,8 +45,7 @@ jobs:
             -destination 'platform=iOS Simulator,name=iPhone 16 Pro' \
             -skipPackagePluginValidation \
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO \
-            CODE_SIGN_IDENTITY="" DEVELOPMENT_TEAM="" \
-            2>&1 | xcpretty
+            CODE_SIGN_IDENTITY="" DEVELOPMENT_TEAM=""
 
   build:
     name: Build (xcodegen)
@@ -66,9 +63,7 @@ jobs:
           xcodebuild -version
 
       - name: Install tools
-        run: |
-          brew install xcodegen
-          gem install xcpretty --no-document
+        run: brew install xcodegen
 
       - name: Generate project
         run: |
@@ -77,12 +72,10 @@ jobs:
 
       - name: Build (Release)
         run: |
-          set -o pipefail
           xcodebuild build \
             -project RealWuhan.xcodeproj \
             -scheme RealWuhan \
             -configuration Release \
             -derivedDataPath ./DerivedData \
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO \
-            CODE_SIGN_IDENTITY="" DEVELOPMENT_TEAM="" \
-            2>&1 | xcpretty
+            CODE_SIGN_IDENTITY="" DEVELOPMENT_TEAM=""
