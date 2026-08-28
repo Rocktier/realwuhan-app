@@ -96,6 +96,7 @@ struct SurvivalView: View {
                     phrasesSection
                     internetSection
                     foodSection
+                    budgetSection
                     tipsSection
                 }
                 .padding(.horizontal, DesignSystem.Space.lg)
@@ -518,6 +519,13 @@ struct SurvivalView: View {
         }
         .listStyle(.insetGrouped)
         .navigationTitle(section.title)
+    }
+
+    // MARK: - Budget section
+
+    @ViewBuilder
+    private var budgetSection: some View {
+        BudgetCalculatorView()
     }
 
     // MARK: - Tips section
