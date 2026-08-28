@@ -84,6 +84,7 @@ struct SurvivalView: View {
     @StateObject private var metroVM = MetroViewModel()
     @StateObject private var phraseVM = PhrasebookViewModel()
     @StateObject private var favStore = FavoritesStore.shared
+    @StateObject private var internetVM = InternetGuideViewModel()
     @Environment(\.openURL) private var openURL
 
     var body: some View {
@@ -92,6 +93,7 @@ struct SurvivalView: View {
                 VStack(spacing: DesignSystem.Space.xl) {
                     metroSection
                     phrasesSection
+                    internetSection
                     tipsSection
                 }
                 .padding(.horizontal, DesignSystem.Space.lg)
@@ -110,6 +112,7 @@ struct SurvivalView: View {
             .task { await viewModel.load() }
             .task { metroVM.load() }
             .task { phraseVM.load() }
+            .task { internetVM.load() }
         }
     }
 
@@ -291,6 +294,107 @@ struct SurvivalView: View {
         }
         .listStyle(.insetGrouped)
         .navigationTitle(category.name)
+    }
+
+    // MARK: - Internet Guide section
+
+    @ViewBuilder
+    private var internetSection: some View {
+        VStack(alignment: .leading, spacing: DesignSystem.Space.sm) {
+            DesignSystem.sectionLabel("Internet Guide")
+
+            if internetVM.isLoading {
+                HStack {
+                    ProgressView().tint(DesignSystem.accent)
+                    Text("Loading guide…")
+                        .font(DesignSystem.Typeface.caption)
+                        .foregroundStyle(DesignSystem.textSecondary)
+                }
+                .padding(.vertical, DesignSystem.Space.sm)
+            } else if let error = internetVM.errorMessage {
+                Text(error)
+                    .font(DesignSystem.Typeface.caption)
+                    .foregroundStyle(DesignSystem.warmRed)
+                    .padding(.vertical, DesignSystem.Space.sm)
+            } else {
+                VStack(alignment: .leading, spacing: DesignSystem.Space.sm) {
+                    ForEach(internetVM.sections) { section in
+                        NavigationLink {
+                            internetGuideSectionDetail(section)
+                        } label: {
+                            HStack {
+                                Image(systemName: section.icon)
+                                    .font(.subheadline)
+                                    .foregroundStyle(DesignSystem.accent)
+                                    .frame(width: 28)
+                                Text(section.title)
+                                    .font(DesignSystem.Typeface.subheadline.weight(.medium))
+                                    .foregroundStyle(DesignSystem.textPrimary)
+                                Spacer()
+                                let count = section.items.count
+                                Text("\(count)")
+                                    .font(DesignSystem.Typeface.caption2)
+                                    .foregroundStyle(DesignSystem.textTertiary)
+                                Image(systemName: "chevron.right")
+                                    .font(.caption2)
+                                    .foregroundStyle(DesignSystem.textTertiary)
+                            }
+                            .padding(.vertical, 6)
+                        }
+                        .buttonStyle(.plain)
+                    }
+                }
+                .padding(DesignSystem.Space.lg)
+                .nothingCard()
+            }
+        }
+    }
+
+    @ViewBuilder
+    private func internetGuideSectionDetail(_ section: InternetGuideSection) -> some View {
+        List {
+            ForEach(section.items) { item in
+                VStack(alignment: .leading, spacing: DesignSystem.Space.sm) {
+                    Text(item.title)
+                        .font(DesignSystem.Typeface.headline)
+                        .foregroundStyle(DesignSystem.textPrimary)
+
+                    if let subtitle = item.subtitle {
+                        Text(subtitle)
+                            .font(DesignSystem.Typeface.caption)
+                            .foregroundStyle(DesignSystem.textTertiary)
+                    }
+
+                    Text(item.body)
+                        .font(DesignSystem.Typeface.subheadline)
+                        .foregroundStyle(DesignSystem.textSecondary)
+                        .fixedSize(horizontal: false, vertical: true)
+
+                    if let steps = item.steps, !steps.isEmpty {
+                        VStack(alignment: .leading, spacing: DesignSystem.Space.xs) {
+                            Text("Steps:")
+                                .font(DesignSystem.Typeface.subheadline.weight(.semibold))
+                                .foregroundStyle(DesignSystem.textPrimary)
+                            ForEach(Array(steps.enumerated()), id: \.offset) { index, step in
+                                HStack(alignment: .top, spacing: DesignSystem.Space.sm) {
+                                    Text("\(index + 1).")
+                                        .font(DesignSystem.Typeface.subheadline)
+                                        .foregroundStyle(DesignSystem.accent)
+                                        .frame(width: 20, alignment: .leading)
+                                    Text(step)
+                                        .font(DesignSystem.Typeface.subheadline)
+                                        .foregroundStyle(DesignSystem.textSecondary)
+                                }
+                            }
+                        }
+                        .padding(.top, DesignSystem.Space.xs)
+                    }
+                }
+                .padding(.vertical, DesignSystem.Space.sm)
+            }
+        }
+        .listStyle(.insetGrouped)
+        .navigationTitle(section.title)
     }
 
     // MARK: - Tips section
