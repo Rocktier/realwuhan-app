@@ -86,6 +86,7 @@ struct SurvivalView: View {
     @StateObject private var favStore = FavoritesStore.shared
     @StateObject private var internetVM = InternetGuideViewModel()
     @StateObject private var foodVM = FoodGuideViewModel()
+    @StateObject private var weatherVM = WeatherGuideViewModel()
     @Environment(\.openURL) private var openURL
 
     var body: some View {
@@ -97,6 +98,7 @@ struct SurvivalView: View {
                     internetSection
                     foodSection
                     budgetSection
+                    weatherSection
                     tipsSection
                 }
                 .padding(.horizontal, DesignSystem.Space.lg)
@@ -117,6 +119,7 @@ struct SurvivalView: View {
             .task { phraseVM.load() }
             .task { internetVM.load() }
             .task { foodVM.load() }
+            .task { weatherVM.load() }
         }
     }
 
@@ -526,6 +529,13 @@ struct SurvivalView: View {
     @ViewBuilder
     private var budgetSection: some View {
         BudgetCalculatorView()
+    }
+
+    // MARK: - Weather section
+
+    @ViewBuilder
+    private var weatherSection: some View {
+        WeatherGuideView()
     }
 
     // MARK: - Tips section
