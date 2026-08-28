@@ -1,0 +1,161 @@
+import SwiftUI
+
+struct TripDetailView: View {
+    @ObservedObject var viewModel: TripViewModel
+    let tripId: String
+    @State private var editingName = false
+    @State private var editedName = ""
+    @State private var showingAddPlace = false
+    @State private var selectedDayId: String?
+    @StateObject private var placesVM = PlacesViewModel()
+
+    private var trip: Trip? { viewModel.trip(by: tripId) }
+
+    var body: some View {
+        Group {
+            if let trip = trip {
+                content(for: trip)
+            } else {
+                VStack(spacing: DesignSystem.Space.sm) {
+                    Image(systemName: "exclamationmark.triangle")
+                        .font(.system(size: 36))
+                        .foregroundStyle(DesignSystem.textTertiary)
+                    Text("Trip not found")
+                        .foregroundStyle(DesignSystem.textSecondary)
+                }
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+            }
+        }
+        .navigationTitle(trip?.name ?? "")
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                Button("Edit") {
+                    editedName = trip?.name ?? ""
+                    editingName = true
+                }
+            }
+        }
+        .alert("Edit Trip Name", isPresented: $editingName) {
+            TextField("Name", text: $editedName)
+            Button("Cancel", role: .cancel) {}
+            Button("Save") {
+                viewModel.updateTripName(tripId: tripId, name: editedName)
+            }
+        }
+        .task { await placesVM.load() }
+        .sheet(isPresented: $showingAddPlace) {
+            if let dayId = selectedDayId {
+                AddPlaceSheet(places: placesVM.places) { place in
+                    viewModel.addPlaceToDay(tripId: tripId, dayId: dayId, placeId: place.id, title: place.name)
+                }
+            }
+        }
+    }
+
+    @ViewBuilder
+    private func content(for trip: Trip) -> some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: DesignSystem.Space.lg) {
+                HStack {
+                    Image(systemName: "calendar")
+                        .foregroundStyle(DesignSystem.textTertiary)
+                    Text(dateRangeString(trip.startDate, trip.endDate))
+                        .font(DesignSystem.Typeface.subheadline)
+                        .foregroundStyle(DesignSystem.textSecondary)
+                    Spacer()
+                    Text("\(trip.days.count) day\(trip.days.count == 1 ? "" : "s")")
+                        .font(DesignSystem.Typeface.caption)
+                        .foregroundStyle(DesignSystem.textTertiary)
+                }
+                .padding(.horizontal, DesignSystem.Space.lg)
+                .padding(.top, DesignSystem.Space.sm)
+
+                ForEach(trip.days) { day in
+                    daySection(day)
+                }
+            }
+            .padding(.bottom, DesignSystem.Space.xxl)
+        }
+        .modernListBackground()
+    }
+
+    @ViewBuilder
+    private func daySection(_ day: TripDay) -> some View {
+        VStack(alignment: .leading, spacing: DesignSystem.Space.sm) {
+            HStack {
+                Text(dayHeaderString(day.date))
+                    .font(DesignSystem.Typeface.subheadline.weight(.semibold))
+                    .foregroundStyle(DesignSystem.textPrimary)
+                Spacer()
+                Text("\(day.items.count) place\(day.items.count == 1 ? "" : "s")")
+                    .font(DesignSystem.Typeface.caption2)
+                    .foregroundStyle(DesignSystem.textTertiary)
+            }
+            .padding(.horizontal, DesignSystem.Space.lg)
+
+            if day.items.isEmpty {
+                Text("No plans yet")
+                    .font(DesignSystem.Typeface.body)
+                    .foregroundStyle(DesignSystem.textTertiary)
+                    .frame(maxWidth: .infinity, alignment: .center)
+                    .padding(.vertical, DesignSystem.Space.md)
+            } else {
+                VStack(spacing: DesignSystem.Space.xs) {
+                    ForEach(day.items.sorted(by: { $0.order < $1.order })) { item in
+                        itemRow(item, dayId: day.id)
+                    }
+                }
+            }
+
+            Button {
+                selectedDayId = day.id
+                showingAddPlace = true
+            } label: {
+                HStack {
+                    Image(systemName: "plus.circle")
+                    Text("Add Place")
+                }
+                .font(DesignSystem.Typeface.subheadline)
+                .foregroundStyle(DesignSystem.accent)
+                .padding(.leading, DesignSystem.Space.lg)
+            }
+            .buttonStyle(.plain)
+        }
+        .padding(.vertical, DesignSystem.Space.sm)
+    }
+
+    private func itemRow(_ item: TripItem, dayId: String) -> some View {
+        HStack(spacing: DesignSystem.Space.sm) {
+            Image(systemName: "mappin.circle.fill")
+                .foregroundStyle(DesignSystem.accent)
+                .font(.caption)
+            Text(item.title)
+                .font(DesignSystem.Typeface.body)
+                .foregroundStyle(DesignSystem.textPrimary)
+            Spacer()
+            Button {
+                viewModel.removeItemFromDay(tripId: tripId, dayId: dayId, itemId: item.id)
+            } label: {
+                Image(systemName: "xmark.circle.fill")
+                    .font(.caption)
+                    .foregroundStyle(DesignSystem.textTertiary)
+            }
+            .buttonStyle(.plain)
+        }
+        .padding(.horizontal, DesignSystem.Space.lg)
+        .padding(.vertical, 8)
+    }
+
+    private func dayHeaderString(_ date: Date) -> String {
+        let formatter = DateFormatter()
+        formatter.dateFormat = "EEEE, MMM d"
+        return formatter.string(from: date)
+    }
+
+    private func dateRangeString(_ start: Date, _ end: Date) -> String {
+        let formatter = DateFormatter()
+        formatter.dateFormat = "MMM d, yyyy"
+        return "\(formatter.string(from: start)) – \(formatter.string(from: end))"
+    }
+}

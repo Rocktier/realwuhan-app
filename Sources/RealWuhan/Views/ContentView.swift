@@ -5,7 +5,7 @@ struct ContentView: View {
     @StateObject private var networkMonitor = NetworkMonitor.shared
 
     enum Tab: Hashable {
-        case home, stories, places, survival, settings
+        case home, stories, places, survival, plan, settings
     }
 
     var body: some View {
@@ -25,6 +25,10 @@ struct ContentView: View {
             SurvivalView()
                 .tabItem { Label("Survival", systemImage: "shield") }
                 .tag(Tab.survival)
+
+            PlanTabView()
+                .tabItem { Label("Plan", systemImage: "map") }
+                .tag(Tab.plan)
 
             SettingsView()
                 .tabItem { Label("Settings", systemImage: "gearshape") }
