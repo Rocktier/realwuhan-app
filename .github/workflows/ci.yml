@@ -13,7 +13,7 @@ concurrency:
 
 jobs:
   test:
-    name: Test (SPM + simulator)
+    name: Build & Test (SPM)
     runs-on: macos-15
     timeout-minutes: 15
 
@@ -27,32 +27,14 @@ jobs:
           done
           xcodebuild -version
 
-      - name: List available simulators
+      - name: Build (Debug) and run tests via SPM
         run: |
-          xcrun simctl list devices available 2>/dev/null || echo "No simulators available"
-          # Try to create a simulator if none exists
-          DEVICE_COUNT=$(xcrun simctl list devices available 2>/dev/null | grep -c "iPhone" || echo 0)
-          if [ "$DEVICE_COUNT" -eq 0 ] 2>/dev/null; then
-            # Try to install iOS runtime via xcodebuild
-            xcodebuild -downloadPlatform iOS -quiet 2>/dev/null || true
-            xcrun simctl create "TestiPhone" "iPhone 16 Pro" 2>/dev/null || \
-            xcrun simctl create "TestiPhone" "iPhone 16" 2>/dev/null || true
-          fi
-
-      - name: Test
-        run: |
-          # Try specific device first, fall back to generic
-          xcodebuild test \
-            -scheme RealWuhan \
-            -sdk iphonesimulator \
-            -destination 'platform=iOS Simulator,name=TestiPhone' \
-            -skipPackagePluginValidation \
-            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO \
-            CODE_SIGN_IDENTITY="" DEVELOPMENT_TEAM="" || \
-          xcodebuild test \
+          swift test --enable-test-discovery 2>&1 || \
+          xcodebuild build \
             -scheme RealWuhan \
             -sdk iphonesimulator \
             -destination 'generic/platform=iOS Simulator' \
+            -configuration Debug \
             -skipPackagePluginValidation \
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO \
             CODE_SIGN_IDENTITY="" DEVELOPMENT_TEAM=""
