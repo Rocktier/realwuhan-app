@@ -99,6 +99,11 @@ struct SurvivalView: View {
                     foodSection
                     budgetSection
                     weatherSection
+                    emergencyContactsSection
+                    currencySection
+                    packingSection
+                    eventsSection
+                    cultureSection
                     tipsSection
                 }
                 .padding(.horizontal, DesignSystem.Space.lg)
@@ -536,6 +541,41 @@ struct SurvivalView: View {
     @ViewBuilder
     private var weatherSection: some View {
         WeatherGuideView()
+    }
+
+    // MARK: - Emergency Contacts section
+
+    @ViewBuilder
+    private var emergencyContactsSection: some View {
+        EmergencyContactsView()
+    }
+
+    // MARK: - Currency Converter section
+
+    @ViewBuilder
+    private var currencySection: some View {
+        CurrencyConverterView()
+    }
+
+    // MARK: - Packing Checklist section
+
+    @ViewBuilder
+    private var packingSection: some View {
+        PackingChecklistView()
+    }
+
+    // MARK: - Events Calendar section
+
+    @ViewBuilder
+    private var eventsSection: some View {
+        EventsCalendarView()
+    }
+
+    // MARK: - Culture Tips section
+
+    @ViewBuilder
+    private var cultureSection: some View {
+        CultureTipsView()
     }
 
     // MARK: - Tips section
