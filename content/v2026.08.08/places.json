@@ -1,5 +1,5 @@
 {
-  "contentVersion": "20260808",
+  "contentVersion": "20261111",
   "items": [
     {
       "id": "place-hubei-museum",
@@ -11,7 +11,7 @@
         "culture"
       ],
       "coordinate": {
-        "id": "82c165db-92d0-4415-9b0d-5f02fa6b4f6f",
+        "id": "4bbe9554-f468-42ff-8955-614a210f07ad",
         "latitude": 30.5613,
         "longitude": 114.4122
       },
@@ -24,10 +24,10 @@
       ],
       "englishFriendly": true,
       "localTips": "Bring passport/ID and arrive early for the bell exhibit.",
-      "updatedAt": "2026-08-08T04:22:09.815Z",
+      "updatedAt": "2026-11-10T16:03:36.576Z",
       "cityId": "wuhan",
       "media": {
-        "id": "5bc48ef3-a3c4-4f41-af44-af03b242fa94",
+        "id": "5baf4450-1c99-4362-90d8-c0e66968b331",
         "coverImage": null
       }
     },
@@ -41,7 +41,7 @@
         "cycling"
       ],
       "coordinate": {
-        "id": "3db49163-823d-46ec-946d-a22bb460a732",
+        "id": "bd139d7a-7034-4188-bbbb-edf96e7e30a3",
         "latitude": 30.5488,
         "longitude": 114.4121
       },
@@ -53,10 +53,10 @@
       ],
       "englishFriendly": true,
       "localTips": "Use the cycling path near Luojiashan entrance.",
-      "updatedAt": "2026-08-08T04:22:09.815Z",
+      "updatedAt": "2026-11-10T16:03:36.576Z",
       "cityId": "wuhan",
       "media": {
-        "id": "8e64381a-eb00-4f56-b4ed-9e7b578c786c",
+        "id": "6759a81a-29fe-4b1f-9d3d-59adc4fa0612",
         "coverImage": null
       }
     },
@@ -70,7 +70,7 @@
         "viewpoint"
       ],
       "coordinate": {
-        "id": "50ac9092-89c8-491a-a6f8-6b457f7c8c4f",
+        "id": "b94e1679-d883-4587-827d-e51023b6b8f4",
         "latitude": 30.5495,
         "longitude": 114.3025
       },
@@ -82,10 +82,10 @@
       ],
       "englishFriendly": true,
       "localTips": "Buy tickets early and go at sunset for skyline views.",
-      "updatedAt": "2026-08-08T04:22:09.815Z",
+      "updatedAt": "2026-11-10T16:03:36.576Z",
       "cityId": "wuhan",
       "media": {
-        "id": "477c987f-abe3-4395-a2d0-57fa9e376fe3",
+        "id": "3ce26afe-840d-43f8-8ac3-07fd5eb8a9cf",
         "coverImage": null
       }
     },
@@ -100,7 +100,7 @@
         "walking"
       ],
       "coordinate": {
-        "id": "952ccc81-1e7b-4058-afbd-70734c2b6e2f",
+        "id": "47fba0c5-dbdd-4dca-9593-5a4b03dbd2ec",
         "latitude": 30.5807,
         "longitude": 114.2829
       },
@@ -113,10 +113,10 @@
       ],
       "englishFriendly": true,
       "localTips": "Morning and evenings are quieter than midday.",
-      "updatedAt": "2026-08-08T04:22:09.815Z",
+      "updatedAt": "2026-11-10T16:03:36.576Z",
       "cityId": "wuhan",
       "media": {
-        "id": "22b6a170-6982-4c06-bde3-ddfc49ba8a41",
+        "id": "704b3d92-36ec-4cac-bd78-0ac16af273ae",
         "coverImage": null
       }
     },
@@ -130,7 +130,7 @@
         "culture"
       ],
       "coordinate": {
-        "id": "02b6a130-61d4-4094-8c4b-038c3d03e433",
+        "id": "86209a6d-9ba8-422c-8e24-05ed0d6aed1c",
         "latitude": 30.5818,
         "longitude": 114.2673
       },
@@ -142,10 +142,10 @@
       ],
       "englishFriendly": true,
       "localTips": "Use this as a quick overview of Hubei history before the provincial museum.",
-      "updatedAt": "2026-08-08T04:22:09.815Z",
+      "updatedAt": "2026-11-10T16:03:36.576Z",
       "cityId": "wuhan",
       "media": {
-        "id": "cffb605a-f0ff-4d44-8f6b-e3f072d20c67",
+        "id": "b7f4d889-2f37-4d40-bd1c-e496479f8d16",
         "coverImage": null
       }
     },
@@ -160,7 +160,7 @@
         "bund"
       ],
       "coordinate": {
-        "id": "6789eba4-95e7-4a0a-a6f2-032bcfa8e9c5",
+        "id": "fdcc7277-6e68-4258-9223-17d8e610ba76",
         "latitude": 30.5914,
         "longitude": 114.2891
       },
@@ -173,10 +173,10 @@
       ],
       "englishFriendly": true,
       "localTips": "Ask for a Yangtze-facing room for the Bund skyline view at dusk.",
-      "updatedAt": "2026-08-08T04:22:09.815Z",
+      "updatedAt": "2026-11-10T16:03:36.576Z",
       "cityId": "wuhan",
       "media": {
-        "id": "e6a79988-8fc8-4b25-9106-973a2ece5f32",
+        "id": "6efbb834-bae4-4829-9f04-45131564dce3",
         "coverImage": null
       }
     }

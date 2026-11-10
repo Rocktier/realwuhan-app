@@ -68,10 +68,10 @@ for (const file of files) {
   });
 }
 
-const contentVersion = "20260808";
+const contentVersion = "20261111";
 const manifest = {
   id: generateId(),
-  appVersion: "0.1.0",
+  appVersion: "0.4.0",
   contentVersion,
   generatedAt: now,
   cities: [
@@ -136,6 +136,20 @@ function parseMarkdownPost(raw: string) {
           continue;
         }
 
+        if (trimmed === "" && index + 1 < lines.length && /^\s*-\s+/.test(lines[index + 1])) {
+          const items: string[] = [];
+          index += 1;
+          while (index < lines.length) {
+            const itemLine = lines[index];
+            const itemMatch = itemLine.match(/^\s*-\s+(.*)$/);
+            if (!itemMatch) break;
+            items.push(itemMatch[1].trim());
+            index += 1;
+          }
+          frontmatter[key] = items;
+          continue;
+        }
+
         if (trimmed.startsWith("[") && !trimmed.startsWith("['") && !trimmed.startsWith('["')) {
           const linesAcc: string[] = [trimmed];
           index += 1;
@@ -159,14 +173,14 @@ function parseMarkdownPost(raw: string) {
           while (index < lines.length) {
             const nextLine = lines[index];
             if (nextLine.includes(quote) && !nextLine.endsWith("\\")) {
-              value += "\n" + nextLine.slice(0, nextLine.lastIndexOf(quote) + 1);
+              value += "\n" + nextLine.slice(0, nextLine.lastIndexOf(quote));
               index += 1;
               break;
             }
             value += "\n" + nextLine;
             index += 1;
           }
-          frontmatter[key] = value;
+          frontmatter[key] = parseFrontmatterValue(quote + value + quote);
           continue;
         }
 
@@ -208,7 +222,10 @@ function writeZipSync(rootDir: string, destination: string) {
 }
 
 function parseFrontmatterValue(raw: string): string | string[] | boolean | undefined {
-  if ((raw.startsWith('"') && raw.endsWith('"')) || (raw.startsWith("'") && raw.endsWith("'"))) {
+  if (raw.startsWith("'") && raw.endsWith("'")) {
+    return raw.slice(1, -1).replace(/''/g, "'");
+  }
+  if (raw.startsWith('"') && raw.endsWith('"')) {
     return raw.slice(1, -1);
   }
   if (raw === "true") return true;
