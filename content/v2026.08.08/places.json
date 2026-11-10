@@ -11,7 +11,7 @@
         "culture"
       ],
       "coordinate": {
-        "id": "4bbe9554-f468-42ff-8955-614a210f07ad",
+        "id": "02e49415-7752-46d3-8d0f-326cd36310e3",
         "latitude": 30.5613,
         "longitude": 114.4122
       },
@@ -24,10 +24,10 @@
       ],
       "englishFriendly": true,
       "localTips": "Bring passport/ID and arrive early for the bell exhibit.",
-      "updatedAt": "2026-11-10T16:03:36.576Z",
+      "updatedAt": "2026-11-10T16:08:42.141Z",
       "cityId": "wuhan",
       "media": {
-        "id": "5baf4450-1c99-4362-90d8-c0e66968b331",
+        "id": "cd3ae95f-5121-4b82-8ae2-cf2c8b05a24e",
         "coverImage": null
       }
     },
@@ -41,7 +41,7 @@
         "cycling"
       ],
       "coordinate": {
-        "id": "bd139d7a-7034-4188-bbbb-edf96e7e30a3",
+        "id": "88b4dd9b-c646-406a-ac4e-cfed9bf88e63",
         "latitude": 30.5488,
         "longitude": 114.4121
       },
@@ -53,10 +53,10 @@
       ],
       "englishFriendly": true,
       "localTips": "Use the cycling path near Luojiashan entrance.",
-      "updatedAt": "2026-11-10T16:03:36.576Z",
+      "updatedAt": "2026-11-10T16:08:42.141Z",
       "cityId": "wuhan",
       "media": {
-        "id": "6759a81a-29fe-4b1f-9d3d-59adc4fa0612",
+        "id": "933e0a52-e4bc-4983-8e8b-c455f8fd75e8",
         "coverImage": null
       }
     },
@@ -70,7 +70,7 @@
         "viewpoint"
       ],
       "coordinate": {
-        "id": "b94e1679-d883-4587-827d-e51023b6b8f4",
+        "id": "81867f3d-7b0e-4828-84e3-ebb80d462b9e",
         "latitude": 30.5495,
         "longitude": 114.3025
       },
@@ -82,10 +82,10 @@
       ],
       "englishFriendly": true,
       "localTips": "Buy tickets early and go at sunset for skyline views.",
-      "updatedAt": "2026-11-10T16:03:36.576Z",
+      "updatedAt": "2026-11-10T16:08:42.141Z",
       "cityId": "wuhan",
       "media": {
-        "id": "3ce26afe-840d-43f8-8ac3-07fd5eb8a9cf",
+        "id": "a90ca3dd-a587-4845-a7b3-cb509b431180",
         "coverImage": null
       }
     },
@@ -100,7 +100,7 @@
         "walking"
       ],
       "coordinate": {
-        "id": "47fba0c5-dbdd-4dca-9593-5a4b03dbd2ec",
+        "id": "48833ed2-ceed-4d02-8860-43a3f6b56443",
         "latitude": 30.5807,
         "longitude": 114.2829
       },
@@ -113,10 +113,10 @@
       ],
       "englishFriendly": true,
       "localTips": "Morning and evenings are quieter than midday.",
-      "updatedAt": "2026-11-10T16:03:36.576Z",
+      "updatedAt": "2026-11-10T16:08:42.141Z",
       "cityId": "wuhan",
       "media": {
-        "id": "704b3d92-36ec-4cac-bd78-0ac16af273ae",
+        "id": "4899d187-09cb-490e-bb08-e8f9420a91e1",
         "coverImage": null
       }
     },
@@ -130,7 +130,7 @@
         "culture"
       ],
       "coordinate": {
-        "id": "86209a6d-9ba8-422c-8e24-05ed0d6aed1c",
+        "id": "350fba5f-fe51-41fb-969a-c55ba9faf977",
         "latitude": 30.5818,
         "longitude": 114.2673
       },
@@ -142,10 +142,10 @@
       ],
       "englishFriendly": true,
       "localTips": "Use this as a quick overview of Hubei history before the provincial museum.",
-      "updatedAt": "2026-11-10T16:03:36.576Z",
+      "updatedAt": "2026-11-10T16:08:42.141Z",
       "cityId": "wuhan",
       "media": {
-        "id": "b7f4d889-2f37-4d40-bd1c-e496479f8d16",
+        "id": "621441e6-045d-4a7a-99e8-c2793eb29e8e",
         "coverImage": null
       }
     },
@@ -160,7 +160,7 @@
         "bund"
       ],
       "coordinate": {
-        "id": "fdcc7277-6e68-4258-9223-17d8e610ba76",
+        "id": "ca9871aa-1235-4af3-a35c-e1a7d359fa86",
         "latitude": 30.5914,
         "longitude": 114.2891
       },
@@ -173,10 +173,10 @@
       ],
       "englishFriendly": true,
       "localTips": "Ask for a Yangtze-facing room for the Bund skyline view at dusk.",
-      "updatedAt": "2026-11-10T16:03:36.576Z",
+      "updatedAt": "2026-11-10T16:08:42.141Z",
       "cityId": "wuhan",
       "media": {
-        "id": "6efbb834-bae4-4829-9f04-45131564dce3",
+        "id": "90437323-cac4-44c8-8606-6f4868ebaf8b",
         "coverImage": null
       }
     }

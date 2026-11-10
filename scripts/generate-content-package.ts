@@ -11,7 +11,26 @@ const outDir = path.join(appDir, "content", "v2026.08.08");
 const outArticles = path.join(outDir, "articles");
 const zipPath = path.join(outDir, "wuhan.zip");
 
-fs.rmSync(outDir, { recursive: true, force: true });
+// Clear only generated files; preserve manually-maintained guide files
+const guideFiles = new Set([
+  "metro.json",
+  "phrases.json",
+  "food-guide.json",
+  "internet-guide.json",
+  "weather-guide.json",
+]);
+fs.mkdirSync(outDir, { recursive: true });
+for (const entry of fs.readdirSync(outDir)) {
+  const entryPath = path.join(outDir, entry);
+  const stat = fs.statSync(entryPath);
+  if (stat.isDirectory()) {
+    if (entry === "articles") {
+      fs.rmSync(entryPath, { recursive: true, force: true });
+    }
+  } else if (!guideFiles.has(entry)) {
+    fs.rmSync(entryPath, { force: true });
+  }
+}
 fs.mkdirSync(outArticles, { recursive: true });
 
 const postsDir = path.join(websiteDir, "src", "content", "posts");
