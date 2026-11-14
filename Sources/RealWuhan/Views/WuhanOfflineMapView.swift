@@ -1,12 +1,15 @@
 import SwiftUI
-import MapLibre
 import MapKit
+#if canImport(MapLibre)
+import MapLibre
+#endif
 
 /// Offline vector map of Wuhan rendered from a bundled PMTiles archive.
 ///
 /// The map is intentionally thin: it shows the city basemap plus one symbol
 /// per place, and degrades to a plain dark canvas if the PMTiles resource is
 /// missing (e.g. test bundles without the content folder).
+#if canImport(MapLibre)
 struct WuhanOfflineMapView: UIViewRepresentable {
     let places: [Place]
     let onTapPlace: (Place) -> Void
@@ -78,8 +81,7 @@ struct WuhanOfflineMapView: UIViewRepresentable {
                 let point = MLNPointAnnotation()
                 point.coordinate = CLLocationCoordinate2D(latitude: coord.latitude, longitude: coord.longitude)
                 point.title = place.name
-                point.subtitle = place.nameZh
-                point.userInfo = ["placeId": place.id]
+                point.subtitle = place.id
                 mapView.addAnnotation(point)
             }
         }
@@ -95,9 +97,20 @@ struct WuhanOfflineMapView: UIViewRepresentable {
         }
 
         func mapView(_ mapView: MLNMapView, didSelect annotation: MLNAnnotation) {
-            guard let id = annotation.userInfo?["placeId"] as? String,
+            guard let id = annotation.subtitle,
                   let place = places.first(where: { $0.id == id }) else { return }
             onTapPlace(place)
         }
     }
 }
+
+#else
+/// Fallback when MapLibre is unavailable (e.g. `swift test` on macOS runners).
+struct WuhanOfflineMapView: UIViewRepresentable {
+    let places: [Place]
+    let onTapPlace: (Place) -> Void
+
+    func makeUIView(context: Context) -> UIView { UIView() }
+    func updateUIView(_ uiView: UIView, context: Context) {}
+}
+#endif
