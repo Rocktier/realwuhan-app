@@ -29,6 +29,11 @@ final class TripStore: ObservableObject {
     var isEmpty: Bool { trips.isEmpty }
     var totalCount: Int { trips.count }
 
+    /// Test hook: drops in-memory state and reloads from UserDefaults.
+    func reloadForTesting() {
+        load()
+    }
+
     private func persist() {
         if let data = try? JSONEncoder().encode(trips) {
             defaults.set(data, forKey: key)
