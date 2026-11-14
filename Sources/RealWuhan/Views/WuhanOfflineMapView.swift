@@ -70,14 +70,16 @@ struct WuhanOfflineMapView: UIViewRepresentable {
             let wanted = Set(places.map(\.id))
             guard wanted != placedIds else { return }
             placedIds = wanted
-            mapView.removeAnnotations(mapView.annotations)
+            if let existing = mapView.annotations as? [MLNPointAnnotation] {
+                mapView.removeAnnotations(existing)
+            }
             for place in places {
                 guard let coord = place.coordinate else { continue }
                 let point = MLNPointAnnotation()
                 point.coordinate = CLLocationCoordinate2D(latitude: coord.latitude, longitude: coord.longitude)
                 point.title = place.name
                 point.subtitle = place.nameZh
-                point.identifier = place.id
+                point.userInfo = ["placeId": place.id]
                 mapView.addAnnotation(point)
             }
         }
@@ -93,7 +95,8 @@ struct WuhanOfflineMapView: UIViewRepresentable {
         }
 
         func mapView(_ mapView: MLNMapView, didSelect annotation: MLNAnnotation) {
-            guard let id = annotation.identifier, let place = places.first(where: { $0.id == id }) else { return }
+            guard let id = annotation.userInfo?["placeId"] as? String,
+                  let place = places.first(where: { $0.id == id }) else { return }
             onTapPlace(place)
         }
     }
