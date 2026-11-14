@@ -89,3 +89,50 @@ prompts:
   never truncates it.
 - Export 1024×1024; system derives Settings/notification sizes.
 - Color spaces: sRGB or Display P3.
+
+---
+
+## Review note — first generated attempt (2026-11-14)
+
+Pixel analysis of the first output: black field, a centered white "wedding
+cake" pagoda of stacked rounded rectangles, two thin bars below, and a strong
+soft glow bleeding into the background. Against the HIG this reads wrong in
+four ways:
+
+1. **Baked-in glow** — HIG: "let the system handle blurring and other visual
+   effects." A pre-rendered halo fights Liquid Glass and looks flat on the
+   Home Screen.
+2. **Icon reads as "temple/lantern", not travel** — the three-towns/river idea
+   did not survive; the silhouette alone doesn't say Wuhan or travel.
+3. **Tier spacing too even** — equal stacked blocks look like a pagoda cake;
+   HIG wants a small number of clearly differentiated shapes.
+4. **Mark too large / margins tight** — bright area covers most of the canvas
+   height; the squircle mask will crowd it.
+
+### Corrected primary prompt (v2)
+
+> Layered iOS app icon, 1024x1024, designed for Apple Icon Composer and
+> Liquid Glass. Background layer: solid near-black ink field #0E0F11, opaque,
+> full bleed, no gradient, no glow, no vignette.
+>
+> Foreground layer: one small, crisp, filled white geometric mark centered
+> with wide margins (mark occupies about 45% of canvas width). The mark is a
+> minimal Wuhan skyline: a single triangular-roofed pagoda tower with THREE
+> clearly separated roof tiers of DIFFERENT widths (wide base tier, medium
+> middle tier, small top tier with a thin spire), above TWO asymmetric river
+> lines - the lower line long and thin, the upper line shorter and thicker -
+> suggesting the Yangtze and Han rivers meeting. Sharp vector edges, flat
+> fills, no gradients, no shadows, no glow, no outlines. The composition must
+> read at 60 pixels: one tower, two rivers, lots of black space.
+
+> Negative: glow, halo, blur, soft edges, feathering, drop shadow, gradient on
+> the mark, 3D, texture, text, letters, borders, rounded-corner pre-masking,
+> centered symmetrical wedding-cake stack, even tier widths.
+
+### Icon Composer assembly
+
+- Background layer: solid #0E0F11 (no image).
+- Foreground layer: the SVG mark, white fill, placed in the central 45%.
+- Optional third layer: the two river bars at 60% opacity so Liquid Glass
+  separates them from the tower.
+- Generate default/dark/tinted variants in Icon Composer; do not bake them.
