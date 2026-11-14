@@ -44,4 +44,7 @@ Ship an offline-first iOS companion for travelers in Wuhan, using `https://realw
 - Completed: NetworkMonitor start on app launch.
 - Completed: SettingsView version persistence and bundled fallback on refresh.
 - Completed: CI verification via GitHub Actions (build + test on push/PR/manual).
-- Next: push to GitHub, trigger CI, fix any build failures; then use iPhone SE for real-device testing.
+- Completed (2026-11-14): content package regenerated from website (87 articles, contentVersion 20261111, appVersion 0.4.0); frontmatter parser bugs fixed (quoted strings, tag arrays, multiline values).
+- Completed (2026-11-14): trip planner (Plan tab: Trip/TripStore/TripViewModel, PlanTabView, NewTripSheet, TripDetailView, AddPlaceSheet) per docs/superpowers/plans/2026-08-27-trip-planner.md, plus TripPlannerTests covering CRUD, day generation, persistence round-trip, and corrupt-data fallback.
+- Completed (2026-11-14): CI fully green (run 43567244570, SPM + xcodegen Release both success) after fixing the PackingChecklistView binding-projection error; CI had not passed since 2026-09-07.
+- Next: real-device testing on iPhone SE (sign, install, walk the 6 tabs offline), then MVP requirement check against REALWUHAN_MVP_REQUIREMENTS.md.

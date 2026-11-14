@@ -4,11 +4,13 @@ Offline-first iOS companion for travelers in Wuhan. This MVP targets internation
 
 ## Current Status
 
-- SwiftUI app with Home, Stories, Places, Survival, and Settings.
+- SwiftUI app with Home, Stories, Places, Survival, Plan, and Settings.
 - Offline content is bundled in the app and seeded into cache on launch.
 - Article detail view renders bundled text offline and links back to the website for full articles.
 - Remote manifest and content endpoints are implemented; the app falls back to bundled data when offline.
+- Trip planner ships on the Plan tab: create multi-day itineraries, add places per day, persisted locally.
 - Content sync scripts are included to regenerate the bundled package from the website repo.
+- CI builds and tests on every push (SPM, with an xcodegen Release build as a second job).
 
 ## Requirements
 
@@ -27,7 +29,7 @@ If you see only "No destination," use Xcode > Settings/Preferences > Platforms t
 
 ## Content
 
-Bundled content lives in `content/v2026.08.08/`.
+Bundled content lives in `content/v2026.08.08/` (directory name kept stable for bundle paths; the real version is `contentVersion: 20261111` in `content-manifest.json`).
 
 - `content-manifest.json` lists the current package, version, and latest articles.
 - `articles.json`, `places.json`, and `tips.json` provide offline-ready data.
