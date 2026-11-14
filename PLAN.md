@@ -50,4 +50,7 @@ Ship an offline-first iOS companion for travelers in Wuhan, using `https://realw
 - Completed (2026-11-14): Apple HIG pass (semantic Dynamic Type fonts, 44pt touch targets, contrast notes, location permission copy).
 - Completed (2026-11-14): place database 6 -> 40 via website src/data/places.yaml (structured coords/hours/ticket/metro/timeNeeded), synced into places.json.
 - Completed (2026-11-14): offline Wuhan map: MapLibre.xcframework vendored (device slice, 8.7MB), wuhan-core.pmtiles (6MB, bbox 114.05-114.45/30.45-30.70 to z14, protomaps 20261113) bundled; PlacesView map toggle now renders it with per-place annotations. SPM job unaffected via canImport gate.
+- Completed (2026-11-14): full dark vector basemap style (scripts/wuhan-map-style.json, shipped as bundle resource; water/landuse/buildings/roads/zh labels from PMTiles).
+- Completed (2026-11-14): nearest-first sorting toggle on Places (LocationService + coordinates; disabled when permission denied).
+- Completed (2026-11-14): preview/index.html static screen mirrors (Home, Places list/detail with offline map, Plan, Article) for design review without a device.
 - Next: real-device testing on iPhone SE (sign, install, walk the 6 tabs offline, verify PMTiles basemap renders), then MVP requirement check against REALWUHAN_MVP_REQUIREMENTS.md.
