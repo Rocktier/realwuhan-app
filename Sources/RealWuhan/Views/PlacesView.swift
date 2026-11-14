@@ -145,18 +145,10 @@ struct PlacesView: View {
     // MARK: - Map
 
     private var placesMap: some View {
-        let places = viewModel.filteredPlaces
-        return Map {
-            ForEach(places) { place in
-                if let coord = place.coordinate {
-                    Marker(place.name, coordinate: CLLocationCoordinate2D(
-                        latitude: coord.latitude,
-                        longitude: coord.longitude
-                    ))
-                    .tint(DesignSystem.accent)
-                }
-            }
+        WuhanOfflineMapView(places: viewModel.filteredPlaces) { place in
+            selectedPlace = place
         }
+        .ignoresSafeArea(edges: .bottom)
     }
 
     private var placesList: some View {

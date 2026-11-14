@@ -34,6 +34,9 @@ targets:
       - Sources/RealWuhan
       - RealWuhan/Info.plist
       - content
+    dependencies:
+      - framework: Frameworks/MapLibre.xcframework
+        embed: true
     info:
       path: RealWuhan/Info.plist
     settings:
