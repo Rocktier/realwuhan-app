@@ -1,8 +1,8 @@
 {
-  "id": "80f9f801-4682-4486-b3b7-c6f229957885",
+  "id": "b020be65-132c-4182-a06e-ae569dd432b1",
   "appVersion": "0.4.0",
   "contentVersion": "20261114",
-  "generatedAt": "2026-11-14T07:48:08.494Z",
+  "generatedAt": "2026-11-14T07:56:42.299Z",
   "cities": [
     {
       "id": "wuhan",
@@ -11,7 +11,7 @@
       "sizeMB": 0.9,
       "required": true,
       "downloadURL": "https://realwuhan.com/city-packages/wuhan.zip",
-      "checksum": "sha256:9213059bb57c65ba7d8cf715f6fecff9e381e0de5b4eaab737ebbc8790f4cb84",
+      "checksum": "sha256:6575d4dabd06f208ce0eb8ffde27783cd08df91c0e6c418b6cec4d60bc69f192",
       "changelog": [
         "Synced from website markdown posts."
       ]
@@ -2325,5 +2325,5 @@
       ]
     }
   ],
-  "checksum": "sha256:9213059bb57c65ba7d8cf715f6fecff9e381e0de5b4eaab737ebbc8790f4cb84"
+  "checksum": "sha256:6575d4dabd06f208ce0eb8ffde27783cd08df91c0e6c418b6cec4d60bc69f192"
 }
