@@ -34,6 +34,8 @@ targets:
       - Sources/RealWuhan
       - RealWuhan/Info.plist
       - content
+      - path: scripts/wuhan-map-style.json
+        buildPhase: resources
     dependencies:
       - framework: Frameworks/MapLibre.xcframework
         embed: true

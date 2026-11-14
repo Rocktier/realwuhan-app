@@ -38,24 +38,29 @@ struct WuhanOfflineMapView: UIViewRepresentable {
         Bundle.main.url(forResource: "wuhan-core", withExtension: "pmtiles", subdirectory: "content/v2026.08.08")
     }
 
-    /// A minimal valid style JSON. The PMTiles source is added at runtime via
-    /// `MLNVectorTileSource(configurationURLString:)` using the
-    /// `pmtiles://<absolute-path>` scheme supported by MapLibre Native.
+    /// Full dark style for the bundled PMTiles archive (roads, water, land,
+    /// buildings, labels). The template lives in scripts/wuhan-map-style.json;
+    /// the PMTiles path is substituted at build-out time. The PMTiles source is
+    /// declared with the `pmtiles://<absolute-path>` scheme supported by
+    /// MapLibre Native.
     static func darkCanvasStyleURL() -> URL? {
-        let style = """
-        {
-          "version": 8,
-          "name": "RealWuhan Offline Canvas",
-          "sources": {},
-          "layers": [
-            { "id": "background", "type": "background", "paint": { "background-color": "#101012" } }
-          ]
-        }
-        """
+        guard let template = Self.styleTemplate() else { return nil }
+        guard let pmtiles = bundledPMTilesURL() else { return nil }
+        let style = template.replacingOccurrences(of: "PLACEHOLDER_PMTILES_PATH", with: pmtiles.path)
         let dir = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask).first!
         let url = dir.appendingPathComponent("wuhan-style.json")
         try? style.data(using: .utf8)?.write(to: url)
         return url
+    }
+
+    static func styleTemplate() -> String? {
+        #if canImport(MapLibre)
+        if let url = Bundle.main.url(forResource: "wuhan-map-style", withExtension: "json", subdirectory: "scripts") ??
+            Bundle.main.url(forResource: "wuhan-map-style", withExtension: "json") {
+            return try? String(contentsOf: url, encoding: .utf8)
+        }
+        #endif
+        return nil
     }
 
     final class Coordinator: NSObject, MLNMapViewDelegate {
