@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RealWuhan — Screen Previews</title>
+<style>
+  /* ===== DesignSystem mirror (values from Sources/RealWuhan/Supporting/DesignSystem.swift) ===== */
+  :root {
+    --bg: rgba(0,0,0,0.92);
+    --card: rgba(255,255,255,0.08);
+    --card-elevated: rgba(255,255,255,0.14);
+    --divider: rgba(255,255,255,0.12);
+    --text-primary: #ffffff;
+    --text-secondary: rgba(255,255,255,0.78);
+    --text-tertiary: rgba(255,255,255,0.56);
+    --accent: #ffffff;
+    --accent-light: rgba(255,255,255,0.16);
+    --on-accent: #000000;
+    --green: #34C759;
+    --red: #FF3B30;
+    --amber: #FF9500;
+    --r-sm: 12px; --r-md: 18px; --r-lg: 24px; --r-xl: 28px;
+    --xs: 6px; --sm: 10px; --md: 18px; --lg: 24px; --xxl: 44px;
+    --map-water: #12222E;
+    --map-road-major: #4A505C;
+    --map-road-minor: #2A2D33;
+    --map-land: #17181B;
+    --map-green: #16241C;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #08080A;
+    color: var(--text-primary);
+    font-family: -apple-system, "SF Pro Text", "Helvetica Neue", "PingFang SC", sans-serif;
+    display: flex; flex-wrap: wrap; gap: 40px; padding: 40px; align-items: flex-start;
+  }
+  h1.page-title { width: 100%; font-size: 22px; font-weight: 600; color: var(--text-secondary); margin-bottom: -10px; }
+  h1.page-title code { color: var(--text-tertiary); font-size: 13px; }
+
+  /* ===== iPhone frame ===== */
+  .phone {
+    width: 375px; height: 812px; border-radius: 46px; border: 10px solid #1c1c1e;
+    background: var(--bg); overflow: hidden; position: relative; flex: 0 0 auto;
+    box-shadow: 0 30px 80px rgba(0,0,0,.6);
+  }
+  .phone .statusbar {
+    height: 44px; display: flex; justify-content: space-between; align-items: center;
+    padding: 0 22px; font-size: 13px; font-weight: 600; color: var(--text-primary);
+  }
+  .phone .content { height: calc(100% - 44px - 78px); overflow-y: auto; padding: 0 24px 24px; }
+  .phone .content.nopad { padding: 0; }
+  .tabbar {
+    position: absolute; bottom: 0; left: 0; right: 0; height: 78px;
+    border-top: 1px solid var(--divider); background: rgba(10,10,12,0.95);
+    display: flex; justify-content: space-around; align-items: center; padding-bottom: 12px;
+  }
+  .tab { display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 10px; color: var(--text-tertiary); }
+  .tab .ic { font-size: 20px; }
+  .tab.active { color: var(--accent); }
+  .navtitle { text-align: center; font-size: 17px; font-weight: 600; padding: 10px 0 14px; }
+  .bigtitle { font-size: 34px; font-weight: 700; padding: 6px 0 16px; }
+
+  /* ===== primitives ===== */
+  .section-label { font-size: 11px; font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase; color: var(--text-secondary); margin: 18px 0 6px; }
+  .card { background: var(--card); border-radius: var(--r-lg); padding: var(--lg); box-shadow: 0 8px 16px rgba(0,0,0,.12); }
+  .card.md { border-radius: var(--r-md); padding: var(--md); }
+  .row { display: flex; align-items: center; gap: var(--sm); }
+  .row .grow { flex: 1; }
+  .t-primary { color: var(--text-primary); } .t-secondary { color: var(--text-secondary); } .t-tertiary { color: var(--text-tertiary); }
+  .headline { font-size: 17px; font-weight: 600; } .subhead { font-size: 15px; } .caption { font-size: 12px; font-weight: 500; } .caption2 { font-size: 11px; font-weight: 500; }
+  .body { font-size: 17px; }
+  .chip { font-size: 11px; font-weight: 500; padding: 3px 8px; border-radius: 999px; background: var(--card); color: var(--text-tertiary); display: inline-flex; align-items: center; gap: 4px; }
+  .divider { height: 1px; background: var(--divider); margin: 14px 0; }
+  .iconbtn { width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; border-radius: 12px; }
+  .sf { font-family: "SF Pro Icons", -apple-system; }
+</style>
+</head>
+<body>
+<h1 class="page-title">RealWuhan screen previews — static HTML mirrors of the SwiftUI views (DesignSystem values applied). For visual check only; not runnable app code. <code>preview/index.html</code></h1>
+
+<!-- ================= HOME ================= -->
+<div class="phone">
+  <div class="statusbar"><span>9:41</span><span>100%&#9889;</span></div>
+  <div class="content">
+    <div class="bigtitle">Home</div>
+
+    <div class="section-label">Explore</div>
+    <div style="display:flex; gap:18px;">
+      <div class="card md" style="flex:1; text-align:center; padding:18px 12px;">
+        <div style="width:44px;height:44px;border-radius:50%;background:var(--accent-light);display:flex;align-items:center;justify-content:center;margin:0 auto 10px;">&#128214;</div>
+        <div class="subhead" style="font-weight:500;">Stories</div>
+        <div class="caption2 t-tertiary">City guides</div>
+      </div>
+      <div class="card md" style="flex:1; text-align:center; padding:18px 12px;">
+        <div style="width:44px;height:44px;border-radius:50%;background:var(--accent-light);display:flex;align-items:center;justify-content:center;margin:0 auto 10px;">&#128205;</div>
+        <div class="subhead" style="font-weight:500;">Places</div>
+        <div class="caption2 t-tertiary">Landmarks</div>
+      </div>
+      <div class="card md" style="flex:1; text-align:center; padding:18px 12px;">
+        <div style="width:44px;height:44px;border-radius:50%;background:var(--accent-light);display:flex;align-items:center;justify-content:center;margin:0 auto 10px;">&#127990;</div>
+        <div class="subhead" style="font-weight:500;">Survival</div>
+        <div class="caption2 t-tertiary">Arrival tips</div>
+      </div>
+    </div>
+
+    <div class="section-label">App status</div>
+    <div class="card">
+      <div class="row"><span class="t-secondary subhead">App version</span><span class="grow"></span><span class="subhead t-primary">0.4.0</span></div>
+      <div class="divider"></div>
+      <div class="row"><span class="t-secondary subhead">Content version</span><span class="grow"></span><span class="subhead t-primary">20261114</span></div>
+      <div class="divider"></div>
+      <div class="row"><span class="t-secondary subhead">Articles cached</span><span class="grow"></span><span class="subhead t-primary">88</span></div>
+    </div>
+
+    <div class="section-label">Offline package</div>
+    <div class="card">
+      <div class="row">
+        <div style="font-size:26px;color:var(--green);">&#10004;</div>
+        <div class="grow">
+          <div class="headline">Package installed</div>
+          <div class="caption t-tertiary">Version 20261114 · 40 places · 88 articles</div>
+        </div>
+      </div>
+      <div class="divider"></div>
+      <div class="row">
+        <div class="chip" style="color:var(--green);">&#9679; Offline-ready</div>
+        <div class="chip">wuhan-core map bundled</div>
+      </div>
+    </div>
+
+    <div class="section-label">Bookmarks</div>
+    <div class="card md">
+      <div class="row">
+        <div style="color:var(--amber);">&#9733;</div>
+        <div class="grow">
+          <div class="subhead t-primary">Yellow Crane Tower</div>
+          <div class="caption2 t-tertiary">landmark · Wuchang</div>
+        </div>
+        <div class="caption2 t-tertiary">2 km</div>
+      </div>
+    </div>
+  </div>
+  <div class="tabbar">
+    <div class="tab active"><span class="ic">&#127968;</span>Home</div>
+    <div class="tab"><span class="ic">&#128214;</span>Stories</div>
+    <div class="tab"><span class="ic">&#128506;</span>Places</div>
+    <div class="tab"><span class="ic">&#128737;</span>Survival</div>
+    <div class="tab"><span class="ic">&#128506;</span>Plan</div>
+    <div class="tab"><span class="ic">&#9881;</span>Settings</div>
+  </div>
+</div>
+
+<!-- ================= PLACES LIST ================= -->
+<div class="phone">
+  <div class="statusbar"><span>9:41</span><span>100%&#9889;</span></div>
+  <div class="content">
+    <div class="navtitle">Places</div>
+    <div style="display:flex; gap:8px; margin-bottom:12px;">
+      <div style="flex:1; background:var(--card); border-radius:12px; padding:9px 12px;" class="caption2 t-tertiary">&#128269; Search places</div>
+      <div class="iconbtn" style="background:var(--card);">&#128506;</div>
+      <div class="iconbtn" style="background:var(--card);">&#128067;</div>
+    </div>
+    <div style="display:flex; gap:8px; overflow-x:auto; padding-bottom:12px;">
+      <div class="chip" style="background:var(--accent); color:var(--on-accent);">All</div>
+      <div class="chip">Museum (8)</div>
+      <div class="chip">Park (5)</div>
+      <div class="chip">Food street (5)</div>
+      <div class="chip">Landmark (3)</div>
+    </div>
+
+    <!-- place card -->
+    <div class="card md" style="margin-bottom:18px;">
+      <div class="row" style="align-items:flex-start;">
+        <div class="grow">
+          <div class="headline">Yellow Crane Tower</div>
+          <div class="caption2 t-tertiary" style="margin-top:2px;">黄鹤楼</div>
+        </div>
+        <div class="iconbtn" style="color:var(--amber);">&#9733;</div>
+        <div class="chip">&#10003; English OK</div>
+      </div>
+      <div class="row caption t-secondary" style="margin-top:10px;">
+        <span>&#128205; 1 Snake Hill Rd, Wuchang</span><span class="grow"></span><span class="chip">2.1 km</span>
+      </div>
+      <div class="row caption t-tertiary" style="margin-top:6px;">
+        <span>&#128337; Day entry 08:30-18:00</span>
+      </div>
+      <div class="caption t-tertiary" style="margin-top:6px;">Buy tickets early and go at sunset for skyline views.</div>
+    </div>
+
+    <div class="card md" style="margin-bottom:18px;">
+      <div class="row" style="align-items:flex-start;">
+        <div class="grow">
+          <div class="headline">Hubei Provincial Museum</div>
+          <div class="caption2 t-tertiary" style="margin-top:2px;">湖北省博物馆</div>
+        </div>
+        <div class="iconbtn t-tertiary">&#9734;</div>
+        <div class="chip">&#10003; English OK</div>
+      </div>
+      <div class="row caption t-secondary" style="margin-top:10px;">
+        <span>&#128205; 156 Donghu Rd, Wuchang</span><span class="grow"></span><span class="chip">3.4 km</span>
+      </div>
+      <div class="row caption t-tertiary" style="margin-top:6px;">
+        <span>&#128337; Weekdays 9:00-17:30; Mon closed</span>
+      </div>
+      <div class="caption t-tertiary" style="margin-top:6px;">Book 5 days ahead on official channels; bring passport/ID.</div>
+    </div>
+
+    <div class="card md" style="margin-bottom:18px;">
+      <div class="row" style="align-items:flex-start;">
+        <div class="grow">
+          <div class="headline">Jiqing Street</div>
+          <div class="caption2 t-tertiary" style="margin-top:2px;">吉庆街</div>
+        </div>
+        <div class="iconbtn t-tertiary">&#9734;</div>
+      </div>
+      <div class="row caption t-secondary" style="margin-top:10px;">
+        <span>&#128205; Jiang'an District</span><span class="grow"></span><span class="chip">1.2 km</span>
+      </div>
+      <div class="caption t-tertiary" style="margin-top:6px;">Night counterpart to Hubu Alley: 老通城, 四季美, 蔡林记.</div>
+    </div>
+  </div>
+  <div class="tabbar">
+    <div class="tab"><span class="ic">&#127968;</span>Home</div>
+    <div class="tab"><span class="ic">&#128214;</span>Stories</div>
+    <div class="tab active"><span class="ic">&#128506;</span>Places</div>
+    <div class="tab"><span class="ic">&#128737;</span>Survival</div>
+    <div class="tab"><span class="ic">&#128506;</span>Plan</div>
+    <div class="tab"><span class="ic">&#9881;</span>Settings</div>
+  </div>
+</div>
+
+<!-- ================= PLACE DETAIL + OFFLINE MAP ================= -->
+<div class="phone">
+  <div class="statusbar"><span>9:41</span><span>100%&#9889;</span></div>
+  <div class="content nopad">
+    <!-- offline map: dark PMTiles-style canvas -->
+    <div style="height:300px; background:#0E0F11; position:relative; overflow:hidden;">
+      <!-- stylized roads/water to suggest the vector basemap -->
+      <div style="position:absolute; left:-40px; top:120px; width:480px; height:56px; background:var(--map-water); transform:rotate(-8deg);"></div>
+      <div style="position:absolute; left:0; top:0; width:100%; height:100%; background:
+        linear-gradient(90deg, transparent 48%, var(--map-road-major) 48%, var(--map-road-major) 52%, transparent 52%),
+        linear-gradient(0deg, transparent 30%, var(--map-road-minor) 30%, var(--map-road-minor) 33%, transparent 33%),
+        linear-gradient(90deg, transparent 70%, var(--map-road-minor) 70%, var(--map-road-minor) 72%, transparent 72%);"></div>
+      <div style="position:absolute; right:30px; top:40px; width:90px; height:70px; background:var(--map-green); border-radius:16px;"></div>
+      <!-- pins -->
+      <div style="position:absolute; left:150px; top:150px; text-align:center;">
+        <div style="font-size:26px;">&#128205;</div>
+        <div class="caption2" style="background:rgba(0,0,0,.6); border-radius:8px; padding:2px 6px;">黄鹤楼</div>
+      </div>
+      <div style="position:absolute; left:60px; top:200px; font-size:18px; opacity:.7;">&#128205;</div>
+      <div style="position:absolute; left:230px; top:80px; font-size:18px; opacity:.7;">&#128205;</div>
+      <div style="position:absolute; top:44px; left:0; right:0; text-align:center;" class="caption t-secondary">Offline basemap · PMTiles</div>
+    </div>
+    <div style="padding: 18px 24px;">
+      <div class="headline" style="font-size:22px;">Yellow Crane Tower</div>
+      <div class="caption2 t-tertiary" style="margin:4px 0 14px;">黄鹤楼 · landmark · Wuchang</div>
+      <div class="card md" style="padding:16px;">
+        <div class="row subhead t-secondary" style="margin-bottom:10px;"><span>&#128205;</span><span>1 Snake Hill Rd, Wuchang District, Wuhan</span></div>
+        <div class="row subhead t-secondary" style="margin-bottom:10px;"><span>&#128337;</span><span>Day entry 08:30-18:00; night show separate</span></div>
+        <div class="row subhead t-secondary" style="margin-bottom:10px;"><span>&#127915;</span><span>About ¥70 adult, ¥35 concession</span></div>
+        <div class="row subhead t-secondary" style="margin-bottom:10px;"><span>&#128649;</span><span>Line 5 Huanghelou station</span></div>
+        <div class="row subhead t-secondary"><span>&#9201;</span><span>1.5-2 hours</span></div>
+      </div>
+      <div class="card md" style="padding:16px; margin-top:14px;">
+        <div class="caption" style="letter-spacing:1px; color:var(--text-tertiary);">LOCAL TIP</div>
+        <div class="subhead t-secondary" style="margin-top:6px;">Buy tickets early and go at sunset for skyline views.</div>
+      </div>
+      <div style="margin-top:16px; background:var(--card); border-radius:var(--r-md); padding:14px; text-align:center;" class="subhead t-tertiary">
+        &#128205; Open in Maps
+      </div>
+    </div>
+  </div>
+  <div class="tabbar">
+    <div class="tab"><span class="ic">&#127968;</span>Home</div>
+    <div class="tab"><span class="ic">&#128214;</span>Stories</div>
+    <div class="tab active"><span class="ic">&#128506;</span>Places</div>
+    <div class="tab"><span class="ic">&#128737;</span>Survival</div>
+    <div class="tab"><span class="ic">&#128506;</span>Plan</div>
+    <div class="tab"><span class="ic">&#9881;</span>Settings</div>
+  </div>
+</div>
+
+<!-- ================= PLAN / TRIP DETAIL ================= -->
+<div class="phone">
+  <div class="statusbar"><span>9:41</span><span>100%&#9889;</span></div>
+  <div class="content">
+    <div class="bigtitle">Plan</div>
+    <div class="card md" style="margin-bottom:18px;">
+      <div class="row">
+        <div class="grow">
+          <div class="headline">Wuhan Weekend</div>
+          <div class="caption t-tertiary">2 days</div>
+          <div class="caption2 t-tertiary">Dec 5 – Dec 6</div>
+        </div>
+        <div class="t-tertiary">&#8250;</div>
+      </div>
+    </div>
+    <div class="section-label">Day 1 — Saturday, Dec 5</div>
+    <div class="card md" style="margin-bottom:10px;">
+      <div class="row">
+        <span style="color:var(--accent);">&#128205;</span>
+        <div class="grow subhead t-primary">Yellow Crane Tower</div>
+        <div class="iconbtn t-tertiary" style="width:32px;height:32px;">&#10005;</div>
+      </div>
+      <div class="divider" style="margin:10px 0;"></div>
+      <div class="row">
+        <span style="color:var(--accent);">&#128205;</span>
+        <div class="grow subhead t-primary">Hubu Alley</div>
+        <div class="iconbtn t-tertiary" style="width:32px;height:32px;">&#10005;</div>
+      </div>
+    </div>
+    <div class="subhead" style="color:var(--accent); padding-left:8px;">+ Add Place</div>
+
+    <div class="section-label">Day 2 — Sunday, Dec 6</div>
+    <div class="card md" style="margin-bottom:10px;">
+      <div class="row">
+        <span style="color:var(--accent);">&#128205;</span>
+        <div class="grow subhead t-primary">Hubei Provincial Museum</div>
+        <div class="iconbtn t-tertiary" style="width:32px;height:32px;">&#10005;</div>
+      </div>
+    </div>
+    <div class="subhead" style="color:var(--accent); padding-left:8px;">+ Add Place</div>
+
+    <div class="section-label">Getting around</div>
+    <div class="card md">
+      <div class="caption t-tertiary">Day 1: 2 stops · est. 25 min metro between them</div>
+      <div class="caption t-tertiary" style="margin-top:6px;">Day 2: 1 stop · walk from hotel 15 min</div>
+    </div>
+  </div>
+  <div class="tabbar">
+    <div class="tab"><span class="ic">&#127968;</span>Home</div>
+    <div class="tab"><span class="ic">&#128214;</span>Stories</div>
+    <div class="tab"><span class="ic">&#128506;</span>Places</div>
+    <div class="tab"><span class="ic">&#128737;</span>Survival</div>
+    <div class="tab active"><span class="ic">&#128506;</span>Plan</div>
+    <div class="tab"><span class="ic">&#9881;</span>Settings</div>
+  </div>
+</div>
+
+<!-- ================= ARTICLE DETAIL ================= -->
+<div class="phone">
+  <div class="statusbar"><span>9:41</span><span>100%&#9889;</span></div>
+  <div class="content">
+    <div class="caption2 t-tertiary" style="padding:10px 0;">STORIES &#8250; CULTURE</div>
+    <div style="font-size:24px; font-weight:700; line-height:1.25;">Yellow Crane Tower: Beyond the Poem</div>
+    <div class="caption t-tertiary" style="margin:10px 0 16px;">2026-07-23 · updated 2026-11-09 · realwuhan.com</div>
+    <div class="subhead t-secondary" style="line-height:1.5;">
+      The tower that anchored a thousand poems is also the best single viewpoint in Wuhan. What you actually see, what it costs, and when to go.
+    </div>
+    <div class="divider"></div>
+    <div class="headline" style="margin:14px 0 8px;">What you actually see</div>
+    <div class="subhead t-secondary" style="line-height:1.5;">
+      Five floors of exhibits end at an open-air balcony. The river bends left; the bridges bracket it. On a clear autumn afternoon you can pick out Tortoise Hill and the TV tower.
+    </div>
+    <div class="section-label">Practical info</div>
+    <div class="card md">
+      <div class="row subhead t-secondary" style="margin-bottom:8px;"><span>Hours</span><span class="grow"></span><span class="t-primary">08:30-18:00</span></div>
+      <div class="row subhead t-secondary" style="margin-bottom:8px;"><span>Ticket</span><span class="grow"></span><span class="t-primary">¥70 / ¥35</span></div>
+      <div class="row subhead t-secondary"><span>Metro</span><span class="grow"></span><span class="t-primary">Line 5</span></div>
+    </div>
+    <div class="section-label">Related</div>
+    <div class="card md">
+      <div class="subhead" style="color:var(--accent); margin-bottom:8px;">Hankou Bund: the European Quarter &#8250;</div>
+      <div class="subhead" style="color:var(--accent);">Walking the Yangtze Bridge at Night &#8250;</div>
+    </div>
+    <div class="caption2 t-tertiary" style="margin-top:14px;">
+      Spot an error? showtime4ever@126.com
+    </div>
+  </div>
+  <div class="tabbar">
+    <div class="tab"><span class="ic">&#127968;</span>Home</div>
+    <div class="tab active"><span class="ic">&#128214;</span>Stories</div>
+    <div class="tab"><span class="ic">&#128506;</span>Places</div>
+    <div class="tab"><span class="ic">&#128737;</span>Survival</div>
+    <div class="tab"><span class="ic">&#128506;</span>Plan</div>
+    <div class="tab"><span class="ic">&#9881;</span>Settings</div>
+  </div>
+</div>
+
+</body>
+</html>
