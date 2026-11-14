@@ -105,6 +105,14 @@ final class PackingChecklistViewModel: ObservableObject {
         save()
     }
 
+    func toggleItemById(_ itemId: UUID, in categoryId: UUID) {
+        guard let categoryIndex = categories.firstIndex(where: { $0.id == categoryId }),
+              let itemIndex = categories[categoryIndex].items.firstIndex(where: { $0.id == itemId }) else {
+            return
+        }
+        categories[categoryIndex].items[itemIndex].isChecked.toggle()
+    }
+
     func toggleCategory(_ category: ChecklistCategory) {
         // Toggle all items in category
         guard let categoryIndex = categories.firstIndex(where: { $0.id == category.id }) else {
@@ -196,8 +204,8 @@ struct PackingChecklistView: View {
 
             seasonPresets
 
-            ForEach($vm.categories) { $category in
-                categorySection(category: $category)
+            ForEach(vm.categories) { category in
+                categorySection(category: category)
             }
 
             Button(role: .destructive) {
@@ -252,15 +260,15 @@ struct PackingChecklistView: View {
     }
 
     @ViewBuilder
-    private func categorySection(category: Binding<ChecklistCategory>) -> some View {
+    private func categorySection(category: ChecklistCategory) -> some View {
         VStack(alignment: .leading, spacing: DesignSystem.Space.xs) {
             HStack {
-                Text(category.wrappedValue.name)
+                Text(category.name)
                     .font(DesignSystem.Typeface.headline)
                     .foregroundStyle(DesignSystem.textPrimary)
                 Spacer()
                 Button {
-                    vm.toggleCategory(category.wrappedValue)
+                    vm.toggleCategory(category)
                 } label: {
                     Text("Toggle All")
                         .font(DesignSystem.Typeface.caption2)
@@ -270,8 +278,14 @@ struct PackingChecklistView: View {
             }
 
             VStack(alignment: .leading, spacing: 2) {
-                ForEach($category.items) { $item in
-                    Toggle(isOn: $item.isChecked) {
+                ForEach(category.items) { item in
+                    let itemBinding = Binding(
+                        get: { category.items.first(where: { $0.id == item.id })?.isChecked ?? false },
+                        set: { newValue in
+                            vm.toggleItemById(item.id, in: category.id)
+                        }
+                    )
+                    Toggle(isOn: itemBinding) {
                         Text(item.text)
                             .font(DesignSystem.Typeface.body)
                             .foregroundStyle(item.isChecked ? DesignSystem.textTertiary : DesignSystem.textPrimary)
