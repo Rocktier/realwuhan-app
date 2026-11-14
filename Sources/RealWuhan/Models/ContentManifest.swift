@@ -122,15 +122,20 @@ struct BodyBlock: Codable, Identifiable, Equatable {
 struct Place: Codable, Identifiable, Equatable, Hashable {
     let id: String
     let name: String
+    let nameZh: String?
     let category: String
     let district: String
     let tags: [String]
     let coordinate: Coordinate?
     let address: String
     let hours: String?
+    let ticket: String?
+    let metro: String?
+    let timeNeeded: String?
     let paymentMethods: [String]
     let englishFriendly: Bool?
     let localTips: String?
+    let post: String?
     let updatedAt: Date
     let cityId: String
     let media: PlaceMedia?

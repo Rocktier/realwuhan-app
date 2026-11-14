@@ -238,9 +238,16 @@ struct PlacesView: View {
         } label: {
             VStack(alignment: .leading, spacing: DesignSystem.Space.md) {
                 HStack(alignment: .firstTextBaseline) {
-                    Text(place.name)
-                        .font(DesignSystem.Typeface.headline)
-                        .foregroundStyle(DesignSystem.textPrimary)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(place.name)
+                            .font(DesignSystem.Typeface.headline)
+                            .foregroundStyle(DesignSystem.textPrimary)
+                        if let nameZh = place.nameZh, !nameZh.isEmpty {
+                            Text(nameZh)
+                                .font(DesignSystem.Typeface.caption)
+                                .foregroundStyle(DesignSystem.textTertiary)
+                        }
+                    }
                     Spacer()
                     Button {
                         favStore.toggle(FavoriteItem(
@@ -385,6 +392,18 @@ struct PlacesView: View {
                         .foregroundStyle(DesignSystem.textSecondary)
                     if let hours = place.hours, !hours.isEmpty {
                         Label(hours, systemImage: "clock")
+                            .foregroundStyle(DesignSystem.textSecondary)
+                    }
+                    if let ticket = place.ticket, !ticket.isEmpty {
+                        Label(ticket, systemImage: "ticket")
+                            .foregroundStyle(DesignSystem.textSecondary)
+                    }
+                    if let metro = place.metro, !metro.isEmpty {
+                        Label(metro, systemImage: "tram.fill")
+                            .foregroundStyle(DesignSystem.textSecondary)
+                    }
+                    if let timeNeeded = place.timeNeeded, !timeNeeded.isEmpty {
+                        Label(timeNeeded, systemImage: "timer")
                             .foregroundStyle(DesignSystem.textSecondary)
                     }
                 }

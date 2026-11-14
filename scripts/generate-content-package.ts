@@ -87,7 +87,7 @@ for (const file of files) {
   });
 }
 
-const contentVersion = "20261111";
+const contentVersion = "20261114";
 const manifest = {
   id: generateId(),
   appVersion: "0.4.0",
@@ -110,7 +110,7 @@ const manifest = {
 
 fs.writeFileSync(path.join(outDir, "content-manifest.json"), JSON.stringify(manifest, null, 2));
 fs.writeFileSync(path.join(outDir, "articles.json"), JSON.stringify({ contentVersion, items: articles }, null, 2));
-fs.writeFileSync(path.join(outDir, "places.json"), JSON.stringify({ contentVersion, items: existingPlaces() }, null, 2));
+fs.writeFileSync(path.join(outDir, "places.json"), JSON.stringify({ contentVersion, items: placesFromData().length ? placesFromData() : existingPlaces() }, null, 2));
 fs.writeFileSync(path.join(outDir, "tips.json"), JSON.stringify({ contentVersion, items: existingTips() }, null, 2));
 
 writeZipSync(outDir, zipPath);
@@ -278,6 +278,114 @@ function stripHtmlAndFences(markdown: string): string {
 
 function compactText(text: string, maxLength: number): string {
   return text.replace(/\s+/g, " ").trim().slice(0, maxLength);
+}
+
+// Minimal YAML subset parser for src/data/places.yaml.
+// Supports the shapes this file uses: nested maps, block sequences, inline
+// [a, b] arrays, quoted scalars, and comments. Not a general YAML parser.
+function parseSimpleYaml(text: string): any {
+  const lines = text.split("\n").filter((l) => !l.trim().startsWith("#"));
+  let index = 0;
+
+  function parseBlock(indent: number): any {
+    // Decide list vs map by the first meaningful line at this indent.
+    const probe = lines[index]?.match(/^(\s*)-(?:\s|$)/);
+    const isList = probe && probe[1].length === indent;
+    if (isList) {
+      const items: any[] = [];
+      while (index < lines.length) {
+        const line = lines[index];
+        const m = line.match(/^(\s*)-(?:\s+(.*))?$/);
+        if (!m || m[1].length !== indent) break;
+        index += 1;
+        if (m[2] === undefined || m[2] === "") {
+          items.push(parseBlock(indent + 1));
+        } else if (/^[^:#]+:/.test(m[2]) && !m[2].startsWith("'") && !m[2].startsWith('"')) {
+          // inline "- key: value" — parse as map with that first entry
+          const obj: any = {};
+          const kv = m[2].match(/^([^:]+):\s*(.*)$/)!;
+          obj[kv[1].trim()] = scalar(kv[2]);
+          while (index < lines.length) {
+            const next = lines[index];
+            if (next.trim() === "") { index += 1; continue; }
+            const nm = next.match(/^(\s*)([A-Za-z0-9_-]+):\s*(.*)$/);
+            if (!nm || nm[1].length <= indent) break;
+            index += 1;
+            if (nm[3] === "") obj[nm[2]] = parseBlock(nm[1].length + 1);
+            else obj[nm[2]] = scalar(nm[3]);
+          }
+          items.push(obj);
+        } else {
+          items.push(scalar(m[2]));
+        }
+      }
+      return items;
+    }
+
+    const obj: any = {};
+    while (index < lines.length) {
+      const line = lines[index];
+      const m = line.match(/^(\s*)([A-Za-z0-9_-]+):\s*(.*)$/);
+      if (!m || m[1].length !== indent) {
+        if (line.trim() === "" ) { index += 1; continue; }
+        break;
+      }
+      index += 1;
+      if (m[3] === "") {
+        obj[m[2]] = parseBlock(indent + 2);
+      } else {
+        obj[m[2]] = scalar(m[3]);
+      }
+    }
+    return obj;
+  }
+
+  function scalar(raw: string): any {
+    const v = raw.trim();
+    if (v.startsWith("[") && v.endsWith("]")) {
+      return v.slice(1, -1).split(",").map((s) => scalar(s)).filter((s) => s !== "");
+    }
+    if ((v.startsWith("'") && v.endsWith("'")) || (v.startsWith('"') && v.endsWith('"'))) {
+      return v.slice(1, -1);
+    }
+    return v;
+  }
+
+  return parseBlock(0);
+}
+
+function loadWebsitePlaces(): any[] {
+  const yamlPath = path.join(websiteDir, "src", "data", "places.yaml");
+  if (!fs.existsSync(yamlPath)) return [];
+  const parsed = parseSimpleYaml(fs.readFileSync(yamlPath, "utf8"));
+  return Array.isArray(parsed?.places) ? parsed.places : [];
+}
+
+function placesFromData(): any[] {
+  return loadWebsitePlaces().map((p: any) => ({
+    id: p.id,
+    name: p.name,
+    category: p.category,
+    district: p.district,
+    tags: Array.isArray(p.tags) ? p.tags : [],
+    coordinate: {
+      id: generateId(),
+      latitude: Number(p.latitude),
+      longitude: Number(p.longitude),
+    },
+    address: p.address ?? "",
+    hours: p.hours ?? null,
+    ticket: p.ticket ?? null,
+    metro: p.metro ?? null,
+    timeNeeded: p.timeNeeded ?? null,
+    paymentMethods: Array.isArray(p.paymentMethods) ? p.paymentMethods : [],
+    englishFriendly: p.englishFriendly !== false,
+    localTips: p.localTips ?? null,
+    post: p.post ?? null,
+    updatedAt: now,
+    cityId: "wuhan",
+    media: { id: generateId(), coverImage: null },
+  }));
 }
 
 function existingPlaces() {
