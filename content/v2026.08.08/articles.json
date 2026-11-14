@@ -19,6 +19,28 @@
       ],
       "canonicalURL": "https://realwuhan.com/posts/3-days-in-wuhan-local-itinerary.html",
       "website": "https://realwuhan.com",
+      "images": [
+        {
+          "src": "/images/posts/3-days-in-wuhan/wuhan-skyline-hero.webp",
+          "alt": "Wuhan skyline at dusk showing the Yangtze River, three towns, and city lights"
+        },
+        {
+          "src": "/images/posts/3-days-in-wuhan/hankou-riverside-morning.webp",
+          "alt": "Hankou Riverfront morning walk along the Yangtze with locals exercising"
+        },
+        {
+          "src": "/images/posts/3-days-in-wuhan/itinerary-map.webp",
+          "alt": "3-day Wuhan itinerary map showing Day 1 Hankou, Day 2 Wuchang, Day 3 East Lake routes"
+        },
+        {
+          "src": "/images/posts/3-days-in-wuhan/hubei-museum-chime-bells.webp",
+          "alt": "Chime Bells of Marquis Yi of Zeng at Hubei Provincial Museum, 2400-year-old bronze bells"
+        },
+        {
+          "src": "/images/posts/3-days-in-wuhan/east-lake-teahouse.webp",
+          "alt": "Teahouse by East Lake in Wuhan with bamboo chairs, jasmine tea, and lake view"
+        }
+      ],
       "bodyBlocks": [
         {
           "type": "text",
@@ -45,6 +67,20 @@
       ],
       "canonicalURL": "https://realwuhan.com/posts/best-time-to-visit-wuhan.html",
       "website": "https://realwuhan.com",
+      "images": [
+        {
+          "src": "/images/posts/best-time/wuhan-spring-cherry-blossom-hero.webp",
+          "alt": "Cherry blossoms in full bloom at Wuhan University campus in spring, Wuhan's most beautiful season"
+        },
+        {
+          "src": "/images/posts/best-time/wuhan-summer-riverside.webp",
+          "alt": "People cooling off by the Yangtze River in Wuhan during summer: the city is one of China's 'Three Furnaces'"
+        },
+        {
+          "src": "/images/posts/best-time/wuhan-autumn-east-lake.webp",
+          "alt": "Golden autumn foliage at East Lake in Wuhan, the best season to visit the city"
+        }
+      ],
       "bodyBlocks": [
         {
           "type": "text",
@@ -72,6 +108,16 @@
       ],
       "canonicalURL": "https://realwuhan.com/posts/christmas-and-new-year-in-wuhan.html",
       "website": "https://realwuhan.com",
+      "images": [
+        {
+          "src": "/images/posts/christmas-and-new-year-in-wuhan/jianghan-customs-house.webp",
+          "alt": "The Jianghan Customs House clock tower lit at night, its green clock faces glowing above a red bus passing on the road below"
+        },
+        {
+          "src": "/images/posts/christmas-and-new-year-in-wuhan/jianghan-road-night.webp",
+          "alt": "Jianghan Road pedestrian street at night seen from above, crowds walking between lit historic facades and modern towers"
+        }
+      ],
       "bodyBlocks": [
         {
           "type": "text",
@@ -97,6 +143,24 @@
       ],
       "canonicalURL": "https://realwuhan.com/posts/chu-culture-wuhan-ancient-roots.html",
       "website": "https://realwuhan.com",
+      "images": [
+        {
+          "src": "/images/posts/chu-culture/chu-culture-hero.webp",
+          "alt": "Chu culture artifacts with red and black lacquerware, ancient bronze vessels from the State of Chu"
+        },
+        {
+          "src": "/images/posts/chu-culture/chu-culture-territory.webp",
+          "alt": "Ancient site or museum display showing the territory of the State of Chu during the Eastern Zhou period"
+        },
+        {
+          "src": "/images/posts/chu-culture/chu-culture-modern-life.webp",
+          "alt": "Modern Wuhan life reflecting ancient Chu culture heritage, people in daily activities along the Yangtze"
+        },
+        {
+          "src": "/images/posts/chu-culture/chu-culture-qu-yuan.webp",
+          "alt": "Qu Yuan memorial site in Wuhan, commemorating the Chu poet whose drowning inspired the Dragon Boat Festival"
+        }
+      ],
       "bodyBlocks": [
         {
           "type": "text",
@@ -124,6 +188,20 @@
       ],
       "canonicalURL": "https://realwuhan.com/posts/east-lake-wuhan-green-heart.html",
       "website": "https://realwuhan.com",
+      "images": [
+        {
+          "src": "/images/posts/east-lake/east-lake-panorama-hero.webp",
+          "alt": "East Lake Wuhan panorama showing open water, wooded islands and the city skyline in the distance"
+        },
+        {
+          "src": "/images/posts/east-lake/east-lake-cherry-blossom.webp",
+          "alt": "Cherry trees in full bloom along a path at the East Lake cherry blossom garden in Wuhan"
+        },
+        {
+          "src": "/images/posts/east-lake/east-lake-greenway-cycling.webp",
+          "alt": "Cyclist on a tree-lined section of the East Lake greenway with the lake visible beside the path"
+        }
+      ],
       "bodyBlocks": [
         {
           "type": "text",
@@ -151,6 +229,20 @@
       ],
       "canonicalURL": "https://realwuhan.com/posts/eating-vegetarian-in-wuhan.html",
       "website": "https://realwuhan.com",
+      "images": [
+        {
+          "src": "/images/posts/eating-vegetarian-in-wuhan/vegetarian-1.webp",
+          "alt": "Fried tofu pieces and bok choy in a dark sauce served in a scalloped bowl, the colour of the sauce the only thing on the table that cannot be identified by eye"
+        },
+        {
+          "src": "/images/posts/eating-vegetarian-in-wuhan/vegetarian-2.webp",
+          "alt": "A black plate laid out with whole spring onions, garlic bulbs, a full head of garlic and ginger roots, with celery and leafy greens in a basket behind"
+        },
+        {
+          "src": "/images/posts/eating-vegetarian-in-wuhan/vegetarian-3.webp",
+          "alt": "A busy self-service restaurant with several groups eating rice and shared vegetable dishes at long tables, and a serving counter with staff along the back"
+        }
+      ],
       "bodyBlocks": [
         {
           "type": "text",
@@ -177,6 +269,20 @@
       ],
       "canonicalURL": "https://realwuhan.com/posts/hankou-bund-european-quarter.html",
       "website": "https://realwuhan.com",
+      "images": [
+        {
+          "src": "/images/posts/hankou-bund/hankou-bund-hero.webp",
+          "alt": "Hankou Bund European concession buildings along the Yangtze River in Wuhan"
+        },
+        {
+          "src": "/images/posts/hankou-bund/hankou-customs-house.webp",
+          "alt": "Jianghan Customs House clock tower in Hankou, Wuhan: neoclassical architecture from 1924"
+        },
+        {
+          "src": "/images/posts/hankou-bund/hankou-bund-promenade.webp",
+          "alt": "People walking and exercising along the Hankou Bund promenade at sunset, with European buildings in the background"
+        }
+      ],
       "bodyBlocks": [
         {
           "type": "text",
@@ -204,6 +310,24 @@
       ],
       "canonicalURL": "https://realwuhan.com/posts/hankou-history-river-port.html",
       "website": "https://realwuhan.com",
+      "images": [
+        {
+          "src": "/images/posts/hankou-history/hankou-history-hero.webp",
+          "alt": "Historic buildings along Hankou's riverfront in Wuhan, the commercial heart that grew from a river bank"
+        },
+        {
+          "src": "/images/posts/hankou-history/hankou-old-port-trade.webp",
+          "alt": "Old Hankou port and trading boats on the Yangtze River, the thoroughfare of nine provinces in Wuhan"
+        },
+        {
+          "src": "/images/posts/hankou-history/hankou-customs-house.webp",
+          "alt": "Jianghan Customs House in Hankou, Wuhan, the 1924 clock tower that marked the old port"
+        },
+        {
+          "src": "/images/posts/hankou-history/hankou-jianghan-road-1920s.webp",
+          "alt": "Hankou's Jianghan Road in the 1920s, Wuhan's commercial golden age with early twentieth-century architecture"
+        }
+      ],
       "bodyBlocks": [
         {
           "type": "text",
@@ -230,6 +354,24 @@
       ],
       "canonicalURL": "https://realwuhan.com/posts/hanyang-history-iron-works.html",
       "website": "https://realwuhan.com",
+      "images": [
+        {
+          "src": "/images/posts/hanyang-history/hanyang-iron-works-hero.webp",
+          "alt": "Hanyang Iron Works heritage site in Wuhan: red brick factory buildings and chimneys where China's first steel was forged"
+        },
+        {
+          "src": "/images/posts/hanyang-history/zhang-zhidong-statue.webp",
+          "alt": "Statue of Zhang Zhidong in Hanyang, Wuhan: the Qing Dynasty official who founded China's first modern steel mill"
+        },
+        {
+          "src": "/images/posts/hanyang-history/hanyang-iron-works-machinery.webp",
+          "alt": "Rusted machinery inside the Hanyang Iron Works in Wuhan: industrial relics from China's first modern steel mill"
+        },
+        {
+          "src": "/images/posts/hanyang-history/hanyang-heritage-park.webp",
+          "alt": "Hanyang Iron Works Heritage Park in modern Wuhan: the industrial past meets quiet residential life"
+        }
+      ],
       "bodyBlocks": [
         {
           "type": "text",
@@ -256,6 +398,16 @@
       ],
       "canonicalURL": "https://realwuhan.com/posts/hot-dry-noodles-ultimate-guide.html",
       "website": "https://realwuhan.com",
+      "images": [
+        {
+          "src": "/images/posts/hot-dry-noodles/hot-dry-noodles-hero.webp",
+          "alt": "Wuhan hot dry noodles close-up with sesame paste coating every strand"
+        },
+        {
+          "src": "/images/posts/hot-dry-noodles/mixing-noodles.webp",
+          "alt": "Mixing Wuhan hot dry noodles with chopsticks, sesame paste coating the alkaline noodles"
+        }
+      ],
       "bodyBlocks": [
         {
           "type": "text",
@@ -283,6 +435,24 @@
       ],
       "canonicalURL": "https://realwuhan.com/posts/how-a-chinese-restaurant-works.html",
       "website": "https://realwuhan.com",
+      "images": [
+        {
+          "src": "/images/posts/how-a-chinese-restaurant-works/chinese-table-1.webp",
+          "alt": "A round table crowded with shared dishes, with hands lifting food and chopsticks from the plates"
+        },
+        {
+          "src": "/images/posts/how-a-chinese-restaurant-works/chinese-table-2.webp",
+          "alt": "A round wooden table laid with blue and white porcelain plates, cups and chopsticks around a turntable"
+        },
+        {
+          "src": "/images/posts/how-a-chinese-restaurant-works/chinese-table-3.webp",
+          "alt": "A restaurant seafood tank with live fish in tiered glass enclosures, nets and price labels"
+        },
+        {
+          "src": "/images/posts/how-a-chinese-restaurant-works/chinese-table-4.webp",
+          "alt": "A checkout counter where a phone displaying a QR code is held under a handheld scanner"
+        }
+      ],
       "bodyBlocks": [
         {
           "type": "text",
@@ -310,6 +480,24 @@
       ],
       "canonicalURL": "https://realwuhan.com/posts/hubei-food-in-wuhan.html",
       "website": "https://realwuhan.com",
+      "images": [
+        {
+          "src": "/images/posts/hubei-food-in-wuhan/hubei-food-1.webp",
+          "alt": "A bowl of Xiangyang beef noodles in a deep red beef tallow broth with sliced beef, a tea egg and scallions"
+        },
+        {
+          "src": "/images/posts/hubei-food-in-wuhan/hubei-food-2.webp",
+          "alt": "A bamboo steamer holding pearl meatballs rolled in glutinous rice and rice-flour coated steamed meat, garnished with cucumber"
+        },
+        {
+          "src": "/images/posts/hubei-food-in-wuhan/hubei-food-3.webp",
+          "alt": "White rice jelly pieces shaped like small shrimp floating in brown sugar water in a clear plastic cup, lifted on a spoon"
+        },
+        {
+          "src": "/images/posts/hubei-food-in-wuhan/hubei-food-4.webp",
+          "alt": "A street-side noodle shop under a large painted sign, with staff working at counters and plastic stools on wet pavement"
+        }
+      ],
       "bodyBlocks": [
         {
           "type": "text",
@@ -337,6 +525,24 @@
       ],
       "canonicalURL": "https://realwuhan.com/posts/hubei-provincial-museum-ancient-bells.html",
       "website": "https://realwuhan.com",
+      "images": [
+        {
+          "src": "/images/posts/hubei-museum/museum-exterior-hero.webp",
+          "alt": "Hubei Provincial Museum exterior in Wuhan, grand Chu-style architecture with overhanging eaves"
+        },
+        {
+          "src": "/images/posts/hubei-museum/bianzhong-bells.webp",
+          "alt": "Bianzhong of Marquis Yi of Zeng: 65 bronze bells on a lacquered wooden frame"
+        },
+        {
+          "src": "/images/posts/hubei-museum/goujian-sword.webp",
+          "alt": "Sword of Goujian, King of Yue: untarnished bronze blade with diamond patterns"
+        },
+        {
+          "src": "/images/posts/hubei-museum/chu-culture-gallery.webp",
+          "alt": "Chu Culture gallery inside Hubei Provincial Museum: lacquerware, bronze vessels, and wooden figurines on display"
+        }
+      ],
       "bodyBlocks": [
         {
           "type": "text",
@@ -365,6 +571,20 @@
       ],
       "canonicalURL": "https://realwuhan.com/posts/jianghan-road-pedestrian-street.html",
       "website": "https://realwuhan.com",
+      "images": [
+        {
+          "src": "/images/posts/jianghan-road/jianghan-road-hero.webp",
+          "alt": "Elevated night view of Jianghan Road pedestrian street in Wuhan, with crowds walking between lit historic facades and neon towers"
+        },
+        {
+          "src": "/images/posts/jianghan-road/jianghan-customs-house.webp",
+          "alt": "Jianghan Customs House clock tower lit at night above a red bus on the Wuhan riverfront"
+        },
+        {
+          "src": "/images/posts/jianghan-road/jianghan-bank-facades.webp",
+          "alt": "Stone bank facade with columns, arched entrances and carved details on Jianghan Road in Wuhan"
+        }
+      ],
       "bodyBlocks": [
         {
           "type": "text",
@@ -390,6 +610,24 @@
       ],
       "canonicalURL": "https://realwuhan.com/posts/lotus-root-pork-rib-soup-wuhan-home-cooking.html",
       "website": "https://realwuhan.com",
+      "images": [
+        {
+          "src": "/images/posts/lotus-root-soup/lotus-root-soup-hero.webp",
+          "alt": "Lotus root and pork rib soup in a clay pot with milky broth, lotus root chunks and pork ribs"
+        },
+        {
+          "src": "/images/posts/lotus-root-soup/lotus-root-soup-ingredient.webp",
+          "alt": "Fresh lotus root segments on a cutting board, showing pale flesh and holes inside"
+        },
+        {
+          "src": "/images/posts/lotus-root-soup/lotus-root-soup-cooking-process.webp",
+          "alt": "A clay pot simmering on a stove with lotus root and pork rib soup"
+        },
+        {
+          "src": "/images/posts/lotus-root-soup/lotus-root-soup-family-meal.webp",
+          "alt": "People eating lotus root and pork rib soup at a table with bowls and side dishes"
+        }
+      ],
       "bodyBlocks": [
         {
           "type": "text",
@@ -418,6 +656,20 @@
       ],
       "canonicalURL": "https://realwuhan.com/posts/november-in-wuhan-ginkgo-and-fewer-crowds.html",
       "website": "https://realwuhan.com",
+      "images": [
+        {
+          "src": "/images/posts/november-in-wuhan-ginkgo-and-fewer-crowds/ginkgo-1.webp",
+          "alt": "An aerial view looking straight down at a road lined with ginkgo, one row of trees bright gold and the row opposite still green, with a few people walking between them"
+        },
+        {
+          "src": "/images/posts/november-in-wuhan-ginkgo-and-fewer-crowds/ginkgo-2.webp",
+          "alt": "Potted chrysanthemums in yellow, magenta, purple and orange covering a riverside terrace, with a wire flower sculpture above them and a cable-stayed bridge behind"
+        },
+        {
+          "src": "/images/posts/november-in-wuhan-ginkgo-and-fewer-crowds/ginkgo-3.webp",
+          "alt": "A lakeside road lined with golden ginkgo trees and a few riders passing under them"
+        }
+      ],
       "bodyBlocks": [
         {
           "type": "text",
@@ -445,6 +697,24 @@
       ],
       "canonicalURL": "https://realwuhan.com/posts/solo-female-travellers-in-wuhan.html",
       "website": "https://realwuhan.com",
+      "images": [
+        {
+          "src": "/images/posts/solo-female-travellers-in-wuhan/solo-female-1.webp",
+          "alt": "A woman travelling alone in a city"
+        },
+        {
+          "src": "/images/posts/solo-female-travellers-in-wuhan/solo-female-2.webp",
+          "alt": "A woman eating a meal alone at a table"
+        },
+        {
+          "src": "/images/posts/solo-female-travellers-in-wuhan/solo-female-3.webp",
+          "alt": "A crowded metro escalator with many passengers"
+        },
+        {
+          "src": "/images/posts/solo-female-travellers-in-wuhan/solo-female-4.webp",
+          "alt": "A busy night market food street with lights"
+        }
+      ],
       "bodyBlocks": [
         {
           "type": "text",
@@ -472,6 +742,24 @@
       ],
       "canonicalURL": "https://realwuhan.com/posts/two-rivers-three-towns-wuhan.html",
       "website": "https://realwuhan.com",
+      "images": [
+        {
+          "src": "/images/posts/three-towns/wuhan-three-towns-hero.webp",
+          "alt": "Aerial view of Wuhan's three towns at the confluence of the Yangtze and Han rivers: Hankou, Wuchang, and Hanyang"
+        },
+        {
+          "src": "/images/posts/three-towns/three-towns-map.webp",
+          "alt": "Map showing the geographic layout of Wuhan's three towns (Wuchang, Hankou, and Hanyang) divided by the Yangtze and Han rivers"
+        },
+        {
+          "src": "/images/posts/three-towns/wuchang-old-street.webp",
+          "alt": "A narrow old street in Wuchang, Wuhan, tree-lined, with students and bicycles, showing the quieter, more academic side of the city"
+        },
+        {
+          "src": "/images/posts/three-towns/hankou-skyline.webp",
+          "alt": "Hankou commercial district skyline in Wuhan: modern buildings and busy streets showing the city's commercial heart"
+        }
+      ],
       "bodyBlocks": [
         {
           "type": "text",
@@ -499,6 +787,20 @@
       ],
       "canonicalURL": "https://realwuhan.com/posts/walking-yangtze-bridge-night.html",
       "website": "https://realwuhan.com",
+      "images": [
+        {
+          "src": "/images/posts/walking-yangtze-bridge/yangtze-bridge-sunset-hero.webp",
+          "alt": "Wuhan Yangtze River Bridge at sunset, golden light on the steel truss with pedestrians on the walkway"
+        },
+        {
+          "src": "/images/posts/walking-yangtze-bridge/two-rivers-confluence.webp",
+          "alt": "Confluence of the Han River and the Yangtze in Wuhan, two colours of water meeting below the bridge"
+        },
+        {
+          "src": "/images/posts/walking-yangtze-bridge/bridge-night-view.webp",
+          "alt": "Night view from the Wuhan Yangtze Bridge with the steel truss silhouette, city lights and river reflections"
+        }
+      ],
       "bodyBlocks": [
         {
           "type": "text",
@@ -524,6 +826,20 @@
       ],
       "canonicalURL": "https://realwuhan.com/posts/where-to-stay-in-wuhan.html",
       "website": "https://realwuhan.com",
+      "images": [
+        {
+          "src": "/images/posts/where-to-stay/wuhan-hotel-view-hero.webp",
+          "alt": "River view from a Hankou Bund hotel room overlooking the Yangtze and Wuchang skyline at dusk"
+        },
+        {
+          "src": "/images/posts/where-to-stay/wuchang-old-town-street.webp",
+          "alt": "Old street near Yellow Crane Tower in Wuchang, Wuhan: authentic neighborhood with food stalls and historic buildings"
+        },
+        {
+          "src": "/images/posts/where-to-stay/east-lake-greenery.webp",
+          "alt": "East Lake greenery in Wuhan: peaceful lakeside area ideal for family-friendly accommodation"
+        }
+      ],
       "bodyBlocks": [
         {
           "type": "text",
@@ -550,6 +866,16 @@
       ],
       "canonicalURL": "https://realwuhan.com/posts/wuchang-history-1800-years.html",
       "website": "https://realwuhan.com",
+      "images": [
+        {
+          "src": "/images/posts/wuchang-history/wuchang-history-hero.webp",
+          "alt": "Wuchang overlooking the Yangtze in Wuhan, seen from the southern side of the river"
+        },
+        {
+          "src": "/images/posts/wuchang-history/wuchang-uprising-memorial.webp",
+          "alt": "Wuchang Uprising Memorial inside the old Red Mansion in Wuhan"
+        }
+      ],
       "bodyBlocks": [
         {
           "type": "text",
@@ -575,6 +901,24 @@
       ],
       "canonicalURL": "https://realwuhan.com/posts/wuhan-1911-wuchang-uprising.html",
       "website": "https://realwuhan.com",
+      "images": [
+        {
+          "src": "/images/posts/wuhan-1911-uprising/wuhan-1911-hero.webp",
+          "alt": "The Red House memorial hall in Wuchang, where the Republic was declared on October 11, 1911"
+        },
+        {
+          "src": "/images/posts/wuhan-1911-uprising/wuhan-1911-engineering-battalion.webp",
+          "alt": "Site of the engineering battalion in Wuchang where the first shot of the uprising was fired"
+        },
+        {
+          "src": "/images/posts/wuhan-1911-uprising/wuhan-1911-red-house-interior.webp",
+          "alt": "Interior of the Red House memorial hall, showing historical photographs and documents"
+        },
+        {
+          "src": "/images/posts/wuhan-1911-uprising/wuhan-1911-shouyi-park.webp",
+          "alt": "Shouyi Area in Wuchang around the 1911 revolutionary monuments"
+        }
+      ],
       "bodyBlocks": [
         {
           "type": "text",
@@ -602,6 +946,24 @@
       ],
       "canonicalURL": "https://realwuhan.com/posts/wuhan-autumn-what-to-do-now.html",
       "website": "https://realwuhan.com",
+      "images": [
+        {
+          "src": "/images/posts/wuhan-autumn-what-to-do-now/秋天-1.webp",
+          "alt": "Ginkgo avenue in autumn Wuhan, trees fully yellow over a wide path with people walking and bicycles parked along the side"
+        },
+        {
+          "src": "/images/posts/wuhan-autumn-what-to-do-now/秋天-2.webp",
+          "alt": "Autumn forest path in Wuhan, red and orange maple leaves covering the ground and lining a paved trail"
+        },
+        {
+          "src": "/images/posts/wuhan-autumn-what-to-do-now/秋天-3.webp",
+          "alt": "View of the Wuhan skyline and the Yangtze riverfront from Snake Hill, with the Yellow Crane Tower visible on the far bank"
+        },
+        {
+          "src": "/images/posts/wuhan-autumn-what-to-do-now/秋天-4.webp",
+          "alt": "Aluminium trays of cooked hairy crab at a Wuhan street food stall, orange shells piled high under warm light"
+        }
+      ],
       "bodyBlocks": [
         {
           "type": "text",
@@ -628,6 +990,24 @@
       ],
       "canonicalURL": "https://realwuhan.com/posts/wuhan-bars-craft-beer-guide.html",
       "website": "https://realwuhan.com",
+      "images": [
+        {
+          "src": "/images/posts/wuhan-bars/wuhan-bars-hero.webp",
+          "alt": "Wuhan nightlife scene with neon lights and crowds on a bar street after dark"
+        },
+        {
+          "src": "/images/posts/wuhan-bars/lihuangpi-road-bar-street.webp",
+          "alt": "Bars and cafes in renovated 1920s buildings along Lihuangpi Road in Hankou, Wuhan, with warm outdoor lighting"
+        },
+        {
+          "src": "/images/posts/wuhan-bars/tanhualin-bar-street.webp",
+          "alt": "Small bars and cafes along narrow Tanhualin street in Wuchang, Wuhan, with young people drinking beer outside"
+        },
+        {
+          "src": "/images/posts/wuhan-bars/craft-beer-bar-taps.webp",
+          "alt": "Craft beer bar interior with multiple tap handles and a chalkboard menu in Wuhan"
+        }
+      ],
       "bodyBlocks": [
         {
           "type": "text",
@@ -654,6 +1034,24 @@
       ],
       "canonicalURL": "https://realwuhan.com/posts/wuhan-breakfast-culture-guo-zao-guide.html",
       "website": "https://realwuhan.com",
+      "images": [
+        {
+          "src": "/images/posts/wuhan-breakfast/hero.webp",
+          "alt": "Wuhan street breakfast stalls at dawn: steam rising from bamboo baskets, vendors cooking on the sidewalk, locals eating from paper bowls"
+        },
+        {
+          "src": "/images/posts/wuhan-breakfast/reganmian.webp",
+          "alt": "A bowl of Wuhan hot dry noodles coated in sesame paste with pickled radish and scallions, served in a street-side paper bowl"
+        },
+        {
+          "src": "/images/posts/wuhan-breakfast/doupi.webp",
+          "alt": "A Wuhan street vendor cooking doupi on a large flat iron pan, cracking an egg over the crispy mung bean batter"
+        },
+        {
+          "src": "/images/posts/wuhan-breakfast/street-eating.webp",
+          "alt": "Locals eating breakfast crouched on small plastic stools on a Wuhan sidewalk, holding noodle bowls in their hands"
+        }
+      ],
       "bodyBlocks": [
         {
           "type": "text",
@@ -680,6 +1078,24 @@
       ],
       "canonicalURL": "https://realwuhan.com/posts/wuhan-breakfast-evolution.html",
       "website": "https://realwuhan.com",
+      "images": [
+        {
+          "src": "/images/posts/wuhan-breakfast-evolution/早餐-1.webp",
+          "alt": "A Wuhan street breakfast stall at dawn: a vendor serving hot dry noodles to a line of customers in work clothes, steam rising from the pots, plastic stools packed, capturing the morning ritual energy of a city universally recognized as China's breakfast capital"
+        },
+        {
+          "src": "/images/posts/wuhan-breakfast-evolution/早餐-2.webp",
+          "alt": "The underdog champions of Wuhan breakfast spread across a table: crispy doupi, deep-fried mianwo rings, luanguo piece, oily shaomai, each dish representing a specialized food craft that most visitors never discover beyond hot dry noodles"
+        },
+        {
+          "src": "/images/posts/wuhan-breakfast-evolution/早餐-3.webp",
+          "alt": "An old Wuhan neighborhood breakfast shop interior: locals sitting on low stools eating from steaming bowls, handwritten menu on the wall, morning light through the shopfront opening, representing the centuries-old tradition of street breakfast culture"
+        },
+        {
+          "src": "/images/posts/wuhan-breakfast-evolution/早餐-4.webp",
+          "alt": "A modern Wuhan breakfast scene: a chain restaurant interior with young professionals on phones ordering, contrasting with the traditional street stalls, showing the tension between convenience and authenticity in Wuhan's evolving breakfast landscape"
+        }
+      ],
       "bodyBlocks": [
         {
           "type": "text",
@@ -707,6 +1123,24 @@
       ],
       "canonicalURL": "https://realwuhan.com/posts/wuhan-breakfast-under-10-yuan.html",
       "website": "https://realwuhan.com",
+      "images": [
+        {
+          "src": "/images/posts/wuhan-breakfast-under-10-yuan/breakfast-1.webp",
+          "alt": "Narrow Wuhan street lined with breakfast stalls where customers eat at low plastic stools beside parked scooters"
+        },
+        {
+          "src": "/images/posts/wuhan-breakfast-under-10-yuan/breakfast-2.webp",
+          "alt": "Six-photo collage of Wuhan breakfast dishes including doupi, egg drop soup, hot dry noodles and steamed dumplings"
+        },
+        {
+          "src": "/images/posts/wuhan-breakfast-under-10-yuan/breakfast-3.webp",
+          "alt": "Bowl of sesame-coated hot dry noodles lifted with chopsticks beside a paper cup of egg drop soup and two fried mianwo in a bamboo basket"
+        },
+        {
+          "src": "/images/posts/wuhan-breakfast-under-10-yuan/breakfast-4.webp",
+          "alt": "Customers eating at low vinyl-covered plastic stools along a Wuhan sidewalk beside parked bicycles and scooters"
+        }
+      ],
       "bodyBlocks": [
         {
           "type": "text",
@@ -735,6 +1169,24 @@
       ],
       "canonicalURL": "https://realwuhan.com/posts/wuhan-bridge-history-yangtze-crossings.html",
       "website": "https://realwuhan.com",
+      "images": [
+        {
+          "src": "/images/posts/wuhan-bridge-history/bridge-history-hero.webp",
+          "alt": "Wuhan First Yangtze River Bridge panorama across the Yangtze, steel truss structure spanning the river"
+        },
+        {
+          "src": "/images/posts/wuhan-bridge-history/bridge-history-construction.webp",
+          "alt": "Historical memorial plaque of the Wuhan Yangtze River Bridge construction, 1955-1957"
+        },
+        {
+          "src": "/images/posts/wuhan-bridge-history/bridge-history-multiple-bridges.webp",
+          "alt": "Aerial view of multiple Yangtze River bridges in Wuhan seen from high vantage point"
+        },
+        {
+          "src": "/images/posts/wuhan-bridge-history/bridge-history-daily-life.webp",
+          "alt": "People walking and riding e-bikes across Wuhan Yangtze River Bridge in daily life"
+        }
+      ],
       "bodyBlocks": [
         {
           "type": "text",
@@ -760,6 +1212,24 @@
       ],
       "canonicalURL": "https://realwuhan.com/posts/wuhan-bus-drivers-legend.html",
       "website": "https://realwuhan.com",
+      "images": [
+        {
+          "src": "/images/posts/wuhan-bus-drivers-legend/wuhan-bus-drivers-hero.webp",
+          "alt": "A Wuhan city bus navigating through traffic on a busy boulevard, leaning slightly into a turn, with buildings and pedestrians blurring past"
+        },
+        {
+          "src": "/images/posts/wuhan-bus-drivers-legend/wuhan-bus-interior.webp",
+          "alt": "Interior of a Wuhan city bus during rush hour, packed with standing passengers holding overhead handles, a grandmother seated calmly in the front row"
+        },
+        {
+          "src": "/images/posts/wuhan-bus-drivers-legend/wuhan-bus-driver-portrait.webp",
+          "alt": "Portrait of a middle-aged Wuhan bus driver at the wheel, focused expression, one hand on the steering wheel, the city reflected in the windshield"
+        },
+        {
+          "src": "/images/posts/wuhan-bus-drivers-legend/wuhan-bus-night-street.webp",
+          "alt": "A Wuhan bus at night driving down a brightly lit boulevard, its windows glowing, motion blur suggesting speed, neon signs reflecting on wet pavement"
+        }
+      ],
       "bodyBlocks": [
         {
           "type": "text",
@@ -786,6 +1256,24 @@
       ],
       "canonicalURL": "https://realwuhan.com/posts/wuhan-city-of-lakes.html",
       "website": "https://realwuhan.com",
+      "images": [
+        {
+          "src": "/images/posts/wuhan-city-of-lakes/wuhan-lakes-hero.webp",
+          "alt": "Aerial view of Wuhan's lakes scattered across the urban landscape, showing the contrast between city buildings and large water surfaces"
+        },
+        {
+          "src": "/images/posts/wuhan-city-of-lakes/wuhan-lakes-map.webp",
+          "alt": "Map showing the distribution of major lakes across Wuhan, including Tangxun Lake, East Lake, South Lake, and Sha Lake"
+        },
+        {
+          "src": "/images/posts/wuhan-city-of-lakes/wuhan-lakes-tangxun.webp",
+          "alt": "Tangxun Lake in Wuhan, a large urban lake, with calm water and city skyline in the distance"
+        },
+        {
+          "src": "/images/posts/wuhan-city-of-lakes/wuhan-lakes-shahu-park.webp",
+          "alt": "Sha Lake Park in Wuchang at sunset, with residents jogging and walking along the lakeside trail, high-rise apartments in the background"
+        }
+      ],
       "bodyBlocks": [
         {
           "type": "text",
@@ -813,6 +1301,20 @@
       ],
       "canonicalURL": "https://realwuhan.com/posts/wuhan-coffee-and-cafe-scene.html",
       "website": "https://realwuhan.com",
+      "images": [
+        {
+          "src": "/images/posts/wuhan-coffee-and-cafe-scene/coffee-1.webp",
+          "alt": "A chain coffee storefront on a city street, with a lit logo and signage on a dark facade"
+        },
+        {
+          "src": "/images/posts/wuhan-coffee-and-cafe-scene/coffee-3.webp",
+          "alt": "Inside an independent cafe, a cup of coffee sits on a dark wooden table in front of a bench, with framed art and shelves in the background"
+        },
+        {
+          "src": "/images/posts/wuhan-coffee-and-cafe-scene/coffee-2.webp",
+          "alt": "A backlit coffee menu board above a service counter in a cafe"
+        }
+      ],
       "bodyBlocks": [
         {
           "type": "text",
@@ -839,6 +1341,20 @@
       ],
       "canonicalURL": "https://realwuhan.com/posts/wuhan-covid-memory.html",
       "website": "https://realwuhan.com",
+      "images": [
+        {
+          "src": "/images/posts/wuhan-covid/wuhan-covid-hero.webp",
+          "alt": "Empty Wuhan street during the 76-day COVID lockdown in 2020 with a few masked pedestrians and closed shops"
+        },
+        {
+          "src": "/images/posts/wuhan-covid/empty-compound-lockdown.webp",
+          "alt": "Empty residential compound courtyard during Wuhan COVID lockdown with laundry lines and no people visible from apartment window"
+        },
+        {
+          "src": "/images/posts/wuhan-covid/community-worker-checkpoint.webp",
+          "alt": "Community worker in protective suit checking temperature at residential compound gate during Wuhan COVID lockdown"
+        }
+      ],
       "bodyBlocks": [
         {
           "type": "text",
@@ -865,6 +1381,24 @@
       ],
       "canonicalURL": "https://realwuhan.com/posts/wuhan-crayfish-summer-social-ritual.html",
       "website": "https://realwuhan.com",
+      "images": [
+        {
+          "src": "/images/posts/wuhan-crayfish/wuhan-crayfish-hero.webp",
+          "alt": "Wuhan summer night crayfish scene: table covered in red crayfish, beer bottles, people wearing plastic gloves eating together"
+        },
+        {
+          "src": "/images/posts/wuhan-crayfish/wuhan-crayfish-spicy-steamed.webp",
+          "alt": "Spicy steamed crayfish pile with Sichuan peppercorn and dried chili on red shells, freshly steamed"
+        },
+        {
+          "src": "/images/posts/wuhan-crayfish/wuhan-crayfish-peeling-ritual.webp",
+          "alt": "Hands in plastic gloves peeling crayfish at a Wuhan night market table, shells piling up, beer bottles nearby"
+        },
+        {
+          "src": "/images/posts/wuhan-crayfish/wuhan-crayfish-street-stall.webp",
+          "alt": "Roadside crayfish stall in Wuhan with wok steaming, owner stir-frying crayfish, folding tables full of diners"
+        }
+      ],
       "bodyBlocks": [
         {
           "type": "text",
@@ -892,6 +1426,24 @@
       ],
       "canonicalURL": "https://realwuhan.com/posts/wuhan-daily-commute.html",
       "website": "https://realwuhan.com",
+      "images": [
+        {
+          "src": "/images/posts/wuhan-daily-commute/通勤-1.webp",
+          "alt": "Morning rush hour traffic on the Yangtze Bridge in Wuhan, with streams of vehicles crossing the river as the sun rises"
+        },
+        {
+          "src": "/images/posts/wuhan-daily-commute/通勤-2.webp",
+          "alt": "Aerial view of the Yangtze River showing the three towns of Wuhan: Hankou, Hanyang, and Wuchang, split by water"
+        },
+        {
+          "src": "/images/posts/wuhan-daily-commute/通勤-3.webp",
+          "alt": "Stream of electric scooters filtering through traffic at a busy Wuhan intersection during morning rush hour, showing the two-wheel commute culture"
+        },
+        {
+          "src": "/images/posts/wuhan-daily-commute/通勤-4.webp",
+          "alt": "Wuhan commuters walking briskly through a metro station transfer corridor during rush hour, showing the daily flow of city workers"
+        }
+      ],
       "bodyBlocks": [
         {
           "type": "text",
@@ -918,6 +1470,20 @@
       ],
       "canonicalURL": "https://realwuhan.com/posts/wuhan-day-trips-beyond-the-city.html",
       "website": "https://realwuhan.com",
+      "images": [
+        {
+          "src": "/images/posts/wuhan-day-trips/wuhan-day-trips-hero.webp",
+          "alt": "Autumn landscape near Mulan Mountain in Huangpi, north of Wuhan, with golden rice fields and distant hills"
+        },
+        {
+          "src": "/images/posts/wuhan-day-trips/mulan-mountain-taoist-temple.webp",
+          "alt": "Taoist temple halls built against the rock face near the summit of Mulan Mountain in Huangpi"
+        },
+        {
+          "src": "/images/posts/wuhan-day-trips/longquan-ming-tombs-statues.webp",
+          "alt": "Weathered Ming dynasty stone spirit-way statues of horses and officials at the Longquan Mountain tombs near Wuhan"
+        }
+      ],
       "bodyBlocks": [
         {
           "type": "text",
@@ -944,6 +1510,24 @@
       ],
       "canonicalURL": "https://realwuhan.com/posts/wuhan-delivery-riders.html",
       "website": "https://realwuhan.com",
+      "images": [
+        {
+          "src": "/images/posts/wuhan-delivery-riders/骑手-1.webp",
+          "alt": "Food delivery scooter crossing Wuhan's Second Yangtze River Bridge at dusk with stacked meal bags visible"
+        },
+        {
+          "src": "/images/posts/wuhan-delivery-riders/骑手-2.webp",
+          "alt": "Delivery rider in helmet at a residential compound gate at night, exchanging words with a gate guard under dim light"
+        },
+        {
+          "src": "/images/posts/wuhan-delivery-riders/骑手-3.webp",
+          "alt": "Close-up of delivery scooter rear showing stacked insulated food bag, phone mount with GPS navigation screen, and rider's gloved hand"
+        },
+        {
+          "src": "/images/posts/wuhan-delivery-riders/骑手-4.webp",
+          "alt": "Aerial view of Wuhan's Hankou skyline at night with amber-lit streets and tiny moving scooter headlights weaving through traffic"
+        }
+      ],
       "bodyBlocks": [
         {
           "type": "text",
@@ -971,6 +1555,24 @@
       ],
       "canonicalURL": "https://realwuhan.com/posts/wuhan-desserts-and-sweet-things.html",
       "website": "https://realwuhan.com",
+      "images": [
+        {
+          "src": "/images/posts/wuhan-desserts-and-sweet-things/dessert-1.webp",
+          "alt": "A bowl of glutinous rice paste wine in a blue-and-white porcelain bowl on a wooden table, the rice grains visible in a thick milky base with small golden flecks scattered through it"
+        },
+        {
+          "src": "/images/posts/wuhan-desserts-and-sweet-things/dessert-2.webp",
+          "alt": "A bowl of glutinous rice soup topped with goji berries and a mint sprig on an ornate white saucer with a ceramic spoon, staged on a lace cloth"
+        },
+        {
+          "src": "/images/posts/wuhan-desserts-and-sweet-things/dessert-3.webp",
+          "alt": "The interior of a busy Wuhan sweet shop, customers seated at wooden tables eating from green bowls, staff in blue uniforms and red aprons, and a wall mural reading 三镇民生甜食馆 beneath a Yellow Crane Tower illustration"
+        },
+        {
+          "src": "/images/posts/wuhan-desserts-and-sweet-things/dessert-4.webp",
+          "alt": "Clusters of tiny pale yellow osmanthus flowers in bloom along a woody branch, with glossy dark green leaves"
+        }
+      ],
       "bodyBlocks": [
         {
           "type": "text",
@@ -996,6 +1598,16 @@
       ],
       "canonicalURL": "https://realwuhan.com/posts/wuhan-dialect-survival-guide.html",
       "website": "https://realwuhan.com",
+      "images": [
+        {
+          "src": "/images/posts/wuhan-dialect/wuhan-dialect-hero.webp",
+          "alt": "Street scene in Wuhan showing a market vendor and customer talking, capturing the everyday moments where Wuhan dialect is spoken"
+        },
+        {
+          "src": "/images/posts/wuhan-dialect/wuhan-dialect-noodle-stall.webp",
+          "alt": "Wuhan breakfast stall with stacks of red noodle bowls and bowls of sesame paste, chili and scallions"
+        }
+      ],
       "bodyBlocks": [
         {
           "type": "text",
@@ -1022,6 +1634,24 @@
       ],
       "canonicalURL": "https://realwuhan.com/posts/wuhan-dragon-boat-festival.html",
       "website": "https://realwuhan.com",
+      "images": [
+        {
+          "src": "/images/posts/wuhan-dragon-boat-festival/端午-1.webp",
+          "alt": "Wuhan Dragon Boat Festival atmosphere: traditional zongzi making or display, festive decorations with dragon boat motifs, and the lively energy of a city preparing for one of its oldest annual celebrations"
+        },
+        {
+          "src": "/images/posts/wuhan-dragon-boat-festival/端午-2.webp",
+          "alt": "Homemade zongzi in various stages of preparation or consumption, showing the different styles and fillings that divide Wuhan families into fiercely loyal camps"
+        },
+        {
+          "src": "/images/posts/wuhan-dragon-boat-festival/端午-3.webp",
+          "alt": "Dragon boat racing on the Yangtze River with long boats cutting through water, colorful banners, and spectators on the riverbank capturing the competitive energy of Wuhan's festival tradition"
+        },
+        {
+          "src": "/images/posts/wuhan-dragon-boat-festival/端午-4.webp",
+          "alt": "Wuhan riverside park scene where families gather during Dragon Boat Festival, enjoying food, watching races, and celebrating together in the warm June atmosphere"
+        }
+      ],
       "bodyBlocks": [
         {
           "type": "text",
@@ -1048,6 +1678,24 @@
       ],
       "canonicalURL": "https://realwuhan.com/posts/wuhan-drinking-culture-baijiu.html",
       "website": "https://realwuhan.com",
+      "images": [
+        {
+          "src": "/images/posts/wuhan-drinking-culture-baijiu/wuhan-drinking-culture-hero.webp",
+          "alt": "A crowded Wuhan restaurant table with baijiu bottles, small glasses, and people mid-toast, hands raised, faces animated"
+        },
+        {
+          "src": "/images/posts/wuhan-drinking-culture-baijiu/wuhan-drink-toast-seating.webp",
+          "alt": "Diagram or photo showing round table seating arrangement for a formal Wuhan dinner, host facing door, guest of honor to the right"
+        },
+        {
+          "src": "/images/posts/wuhan-drinking-culture-baijiu/wuhan-drink-glass-levels.webp",
+          "alt": "Three small baijiu glasses showing different fill levels (full, three-sip, and a small sip) arranged on a table"
+        },
+        {
+          "src": "/images/posts/wuhan-drinking-culture-baijiu/wuhan-late-night-recovery.webp",
+          "alt": "A late-night Wuhan street food stall serving congee and recovery food to the post-dinner crowd, steam rising in the cold night air"
+        }
+      ],
       "bodyBlocks": [
         {
           "type": "text",
@@ -1075,6 +1723,20 @@
       ],
       "canonicalURL": "https://realwuhan.com/posts/wuhan-dumplings-and-soup-dumplings.html",
       "website": "https://realwuhan.com",
+      "images": [
+        {
+          "src": "/images/posts/wuhan-dumplings-and-soup-dumplings/tangbao-1.webp",
+          "alt": "Nine plump white soup dumplings with pleated tops sitting in a round bamboo steamer under warm low light, steam rising, with a second basket and small condiment dishes blurred behind"
+        },
+        {
+          "src": "/images/posts/wuhan-dumplings-and-soup-dumplings/tangbao-2.webp",
+          "alt": "The Wansongyuan Food Street sign above a crowded pavement breakfast scene, customers seated on red plastic stools beside a serving cart, with residential balconies and power lines overhead"
+        },
+        {
+          "src": "/images/posts/wuhan-dumplings-and-soup-dumplings/tangbao-3.webp",
+          "alt": "Close-up of soup dumplings in a bamboo steamer with golden broth showing through the thin skin and pooling at the open pleats, steam rising"
+        }
+      ],
       "bodyBlocks": [
         {
           "type": "text",
@@ -1100,6 +1762,24 @@
       ],
       "canonicalURL": "https://realwuhan.com/posts/wuhan-education-school-district.html",
       "website": "https://realwuhan.com",
+      "images": [
+        {
+          "src": "/images/posts/wuhan-education-school-district/教育-1.webp",
+          "alt": "A high school entrance in Wuhan with students in uniform entering or exiting, showing the daily rhythm of the intense academic environment that defines parents' education obsession"
+        },
+        {
+          "src": "/images/posts/wuhan-education-school-district/教育-2.webp",
+          "alt": "A close-up of gaokao preparation materials, test papers, or students studying late into the night at a Wuhan tutoring school or library, representing the immense academic pressure students face"
+        },
+        {
+          "src": "/images/posts/wuhan-education-school-district/教育-3.webp",
+          "alt": "An older residential building in a central Wuhan district with a sign indicating school district enrollment information, showing the contrast between physical housing quality and its astronomical price driven by school access"
+        },
+        {
+          "src": "/images/posts/wuhan-education-school-district/教育-4.webp",
+          "alt": "A Wuhan international school campus or classroom scene showing the alternative education path that many expat families choose when their children reach school age in the city"
+        }
+      ],
       "bodyBlocks": [
         {
           "type": "text",
@@ -1125,6 +1805,24 @@
       ],
       "canonicalURL": "https://realwuhan.com/posts/wuhan-elevated-highways.html",
       "website": "https://realwuhan.com",
+      "images": [
+        {
+          "src": "/images/posts/wuhan-elevated-highways/wuhan-elevated-hero.webp",
+          "alt": "Wuhan elevated highway interchange at dusk, showing multiple levels of curving concrete ramps with car lights turning on in golden light"
+        },
+        {
+          "src": "/images/posts/wuhan-elevated-highways/wuhan-elevated-map.webp",
+          "alt": "Map of Wuhan's elevated highway network showing the inner ring, middle ring, outer ring and major radial expressways crossing the Yangtze and Han rivers"
+        },
+        {
+          "src": "/images/posts/wuhan-elevated-highways/wuhan-elevated-wangjiadun.webp",
+          "alt": "Wangjiadun Interchange in Wuhan, a multi level elevated highway interchange with curved concrete ramps spiraling around each other"
+        },
+        {
+          "src": "/images/posts/wuhan-elevated-highways/wuhan-elevated-driving-view.webp",
+          "alt": "Driving view from a Wuhan elevated highway showing the road stretching ahead toward the city skyline, taken from driver's perspective above ground level"
+        }
+      ],
       "bodyBlocks": [
         {
           "type": "text",
@@ -1151,6 +1849,20 @@
       ],
       "canonicalURL": "https://realwuhan.com/posts/wuhan-empty-city-spring-festival.html",
       "website": "https://realwuhan.com",
+      "images": [
+        {
+          "src": "/images/posts/wuhan-empty-city/wuhan-empty-city-hero.webp",
+          "alt": "An empty multi-lane Wuhan avenue during Chinese New Year, normally packed with traffic, now with only a few cars and red lanterns hanging from streetlights"
+        },
+        {
+          "src": "/images/posts/wuhan-empty-city/wuhan-market-reopening.webp",
+          "alt": "A wet market reopening after Chinese New Year, stalls piled with regional specialty goods brought back by vendors returning from their hometowns"
+        },
+        {
+          "src": "/images/posts/wuhan-empty-city/wuhan-empty-street-winter.webp",
+          "alt": "A quiet Wuhan street during Chinese New Year with closed shopfronts, red lanterns, bare winter trees, and a single pedestrian in a red coat walking in the distance"
+        }
+      ],
       "bodyBlocks": [
         {
           "type": "text",
@@ -1177,6 +1889,24 @@
       ],
       "canonicalURL": "https://realwuhan.com/posts/wuhan-ferry-crossing-yangtze.html",
       "website": "https://realwuhan.com",
+      "images": [
+        {
+          "src": "/images/posts/wuhan-ferry/wuhan-ferry-hero.webp",
+          "alt": "Wuhan ferry boat crossing the Yangtze River with city skyline visible on both banks at sunset"
+        },
+        {
+          "src": "/images/posts/wuhan-ferry/wuhan-ferry-cabin.webp",
+          "alt": "Inside a Wuhan Yangtze ferry cabin with plastic flip-up seats and passengers including elderly shoppers and motorcycle riders"
+        },
+        {
+          "src": "/images/posts/wuhan-ferry/wuhan-ferry-view.webp",
+          "alt": "View from the Wuhan ferry boat showing the Yangtze River waterfront and city buildings from water level"
+        },
+        {
+          "src": "/images/posts/wuhan-ferry/wuhan-ferry-dock.webp",
+          "alt": "Wuhan ferry port dock entrance with metal ramp and old ticket booth showing the no-frills boarding area"
+        }
+      ],
       "bodyBlocks": [
         {
           "type": "text",
@@ -1203,6 +1933,20 @@
       ],
       "canonicalURL": "https://realwuhan.com/posts/wuhan-festivals-events-calendar.html",
       "website": "https://realwuhan.com",
+      "images": [
+        {
+          "src": "/images/posts/wuhan-festivals/wuhan-festivals-hero.webp",
+          "alt": "Wuhan year-round festivals and events: cherry blossoms in spring, night markets in summer, Yangtze swimming competition, autumn lake cycling"
+        },
+        {
+          "src": "/images/posts/wuhan-festivals/wuhan-festivals-river-crossing.webp",
+          "alt": "Wuhan Yangtze River Crossing Festival: swimmers crossing the Yangtze with colorful swim caps, spectators on the bank, bridge in background"
+        },
+        {
+          "src": "/images/posts/wuhan-festivals/wuhan-festivals-flood-season.webp",
+          "alt": "Wuhan Yangtze River flood season: water level markers submerged, people watching the rising river from the bund"
+        }
+      ],
       "bodyBlocks": [
         {
           "type": "text",
@@ -1228,6 +1972,24 @@
       ],
       "canonicalURL": "https://realwuhan.com/posts/wuhan-fitness-culture.html",
       "website": "https://realwuhan.com",
+      "images": [
+        {
+          "src": "/images/posts/wuhan-fitness-culture/运动-1.webp",
+          "alt": "Group of Wuhan residents cycling along the East Lake greenway at sunrise, showing the city's active morning exercise culture"
+        },
+        {
+          "src": "/images/posts/wuhan-fitness-culture/运动-2.webp",
+          "alt": "Morning square dancing group in a Wuhan park with dozens of participants following along to music from a portable speaker"
+        },
+        {
+          "src": "/images/posts/wuhan-fitness-culture/运动-3.webp",
+          "alt": "Outdoor basketball court in Wuhan with young people playing pickup games under floodlights in the evening"
+        },
+        {
+          "src": "/images/posts/wuhan-fitness-culture/运动-4.webp",
+          "alt": "Outdoor fitness equipment in a Wuhan park with senior residents using pull-up bars and stretching apparatus in the early morning"
+        }
+      ],
       "bodyBlocks": [
         {
           "type": "text",
@@ -1254,6 +2016,24 @@
       ],
       "canonicalURL": "https://realwuhan.com/posts/wuhan-floods-yangtze-history.html",
       "website": "https://realwuhan.com",
+      "images": [
+        {
+          "src": "/images/posts/wuhan-floods/wuhan-floods-hero.webp",
+          "alt": "The Yangtze River in flood season in Wuhan, with high brown water covering the stone steps and sandbars, the city skyline visible through river mist"
+        },
+        {
+          "src": "/images/posts/wuhan-floods/wuhan-floods-1931-history.webp",
+          "alt": "Historical flood marker in Wuhan showing the 1931 flood water level on the Hankou riverfront"
+        },
+        {
+          "src": "/images/posts/wuhan-floods/wuhan-flood-control-monument.webp",
+          "alt": "The Flood Control Monument in Hankou, a tall obelisk on the riverfront park, with relief sculptures at the base depicting workers carrying sandbags"
+        },
+        {
+          "src": "/images/posts/wuhan-floods/wuhan-floods-riverfront-park.webp",
+          "alt": "The Hankou riverfront park built on top of flood levees, with people walking along the promenade while the Yangtze flows at high water level"
+        }
+      ],
       "bodyBlocks": [
         {
           "type": "text",
@@ -1280,6 +2060,28 @@
       ],
       "canonicalURL": "https://realwuhan.com/posts/wuhan-flowers-calendar.html",
       "website": "https://realwuhan.com",
+      "images": [
+        {
+          "src": "/images/posts/wuhan-flowers-calendar/花历-1.webp",
+          "alt": "Seasonal flowers in Wuhan, showing blooming trees and garden scenes across the year"
+        },
+        {
+          "src": "/images/posts/wuhan-flowers-calendar/花历-4.webp",
+          "alt": "Pink plum blossoms blooming in winter at East Lake against a grey sky"
+        },
+        {
+          "src": "/images/posts/wuhan-flowers-calendar/花历-5.webp",
+          "alt": "Pink cherry blossoms forming a canopy over a path at East Lake"
+        },
+        {
+          "src": "/images/posts/wuhan-flowers-calendar/花历-2.webp",
+          "alt": "Pink lotus flowers blooming in an East Lake pond with green lily pads on the water"
+        },
+        {
+          "src": "/images/posts/wuhan-flowers-calendar/花历-3.webp",
+          "alt": "An osmanthus branch with small golden yellow flowers"
+        }
+      ],
       "bodyBlocks": [
         {
           "type": "text",
@@ -1306,6 +2108,20 @@
       ],
       "canonicalURL": "https://realwuhan.com/posts/wuhan-food-beyond-breakfast.html",
       "website": "https://realwuhan.com",
+      "images": [
+        {
+          "src": "/images/posts/wuhan-food/wuhan-feast-hero.webp",
+          "alt": "A table set with several Wuhan dishes, including fish, soup and vegetable plates"
+        },
+        {
+          "src": "/images/posts/wuhan-food/lotus-root-pork-rib-soup.webp",
+          "alt": "A clay pot of lotus root and pork rib soup with pale broth and thick lotus root pieces"
+        },
+        {
+          "src": "/images/posts/wuhan-food/wuhan-duck-neck-snack.webp",
+          "alt": "A plate of braised duck neck pieces coated in dark red spice"
+        }
+      ],
       "bodyBlocks": [
         {
           "type": "text",
@@ -1332,6 +2148,24 @@
       ],
       "canonicalURL": "https://realwuhan.com/posts/wuhan-foreigner-community.html",
       "website": "https://realwuhan.com",
+      "images": [
+        {
+          "src": "/images/posts/wuhan-foreigner-community/外国人-1.webp",
+          "alt": "A street scene in Wuhan showing a mix of Chinese and foreign pedestrians, capturing the everyday diversity of the city where foreigners live and work"
+        },
+        {
+          "src": "/images/posts/wuhan-foreigner-community/外国人-2.webp",
+          "alt": "University campus in Wuhan showing international students walking between buildings, representing the large student population that forms the backbone of the city's foreign community"
+        },
+        {
+          "src": "/images/posts/wuhan-foreigner-community/外国人-3.webp",
+          "alt": "A local Wuhan restaurant or gathering space where foreigners and locals interact, showing the everyday social mixing that defines the city's international community"
+        },
+        {
+          "src": "/images/posts/wuhan-foreigner-community/外国人-4.webp",
+          "alt": "A wide shot of Wuhan's urban landscape blending old and new architecture, representing the city environment where thousands of foreigners have made their home"
+        }
+      ],
       "bodyBlocks": [
         {
           "type": "text",
@@ -1359,6 +2193,24 @@
       ],
       "canonicalURL": "https://realwuhan.com/posts/wuhan-halal-and-muslim-food.html",
       "website": "https://realwuhan.com",
+      "images": [
+        {
+          "src": "/images/posts/wuhan-halal-and-muslim-food/halal-1.webp",
+          "alt": "A Lanzhou beef noodle shopfront with a yellow signboard, red lettering, and a green 清真 halal mark with the Arabic halal symbol, flanked by congratulatory flower baskets and a red carpet"
+        },
+        {
+          "src": "/images/posts/wuhan-halal-and-muslim-food/halal-2.webp",
+          "alt": "A close-up of a yellow signboard reading 兰州牛肉面 in large red characters with a green 清真 mark and the Arabic halal symbol in a circle, above a menu of stir-fried dishes, cold noodles and rice"
+        },
+        {
+          "src": "/images/posts/wuhan-halal-and-muslim-food/halal-3.webp",
+          "alt": "A backlit menu board in a halal restaurant listing beef noodle dishes from 20 to 38 yuan, northwest hand-grab lamb, lamb skewers, cold side dishes, and a drinks section including beer and baijiu"
+        },
+        {
+          "src": "/images/posts/wuhan-halal-and-muslim-food/halal-4.webp",
+          "alt": "A cook in a white cap and apron stretching a long piece of dough by hand over a floured steel counter in an open restaurant kitchen, with extraction hoods and stacked bowls behind him"
+        }
+      ],
       "bodyBlocks": [
         {
           "type": "text",
@@ -1386,6 +2238,24 @@
       ],
       "canonicalURL": "https://realwuhan.com/posts/wuhan-healthcare-foreigner-guide.html",
       "website": "https://realwuhan.com",
+      "images": [
+        {
+          "src": "/images/posts/wuhan-healthcare-foreigner-guide/医疗-1.webp",
+          "alt": "Interior of a busy Wuhan hospital waiting area with patients and medical staff"
+        },
+        {
+          "src": "/images/posts/wuhan-healthcare-foreigner-guide/医疗-2.webp",
+          "alt": "Hospital registration area in Wuhan with queue machines and digital kiosks where patients begin the visit"
+        },
+        {
+          "src": "/images/posts/wuhan-healthcare-foreigner-guide/医疗-3.webp",
+          "alt": "A 24-hour pharmacy in Wuhan with a consultation counter where a pharmacist speaks to a customer"
+        },
+        {
+          "src": "/images/posts/wuhan-healthcare-foreigner-guide/医疗-4.webp",
+          "alt": "The emergency entrance of a Wuhan hospital at night, lit and active with patients and staff"
+        }
+      ],
       "bodyBlocks": [
         {
           "type": "text",
@@ -1413,6 +2283,16 @@
       ],
       "canonicalURL": "https://realwuhan.com/posts/wuhan-hot-pot-explained.html",
       "website": "https://realwuhan.com",
+      "images": [
+        {
+          "src": "/images/posts/wuhan-hot-pot-explained/hotpot-1.webp",
+          "alt": "A divided hot pot seen from above, with a clear broth on one side and an orange-red chilli oil broth on the other, separated by a metal chimney-style divider with a mesh skimmer resting across it"
+        },
+        {
+          "src": "/images/posts/wuhan-hot-pot-explained/hotpot-2.webp",
+          "alt": "A street stall laid out with rows of bamboo skewers holding grilled meat and vegetables, with customers selecting skewers at the counter and a vendor in an apron behind it"
+        }
+      ],
       "bodyBlocks": [
         {
           "type": "text",
@@ -1441,6 +2321,24 @@
       ],
       "canonicalURL": "https://realwuhan.com/posts/wuhan-lifang-old-alleyways.html",
       "website": "https://realwuhan.com",
+      "images": [
+        {
+          "src": "/images/posts/wuhan-lifang-alleyways/wuhan-lifang-hero.webp",
+          "alt": "A brick gate opening into a narrow Hankou lifang alley with red walls and laundry overhead"
+        },
+        {
+          "src": "/images/posts/wuhan-lifang-alleyways/wuhan-lifang-layout.webp",
+          "alt": "A simple overhead layout drawing of a Hankou lifang with a gate, main alley, side lanes and row houses"
+        },
+        {
+          "src": "/images/posts/wuhan-lifang-alleyways/wuhan-lifang-alley-life.webp",
+          "alt": "A narrow lifang alley in Hankou with bicycles, brick walls and a resident sitting near a doorway"
+        },
+        {
+          "src": "/images/posts/wuhan-lifang-alleyways/wuhan-lifang-renovated.webp",
+          "alt": "A renovated lifang block in Hankou with preserved brick facades and new commercial signage"
+        }
+      ],
       "bodyBlocks": [
         {
           "type": "text",
@@ -1467,6 +2365,24 @@
       ],
       "canonicalURL": "https://realwuhan.com/posts/wuhan-mahjong.html",
       "website": "https://realwuhan.com",
+      "images": [
+        {
+          "src": "/images/posts/wuhan-mahjong/麻将-1.webp",
+          "alt": "Close-up of Wuhan mahjong tiles spread on a green felt table surface with score chips scattered around"
+        },
+        {
+          "src": "/images/posts/wuhan-mahjong/麻将-3.webp",
+          "alt": "Wuhan living-room parlour with four players seated around a square mahjong table, tea cups and a water bottle visible"
+        },
+        {
+          "src": "/images/posts/wuhan-mahjong/麻将-2.webp",
+          "alt": "People playing mahjong at a street-side table under an awning in Wuhan, with onlookers and a nearby barbecue grill"
+        },
+        {
+          "src": "/images/posts/wuhan-mahjong/麻将-4.webp",
+          "alt": "Close-up of table corner showing paper scorecard, 5 RMB and 10 RMB notes, cigarette pack, and a half-empty tea cup"
+        }
+      ],
       "bodyBlocks": [
         {
           "type": "text",
@@ -1493,6 +2409,24 @@
       ],
       "canonicalURL": "https://realwuhan.com/posts/wuhan-marriage-market.html",
       "website": "https://realwuhan.com",
+      "images": [
+        {
+          "src": "/images/posts/wuhan-marriage-market/相亲-1.webp",
+          "alt": "Wide shot of Wuhan People's Park marriage market with A4 resumes pinned to trees and spread on benches"
+        },
+        {
+          "src": "/images/posts/wuhan-marriage-market/相亲-2.webp",
+          "alt": "Parent wearing reading glasses studying a laminated A4 resume at the marriage market"
+        },
+        {
+          "src": "/images/posts/wuhan-marriage-market/相亲-3.webp",
+          "alt": "Close-up of multiple A4 resumes posted on a board showing columns for age, salary, and property status"
+        },
+        {
+          "src": "/images/posts/wuhan-marriage-market/相亲-4.webp",
+          "alt": "Elderly mother sitting on a small folding stool taking notes beside a row of posted CVs"
+        }
+      ],
       "bodyBlocks": [
         {
           "type": "text",
@@ -1519,6 +2453,24 @@
       ],
       "canonicalURL": "https://realwuhan.com/posts/wuhan-metro-guide.html",
       "website": "https://realwuhan.com",
+      "images": [
+        {
+          "src": "/images/posts/wuhan-metro-guide/地铁-1.webp",
+          "alt": "Interior of a Wuhan Metro train car showing passengers during a commute, capturing the energy and density of daily metro travel in the city"
+        },
+        {
+          "src": "/images/posts/wuhan-metro-guide/地铁-2.webp",
+          "alt": "Wuhan Metro route map with colour-coded lines and major transfer stations highlighted"
+        },
+        {
+          "src": "/images/posts/wuhan-metro-guide/地铁-3.webp",
+          "alt": "Wuhan Metro station exit sign board showing multiple exit options with Chinese and English labels, the kind that confuses newcomers"
+        },
+        {
+          "src": "/images/posts/wuhan-metro-guide/地铁-4.webp",
+          "alt": "Busy Wuhan Metro platform with passengers waiting for an arriving train, modern station design with clear signage"
+        }
+      ],
       "bodyBlocks": [
         {
           "type": "text",
@@ -1545,6 +2497,24 @@
       ],
       "canonicalURL": "https://realwuhan.com/posts/wuhan-mid-autumn-festival.html",
       "website": "https://realwuhan.com",
+      "images": [
+        {
+          "src": "/images/posts/wuhan-mid-autumn-festival/中秋-1.webp",
+          "alt": "Mid-Autumn Festival atmosphere in Wuhan with colorful mooncake boxes stacked at a market or shop, representing the gift-giving culture that defines the holiday"
+        },
+        {
+          "src": "/images/posts/wuhan-mid-autumn-festival/中秋-2.webp",
+          "alt": "A Wuhan bakery or street food stall showing freshly made mooncakes with flaky pastry crust, depicting the traditional local-style mooncake that Wuhan residents prefer"
+        },
+        {
+          "src": "/images/posts/wuhan-mid-autumn-festival/中秋-3.webp",
+          "alt": "Yangtze River at night with families gathered on the riverside promenade during Mid-Autumn Festival, the city lights and moon reflecting on the water"
+        },
+        {
+          "src": "/images/posts/wuhan-mid-autumn-festival/中秋-4.webp",
+          "alt": "A family dinner table during Mid-Autumn Festival with seasonal dishes and mooncakes, warm lighting suggesting the togetherness that defines the celebration"
+        }
+      ],
       "bodyBlocks": [
         {
           "type": "text",
@@ -1570,6 +2540,24 @@
       ],
       "canonicalURL": "https://realwuhan.com/posts/wuhan-milk-tea-culture.html",
       "website": "https://realwuhan.com",
+      "images": [
+        {
+          "src": "/images/posts/wuhan-milk-tea-culture/奶茶-1.webp",
+          "alt": "A row of milk tea shops along a busy Wuhan street, showing the density and variety of tea chains competing for customers"
+        },
+        {
+          "src": "/images/posts/wuhan-milk-tea-culture/奶茶-2.webp",
+          "alt": "Mixue milk tea shop on a busy Chinese street, showing the iconic snowman mascot signage and a line of customers, the budget tea chain that dominates with 4-yuan drinks"
+        },
+        {
+          "src": "/images/posts/wuhan-milk-tea-culture/奶茶-3.webp",
+          "alt": "Smartphone screen showing a milk tea mini-program ordering interface with options for sweetness, ice, and add-ons, the standard way Wuhan locals order milk tea"
+        },
+        {
+          "src": "/images/posts/wuhan-milk-tea-culture/奶茶-4.webp",
+          "alt": "Collection of colorful milk tea cups from various Wuhan chains, showing the variety and signature designs of different tea brands"
+        }
+      ],
       "bodyBlocks": [
         {
           "type": "text",
@@ -1597,6 +2585,28 @@
       ],
       "canonicalURL": "https://realwuhan.com/posts/wuhan-museums-and-art-galleries.html",
       "website": "https://realwuhan.com",
+      "images": [
+        {
+          "src": "/images/posts/wuhan-museums-and-art-galleries/museum-1.webp",
+          "alt": "The white stone facade of the Wuhan Art Museum, with its Chinese and English name beside a round porthole window and maple leaves over the roofline"
+        },
+        {
+          "src": "/images/posts/wuhan-museums-and-art-galleries/museum-2.webp",
+          "alt": "The angular white exterior of the He Art Museum in Wuhan, with its name on the facade above a wide flight of steps"
+        },
+        {
+          "src": "/images/posts/wuhan-museums-and-art-galleries/museum-3.webp",
+          "alt": "Three stacked views of the Wuhan Art Museum's Qintai building: a sweeping white ribbed roof, the carved museum sign, and a circular sunken courtyard"
+        },
+        {
+          "src": "/images/posts/wuhan-museums-and-art-galleries/museum-4.webp",
+          "alt": "A weathered steel wall at the Museum of Zhang Zhidong in Wuhan, with the museum name in gold Chinese and English letters"
+        },
+        {
+          "src": "/images/posts/wuhan-museums-and-art-galleries/museum-5.webp",
+          "alt": "The entrance to the Wuhan Museum in Hankou, its name on a stone pillar and in gold characters on the building behind a retractable gate"
+        }
+      ],
       "bodyBlocks": [
         {
           "type": "text",
@@ -1623,6 +2633,20 @@
       ],
       "canonicalURL": "https://realwuhan.com/posts/wuhan-night-markets-after-dark.html",
       "website": "https://realwuhan.com",
+      "images": [
+        {
+          "src": "/images/posts/wuhan-night-markets/night-market-hero.webp",
+          "alt": "Wuhan night market panorama: food stalls, smoke, plastic stools, and crowds of diners"
+        },
+        {
+          "src": "/images/posts/wuhan-night-markets/night-market-young-people.webp",
+          "alt": "Young people dining at Wuhan night market: plastic tables, skewers, beer bottles, laughter"
+        },
+        {
+          "src": "/images/posts/wuhan-night-markets/bbq-skewers-closeup.webp",
+          "alt": "BBQ skewer stall close-up at Wuhan night market: grill full of lamb skewers with cumin and chili"
+        }
+      ],
       "bodyBlocks": [
         {
           "type": "text",
@@ -1648,6 +2672,24 @@
       ],
       "canonicalURL": "https://realwuhan.com/posts/wuhan-optics-valley-tech.html",
       "website": "https://realwuhan.com",
+      "images": [
+        {
+          "src": "/images/posts/wuhan-optics-valley/wuhan-optics-valley-hero.webp",
+          "alt": "Wuhan Optics Valley modern skyline at dusk, showing glass towers of China's largest optoelectronics industry base"
+        },
+        {
+          "src": "/images/posts/wuhan-optics-valley/wuhan-optics-valley-location.webp",
+          "alt": "Map showing Optics Valley location in eastern Wuhan, 25 kilometers from the historic Hanyang Iron Works"
+        },
+        {
+          "src": "/images/posts/wuhan-optics-valley/wuhan-optics-valley-ymtc.webp",
+          "alt": "Yangtze Memory Technologies (YMTC) facility in Wuhan Optics Valley, China's leading 3D NAND flash memory manufacturer"
+        },
+        {
+          "src": "/images/posts/wuhan-optics-valley/wuhan-optics-valley-street-life.webp",
+          "alt": "Street life in Wuhan Optics Valley with engineers eating lunch near tech company offices"
+        }
+      ],
       "bodyBlocks": [
         {
           "type": "text",
@@ -1675,6 +2717,20 @@
       ],
       "canonicalURL": "https://realwuhan.com/posts/wuhan-parks-green-spaces.html",
       "website": "https://realwuhan.com",
+      "images": [
+        {
+          "src": "/images/posts/wuhan-parks/wuhan-parks-hero.webp",
+          "alt": "Aerial view of Wuhan's green parks and tree-lined streets with the Yangtze River in the background"
+        },
+        {
+          "src": "/images/posts/wuhan-parks/hankou-riverfront-morning.webp",
+          "alt": "Hankou Riverfront park along the Yangtze at sunrise with locals exercising and walking on the promenade"
+        },
+        {
+          "src": "/images/posts/wuhan-parks/jiefang-park-plaza.webp",
+          "alt": "People dancing and exercising in a plaza at Jiefang Park in Hankou, Wuhan, surrounded by trees and benches"
+        }
+      ],
       "bodyBlocks": [
         {
           "type": "text",
@@ -1700,6 +2756,28 @@
       ],
       "canonicalURL": "https://realwuhan.com/posts/wuhan-people-character.html",
       "website": "https://realwuhan.com",
+      "images": [
+        {
+          "src": "/images/posts/wuhan-people-character/wuhan-people-character-hero.webp",
+          "alt": "Busy Wuhan street scene with people crossing, vendors shouting orders, and the famous Wuhan hot dry noodle breakfast stall in the foreground"
+        },
+        {
+          "src": "/images/posts/wuhan-people-character/wuhan-breakfast-shout.webp",
+          "alt": "A breakfast vendor energetically calling out orders at a busy Wuhan morning food stall, steam rising from hot dry noodle pots, customers leaning in to shout their orders back"
+        },
+        {
+          "src": "/images/posts/wuhan-people-character/wuhan-guaizi-friendship.webp",
+          "alt": "Two older men sitting at a small Wuhan street table with beer bottles, one gesturing emphatically mid-argument, both laughing despite the animated conversation"
+        },
+        {
+          "src": "/images/posts/wuhan-people-character/wuhan-stranger-help.webp",
+          "alt": "A Wuhan local quietly picking up a dropped bag and handing it back to a confused-looking foreign traveler on a busy sidewalk, already walking away before thanks can be offered"
+        },
+        {
+          "src": "/images/posts/wuhan-people-character/wuhan-night-together.webp",
+          "alt": "A group of friends gathered around a late-night Wuhan food table, faces lit by warm yellow light, raising beer cans in a toast, laughing with mouths wide open"
+        }
+      ],
       "bodyBlocks": [
         {
           "type": "text",
@@ -1725,6 +2803,24 @@
       ],
       "canonicalURL": "https://realwuhan.com/posts/wuhan-pet-culture.html",
       "website": "https://realwuhan.com",
+      "images": [
+        {
+          "src": "/images/posts/wuhan-pet-culture/宠物-1.webp",
+          "alt": "Dawn at a Wuhan park or greenway: dogs being walked by their owners in the early morning light, showing the scale of the city's dog-walking culture"
+        },
+        {
+          "src": "/images/posts/wuhan-pet-culture/宠物-2.webp",
+          "alt": "Inside a Wuhan cat café: cats resting on shelves and platforms while customers observe or interact with them at a comfortable distance"
+        },
+        {
+          "src": "/images/posts/wuhan-pet-culture/宠物-3.webp",
+          "alt": "A pet friendly café or restaurant in Wuhan with outdoor seating where a dog rests beside its owner's table"
+        },
+        {
+          "src": "/images/posts/wuhan-pet-culture/宠物-4.webp",
+          "alt": "Summer evening in Wuhan: dog owners and pets spending time outdoors after sunset during cooler hours"
+        }
+      ],
       "bodyBlocks": [
         {
           "type": "text",
@@ -1752,6 +2848,24 @@
       ],
       "canonicalURL": "https://realwuhan.com/posts/wuhan-photography-location-guide.html",
       "website": "https://realwuhan.com",
+      "images": [
+        {
+          "src": "/images/posts/wuhan-photography/wuhan-photography-hero.webp",
+          "alt": "Wuhan skyline at sunset with Yangtze Bridge silhouette and city lights from a photographer's vantage point"
+        },
+        {
+          "src": "/images/posts/wuhan-photography/yangtze-bridge-golden-hour.webp",
+          "alt": "View west from Wuhan Yangtze River Bridge at sunset showing bridge railing, Yangtze River, and Hankou skyline silhouette"
+        },
+        {
+          "src": "/images/posts/wuhan-photography/hankou-lifang-old-alley.webp",
+          "alt": "Old red-brick lifang alleyway in Hankou, Wuhan with laundry lines and morning side light"
+        },
+        {
+          "src": "/images/posts/wuhan-photography/hankou-bund-blue-hour.webp",
+          "alt": "Hankou Bund blue hour with Jianghan Customs House lit up against deep blue sky and ferry light trails on the Yangtze"
+        }
+      ],
       "bodyBlocks": [
         {
           "type": "text",
@@ -1777,6 +2891,24 @@
       ],
       "canonicalURL": "https://realwuhan.com/posts/wuhan-punk-rock-capital.html",
       "website": "https://realwuhan.com",
+      "images": [
+        {
+          "src": "/images/posts/wuhan-punk-rock/wuhan-punk-hero.webp",
+          "alt": "Wuhan punk rock venue Vox Livehouse at night, young crowd gathering outside with graffiti and posters on the wall"
+        },
+        {
+          "src": "/images/posts/wuhan-punk-rock/wuhan-punk-university-district.webp",
+          "alt": "Wuchang university district in Wuhan, dense campus buildings and small shops along the street where the punk scene was born"
+        },
+        {
+          "src": "/images/posts/wuhan-punk-rock/wuhan-punk-live-show.webp",
+          "alt": "Live punk rock show in Wuhan, silhouette of musician on stage under colored lights with crowd in foreground"
+        },
+        {
+          "src": "/images/posts/wuhan-punk-rock/wuhan-punk-night-street.webp",
+          "alt": "Wuhan old street at night after 10 PM, street food stalls, motorcycles and neon signs showing the raw energy of the city"
+        }
+      ],
       "bodyBlocks": [
         {
           "type": "text",
@@ -1803,6 +2935,20 @@
       ],
       "canonicalURL": "https://realwuhan.com/posts/wuhan-retirees-life.html",
       "website": "https://realwuhan.com",
+      "images": [
+        {
+          "src": "/images/posts/wuhan-retirement/wuhan-retirement-hero.webp",
+          "alt": "Elderly people doing tai chi and morning exercises on the Hankou Riverfront promenade along the Yangtze River at dawn in Wuhan"
+        },
+        {
+          "src": "/images/posts/wuhan-retirement/bird-walkers-jiefang-park.webp",
+          "alt": "Retired men with pet birds in wooden cages hanging in trees at Jiefang Park in Wuhan, sitting on benches chatting in morning light"
+        },
+        {
+          "src": "/images/posts/wuhan-retirement/square-dancing-riverfront.webp",
+          "alt": "Middle-aged and elderly women in matching outfits doing square dancing on a Wuhan public square at dusk with city buildings in background"
+        }
+      ],
       "bodyBlocks": [
         {
           "type": "text",
@@ -1830,6 +2976,16 @@
       ],
       "canonicalURL": "https://realwuhan.com/posts/wuhan-safety-foreigner-guide.html",
       "website": "https://realwuhan.com",
+      "images": [
+        {
+          "src": "/images/posts/wuhan-safety/wuhan-safety-hero.webp",
+          "alt": "Evening pedestrian street in Wuhan with families walking past lit shopfronts and streetlights"
+        },
+        {
+          "src": "/images/posts/wuhan-safety/wuhan-safety-traffic.webp",
+          "alt": "Busy Wuhan intersection with electric scooters, taxis and pedestrians crossing in heavy traffic"
+        }
+      ],
       "bodyBlocks": [
         {
           "type": "text",
@@ -1856,6 +3012,24 @@
       ],
       "canonicalURL": "https://realwuhan.com/posts/wuhan-shopping-guide.html",
       "website": "https://realwuhan.com",
+      "images": [
+        {
+          "src": "/images/posts/wuhan-shopping/wuhan-shopping-hero.webp",
+          "alt": "Wuhan shopping street at night with neon signs, crowds of shoppers, and storefronts lit up after dark"
+        },
+        {
+          "src": "/images/posts/wuhan-shopping/chuhe-han-street-canal.webp",
+          "alt": "Chuhe Han Street pedestrian shopping promenade along a canal in Wuhan with modern architecture and water views"
+        },
+        {
+          "src": "/images/posts/wuhan-shopping/hanzheng-street-wholesale.webp",
+          "alt": "Hanzheng Street wholesale market in Wuhan with dense stalls, goods piled high, and vendors selling in bulk"
+        },
+        {
+          "src": "/images/posts/wuhan-shopping/wuhan-local-products-souvenirs.webp",
+          "alt": "Wuhan local food products on shelves including vacuum packed duck neck snacks, hot dry noodle kits, and lotus root starch at a supermarket"
+        }
+      ],
       "bodyBlocks": [
         {
           "type": "text",
@@ -1883,6 +3057,20 @@
       ],
       "canonicalURL": "https://realwuhan.com/posts/wuhan-skyscrapers-and-skyline.html",
       "website": "https://realwuhan.com",
+      "images": [
+        {
+          "src": "/images/posts/wuhan-skyscrapers-and-skyline/skyline-1.webp",
+          "alt": "The Wuchang skyline seen from above in haze, the 475-metre Wuhan Greenland Center rising right of centre, with the Yangtze behind it, two cable-stayed bridges with white A-frame pylons, and dense residential towers receding into the distance"
+        },
+        {
+          "src": "/images/posts/wuhan-skyscrapers-and-skyline/skyline-2.webp",
+          "alt": "Visitors at a curved steel railing on a high observation deck looking down over a wide river with boats, hazy skyline beyond, and low sun flaring on the left"
+        },
+        {
+          "src": "/images/posts/wuhan-skyscrapers-and-skyline/skyline-3.webp",
+          "alt": "Looking up at a curved blue glass office tower with a white capped crown against clear blue sky, with a slimmer white ribbed tower rising behind it"
+        }
+      ],
       "bodyBlocks": [
         {
           "type": "text",
@@ -1909,6 +3097,20 @@
       ],
       "canonicalURL": "https://realwuhan.com/posts/wuhan-summer-furnace-city.html",
       "website": "https://realwuhan.com",
+      "images": [
+        {
+          "src": "/images/posts/wuhan-summer/wuhan-summer-hero.webp",
+          "alt": "Summer street scene in Wuhan with intense sunlight, pedestrians carrying umbrellas for shade, and heat haze rising from the pavement"
+        },
+        {
+          "src": "/images/posts/wuhan-summer/wuhan-summer-riverside.webp",
+          "alt": "Wuhan residents walking along the Yangtze River at sunset in summer, seeking relief from the heat by the water"
+        },
+        {
+          "src": "/images/posts/wuhan-summer/wuhan-summer-night.webp",
+          "alt": "Wuhan city skyline at dusk in summer, showing lights coming on as the city comes alive after the daytime heat subsides"
+        }
+      ],
       "bodyBlocks": [
         {
           "type": "text",
@@ -1936,6 +3138,24 @@
       ],
       "canonicalURL": "https://realwuhan.com/posts/wuhan-survival-language-guide.html",
       "website": "https://realwuhan.com",
+      "images": [
+        {
+          "src": "/images/posts/wuhan-survival-language/wuhan-language-hero.webp",
+          "alt": "Wuhan street food stall with Chinese character signs and steam rising from noodle vats at breakfast time"
+        },
+        {
+          "src": "/images/posts/wuhan-survival-language/wuhan-breakfast-menu.webp",
+          "alt": "Handwritten breakfast stall menu board in Wuhan showing Chinese dish names and prices for reganmian, doupi, and mianwo"
+        },
+        {
+          "src": "/images/posts/wuhan-survival-language/wuhan-taxi-directions.webp",
+          "alt": "Wuhan street scene with taxis and Chinese road signs showing directions in the city center"
+        },
+        {
+          "src": "/images/posts/wuhan-survival-language/wuhan-mobile-payment.webp",
+          "alt": "Mobile payment QR code at a Wuhan food stall showing WeChat Pay and Alipay scan-to-pay options"
+        }
+      ],
       "bodyBlocks": [
         {
           "type": "text",
@@ -1963,6 +3183,24 @@
       ],
       "canonicalURL": "https://realwuhan.com/posts/wuhan-tea-trade-history.html",
       "website": "https://realwuhan.com",
+      "images": [
+        {
+          "src": "/images/posts/wuhan-tea-trade/wuhan-tea-trade-hero.webp",
+          "alt": "Historic Russian tea merchant buildings with red brick facades and arched windows on a Hankou street in Wuhan, remnants of the 19th century tea trade"
+        },
+        {
+          "src": "/images/posts/wuhan-tea-trade/wuhan-brick-tea.webp",
+          "alt": "Compressed brick tea blocks showing the dense rectangular form of zhuan cha, the tea format Russian merchants shipped from Hankou to Moscow"
+        },
+        {
+          "src": "/images/posts/wuhan-tea-trade/wuhan-tea-port-river.webp",
+          "alt": "Yangtze River waterfront at Hankou where tea ships once loaded cargo, showing the river that connected Wuhan to global tea markets"
+        },
+        {
+          "src": "/images/posts/wuhan-tea-trade/wuhan-tea-merchant-buildings.webp",
+          "alt": "Former European concession buildings along Hankou Bund in Wuhan, now used as offices and shops, the only physical trace of the tea trade era"
+        }
+      ],
       "bodyBlocks": [
         {
           "type": "text",
@@ -1989,6 +3227,24 @@
       ],
       "canonicalURL": "https://realwuhan.com/posts/wuhan-temples-guide.html",
       "website": "https://realwuhan.com",
+      "images": [
+        {
+          "src": "/images/posts/wuhan-temples/wuhan-temples-hero.webp",
+          "alt": "A Buddhist temple courtyard in Wuhan with red walls, curved eaves and incense smoke"
+        },
+        {
+          "src": "/images/posts/wuhan-temples/wuhan-arhat-hall.webp",
+          "alt": "Rows of golden arhat statues inside the Arhat Hall at Guiyuan Temple in Wuhan"
+        },
+        {
+          "src": "/images/posts/wuhan-temples/wuhan-temple-vegetarian.webp",
+          "alt": "Simple vegetarian dishes served on trays at a temple meal in Wuhan"
+        },
+        {
+          "src": "/images/posts/wuhan-temples/wuhan-hongshan-pagoda.webp",
+          "alt": "A tall brick pagoda at Baotong Temple on Hongshan surrounded by trees"
+        }
+      ],
       "bodyBlocks": [
         {
           "type": "text",
@@ -2015,6 +3271,20 @@
       ],
       "canonicalURL": "https://realwuhan.com/posts/wuhan-transportation-guide.html",
       "website": "https://realwuhan.com",
+      "images": [
+        {
+          "src": "/images/posts/wuhan-transport/wuhan-metro-hero.webp",
+          "alt": "Wuhan metro platform with a train arriving, modern urban transit system in Wuhan, China"
+        },
+        {
+          "src": "/images/posts/wuhan-transport/metro-network-map.webp",
+          "alt": "Wuhan metro network map with colour-coded lines across Hankou, Wuchang, and Hanyang"
+        },
+        {
+          "src": "/images/posts/wuhan-transport/yangtze-ferry.webp",
+          "alt": "Yangtze River ferry crossing between Hankou and Wuchang in Wuhan, with city skyline in the background"
+        }
+      ],
       "bodyBlocks": [
         {
           "type": "text",
@@ -2041,6 +3311,24 @@
       ],
       "canonicalURL": "https://realwuhan.com/posts/wuhan-travel-map.html",
       "website": "https://realwuhan.com",
+      "images": [
+        {
+          "src": "/images/posts/wuhan-travel-map/旅行-1.webp",
+          "alt": "Travelers at a Wuhan high-speed rail station pulling suitcases toward platforms, showing the city's role as a major rail hub in central China"
+        },
+        {
+          "src": "/images/posts/wuhan-travel-map/旅行-2.webp",
+          "alt": "A busy Changsha street food area at night with crowds, neon signs, and people carrying drinks"
+        },
+        {
+          "src": "/images/posts/wuhan-travel-map/旅行-3.webp",
+          "alt": "Mountain and canyon scenery with rock formations and a bridge over a deep gorge, representing natural landscapes that draw visitors from Wuhan"
+        },
+        {
+          "src": "/images/posts/wuhan-travel-map/旅行-4.webp",
+          "alt": "A beach scene in Sanya with turquoise water, palm trees, and visitors relaxing by the shore in bright weather"
+        }
+      ],
       "bodyBlocks": [
         {
           "type": "text",
@@ -2066,6 +3354,20 @@
       ],
       "canonicalURL": "https://realwuhan.com/posts/wuhan-universities-education-capital.html",
       "website": "https://realwuhan.com",
+      "images": [
+        {
+          "src": "/images/posts/wuhan-universities/wuhan-universities-hero.webp",
+          "alt": "Aerial view of Wuhan University's green-roofed campus on Luojia Hill with East Lake in the distance"
+        },
+        {
+          "src": "/images/posts/wuhan-universities/wuhan-universities-hust.webp",
+          "alt": "Aerial view of Huazhong University of Science and Technology campus in autumn with the main building and Mao Zedong statue"
+        },
+        {
+          "src": "/images/posts/wuhan-universities/wuhan-universities-street-food.webp",
+          "alt": "Crowded night market street in Wuhan with lit food stalls and pedestrians"
+        }
+      ],
       "bodyBlocks": [
         {
           "type": "text",
@@ -2093,6 +3395,16 @@
       ],
       "canonicalURL": "https://realwuhan.com/posts/wuhan-university-cherry-blossoms-campus.html",
       "website": "https://realwuhan.com",
+      "images": [
+        {
+          "src": "/images/posts/wuhan-university/cherry-avenue-hero.webp",
+          "alt": "Cherry blossom avenue at Wuhan University in full bloom with students walking between the trees"
+        },
+        {
+          "src": "/images/posts/wuhan-university/old-library-architecture.webp",
+          "alt": "Old Library of Wuhan University with green glazed-tile roof and stone steps, 1930s Chinese Renaissance architecture"
+        }
+      ],
       "bodyBlocks": [
         {
           "type": "text",
@@ -2118,6 +3430,24 @@
       ],
       "canonicalURL": "https://realwuhan.com/posts/wuhan-wedding-observation.html",
       "website": "https://realwuhan.com",
+      "images": [
+        {
+          "src": "/images/posts/wuhan-wedding-observation/婚礼-1.webp",
+          "alt": "A traditional to modern Wuhan wedding banquet hall: red everywhere, gold characters on the walls, a stage with the couple being toasted by a crowd of guests, the combination of ceremonial excess and genuine joy that defines wedding celebrations in central China"
+        },
+        {
+          "src": "/images/posts/wuhan-wedding-observation/婚礼-2.webp",
+          "alt": "Red envelopes with cash gifts being collected or piled on a table next to a guest registry, with hosts in formal attire smiling and toasting, showing the critical red envelope economy that funds and measures social reciprocity at a Wuhan celebration"
+        },
+        {
+          "src": "/images/posts/wuhan-wedding-observation/婚礼-3.webp",
+          "alt": "A Wuhan couple's bed-setting ritual or engagement photo moment: the bride's family inspecting gifts laid out on a decorated bed, red decorations, traditional blessings being performed, showing the formal customs that precede the banquet spectacle by days or weeks"
+        },
+        {
+          "src": "/images/posts/wuhan-wedding-observation/婚礼-4.webp",
+          "alt": "A beautiful pre-wedding portrait of a Wuhan couple in traditional Chinese wedding dress: red silk, gold embroidery, formal poses capturing the blend of ancient symbolism and modern romance, often taken in studios with elaborate backdrops"
+        }
+      ],
       "bodyBlocks": [
         {
           "type": "text",
@@ -2144,6 +3474,24 @@
       ],
       "canonicalURL": "https://realwuhan.com/posts/wuhan-wet-markets-alive.html",
       "website": "https://realwuhan.com",
+      "images": [
+        {
+          "src": "/images/posts/wuhan-wet-markets/wuhan-wet-markets-hero.webp",
+          "alt": "A busy Wuhan wet market aisle with vegetable stalls piled high with greens, vendors arranging produce, and shoppers carrying woven bags"
+        },
+        {
+          "src": "/images/posts/wuhan-wet-markets/wuhan-market-morning.webp",
+          "alt": "Early morning at a Wuhan wet market, sunlight slanting across vegetable stalls, a vendor weighing produce on a scale for a customer"
+        },
+        {
+          "src": "/images/posts/wuhan-wet-markets/wuhan-market-fish-stall.webp",
+          "alt": "A fish stall at a Wuhan wet market with live carp and shrimp in aerated tanks, a vendor netting a fish while a customer points"
+        },
+        {
+          "src": "/images/posts/wuhan-wet-markets/wuhan-market-evening.webp",
+          "alt": "A Wuhan wet market winding down in the evening, vendors chatting with each other, discounted vegetables piled on the last stall"
+        }
+      ],
       "bodyBlocks": [
         {
           "type": "text",
@@ -2170,6 +3518,24 @@
       ],
       "canonicalURL": "https://realwuhan.com/posts/wuhan-winter-survival.html",
       "website": "https://realwuhan.com",
+      "images": [
+        {
+          "src": "/images/posts/wuhan-winter-survival/winter-1.webp",
+          "alt": "Yellow Crane Tower in heavy snow seen from a Wuhan street"
+        },
+        {
+          "src": "/images/posts/wuhan-winter-survival/winter-2.webp",
+          "alt": "Warm bedroom with a cushioned window seat and layered bedding"
+        },
+        {
+          "src": "/images/posts/wuhan-winter-survival/winter-3.webp",
+          "alt": "Lotus root and pork rib soup served on a metal spoon"
+        },
+        {
+          "src": "/images/posts/wuhan-winter-survival/winter-4.webp",
+          "alt": "Street vendor grilling meat skewers at a Wuhan night market"
+        }
+      ],
       "bodyBlocks": [
         {
           "type": "text",
@@ -2197,6 +3563,24 @@
       ],
       "canonicalURL": "https://realwuhan.com/posts/wuhan-with-children.html",
       "website": "https://realwuhan.com",
+      "images": [
+        {
+          "src": "/images/posts/wuhan-with-children/children-1.webp",
+          "alt": "A lakeside park path with adults and children walking, a cyclist in a red helmet on the path behind them, white-trunked trees, red-leafed shrubs and a pond in the foreground, hills across the water"
+        },
+        {
+          "src": "/images/posts/wuhan-with-children/children-2.webp",
+          "alt": "A dark science museum hall with a suspended model of a prehistoric marine animal overhead, a wall panel on the history of life on Earth, and a grid of illuminated interactive touchscreen panels built into the floor"
+        },
+        {
+          "src": "/images/posts/wuhan-with-children/children-3.webp",
+          "alt": "A crowded aquarium tunnel with visitors pressed to the curved acrylic window photographing fish, a large shark swimming overhead and a child in a stroller among the crowd"
+        },
+        {
+          "src": "/images/posts/wuhan-with-children/children-4.webp",
+          "alt": "A white and green passenger ferry crowded with people along the upper deck railing, a Chinese flag at the stern and apartment towers on the far bank"
+        }
+      ],
       "bodyBlocks": [
         {
           "type": "text",
@@ -2222,6 +3606,24 @@
       ],
       "canonicalURL": "https://realwuhan.com/posts/wuhan-wwii-anti-japanese-war.html",
       "website": "https://realwuhan.com",
+      "images": [
+        {
+          "src": "/images/posts/wuhan-wwii/wuhan-wwii-hero.webp",
+          "alt": "Wuhan WWII war memorial commemorating the Battle of Wuhan 1938"
+        },
+        {
+          "src": "/images/posts/wuhan-wwii/wuhan-wwii-battle-map.webp",
+          "alt": "Strategic map of the Battle of Wuhan showing the Yangtze River defense line in 1938"
+        },
+        {
+          "src": "/images/posts/wuhan-wwii/wuhan-wwii-zhongshan-warship.webp",
+          "alt": "The Zhongshan Warship on display at the Wuhan museum, showing bomb damage from the 1938 battle"
+        },
+        {
+          "src": "/images/posts/wuhan-wwii/wuhan-wwii-peace-memorial.webp",
+          "alt": "War memorial at the Zhongshan Warship Museum in Wuhan, commemorating the WWII sacrifice"
+        }
+      ],
       "bodyBlocks": [
         {
           "type": "text",
@@ -2249,6 +3651,20 @@
       ],
       "canonicalURL": "https://realwuhan.com/posts/wuhan-yangtze-river-culture.html",
       "website": "https://realwuhan.com",
+      "images": [
+        {
+          "src": "/images/posts/wuhan-yangtze-culture/wuhan-yangtze-culture-hero.webp",
+          "alt": "The sun setting behind the pavilions of the Wuhan Yangtze River Bridge, with the steel truss and river below"
+        },
+        {
+          "src": "/images/posts/wuhan-yangtze-culture/wuhan-yangtze-culture-tower-view.webp",
+          "alt": "Aerial view of the Yellow Crane Tower and the Wuhan skyline, with the Yangtze River and a bridge in the distance"
+        },
+        {
+          "src": "/images/posts/wuhan-yangtze-culture/wuhan-yangtze-culture-night-lights.webp",
+          "alt": "A lit river cruise boat on the Yangtze at night, with a cable-stayed bridge and city lights behind it"
+        }
+      ],
       "bodyBlocks": [
         {
           "type": "text",
@@ -2274,6 +3690,24 @@
       ],
       "canonicalURL": "https://realwuhan.com/posts/wuhan-young-people-weekend.html",
       "website": "https://realwuhan.com",
+      "images": [
+        {
+          "src": "/images/posts/wuhan-young-people-weekend/周末-1.webp",
+          "alt": "Young friends gathering at a sunny outdoor spot in Wuhan on a weekend, laughing and relaxing with drinks"
+        },
+        {
+          "src": "/images/posts/wuhan-young-people-weekend/周末-2.webp",
+          "alt": "East Lake greenway in Wuhan with cyclists riding along the lakeside path on a sunny weekend, trees framing the water"
+        },
+        {
+          "src": "/images/posts/wuhan-young-people-weekend/周末-3.webp",
+          "alt": "Wuhan indoor entertainment scene showing a lively barbecue restaurant with friends gathering around a grill, smoke rising from the meat"
+        },
+        {
+          "src": "/images/posts/wuhan-young-people-weekend/周末-4.webp",
+          "alt": "Wuhan weekend night scene: bustling pedestrian street with crowds of young people, neon lights, and lively nightlife atmosphere"
+        }
+      ],
       "bodyBlocks": [
         {
           "type": "text",
@@ -2300,6 +3734,20 @@
       ],
       "canonicalURL": "https://realwuhan.com/posts/yellow-crane-tower-beyond-the-poem.html",
       "website": "https://realwuhan.com",
+      "images": [
+        {
+          "src": "/images/posts/yellow-crane-tower/yellow-crane-tower-sunset-hero.webp",
+          "alt": "Yellow Crane Tower at sunset in Wuhan, golden light on the pagoda with Yangtze River backdrop"
+        },
+        {
+          "src": "/images/posts/yellow-crane-tower/tower-architecture-detail.webp",
+          "alt": "Yellow Crane Tower architecture detail: flying eaves, yellow glazed tiles, and roof guardian beasts"
+        },
+        {
+          "src": "/images/posts/yellow-crane-tower/view-from-tower.webp",
+          "alt": "View from the top of Yellow Crane Tower overlooking Wuhan Yangtze River Bridge and the city"
+        }
+      ],
       "bodyBlocks": [
         {
           "type": "text",

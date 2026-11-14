@@ -17,6 +17,20 @@
   ],
   "canonicalURL": "https://realwuhan.com/posts/wuhan-retirees-life.html",
   "website": "https://realwuhan.com",
+  "images": [
+    {
+      "src": "/images/posts/wuhan-retirement/wuhan-retirement-hero.webp",
+      "alt": "Elderly people doing tai chi and morning exercises on the Hankou Riverfront promenade along the Yangtze River at dawn in Wuhan"
+    },
+    {
+      "src": "/images/posts/wuhan-retirement/bird-walkers-jiefang-park.webp",
+      "alt": "Retired men with pet birds in wooden cages hanging in trees at Jiefang Park in Wuhan, sitting on benches chatting in morning light"
+    },
+    {
+      "src": "/images/posts/wuhan-retirement/square-dancing-riverfront.webp",
+      "alt": "Middle-aged and elderly women in matching outfits doing square dancing on a Wuhan public square at dusk with city buildings in background"
+    }
+  ],
   "bodyBlocks": [
     {
       "type": "text",

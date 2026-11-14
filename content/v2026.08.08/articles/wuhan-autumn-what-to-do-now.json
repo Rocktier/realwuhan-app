@@ -18,6 +18,24 @@
   ],
   "canonicalURL": "https://realwuhan.com/posts/wuhan-autumn-what-to-do-now.html",
   "website": "https://realwuhan.com",
+  "images": [
+    {
+      "src": "/images/posts/wuhan-autumn-what-to-do-now/秋天-1.webp",
+      "alt": "Ginkgo avenue in autumn Wuhan, trees fully yellow over a wide path with people walking and bicycles parked along the side"
+    },
+    {
+      "src": "/images/posts/wuhan-autumn-what-to-do-now/秋天-2.webp",
+      "alt": "Autumn forest path in Wuhan, red and orange maple leaves covering the ground and lining a paved trail"
+    },
+    {
+      "src": "/images/posts/wuhan-autumn-what-to-do-now/秋天-3.webp",
+      "alt": "View of the Wuhan skyline and the Yangtze riverfront from Snake Hill, with the Yellow Crane Tower visible on the far bank"
+    },
+    {
+      "src": "/images/posts/wuhan-autumn-what-to-do-now/秋天-4.webp",
+      "alt": "Aluminium trays of cooked hairy crab at a Wuhan street food stall, orange shells piled high under warm light"
+    }
+  ],
   "bodyBlocks": [
     {
       "type": "text",

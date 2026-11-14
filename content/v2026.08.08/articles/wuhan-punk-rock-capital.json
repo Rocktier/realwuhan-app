@@ -16,6 +16,24 @@
   ],
   "canonicalURL": "https://realwuhan.com/posts/wuhan-punk-rock-capital.html",
   "website": "https://realwuhan.com",
+  "images": [
+    {
+      "src": "/images/posts/wuhan-punk-rock/wuhan-punk-hero.webp",
+      "alt": "Wuhan punk rock venue Vox Livehouse at night, young crowd gathering outside with graffiti and posters on the wall"
+    },
+    {
+      "src": "/images/posts/wuhan-punk-rock/wuhan-punk-university-district.webp",
+      "alt": "Wuchang university district in Wuhan, dense campus buildings and small shops along the street where the punk scene was born"
+    },
+    {
+      "src": "/images/posts/wuhan-punk-rock/wuhan-punk-live-show.webp",
+      "alt": "Live punk rock show in Wuhan, silhouette of musician on stage under colored lights with crowd in foreground"
+    },
+    {
+      "src": "/images/posts/wuhan-punk-rock/wuhan-punk-night-street.webp",
+      "alt": "Wuhan old street at night after 10 PM, street food stalls, motorcycles and neon signs showing the raw energy of the city"
+    }
+  ],
   "bodyBlocks": [
     {
       "type": "text",

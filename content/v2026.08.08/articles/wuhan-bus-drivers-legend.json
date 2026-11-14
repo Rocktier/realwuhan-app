@@ -16,6 +16,24 @@
   ],
   "canonicalURL": "https://realwuhan.com/posts/wuhan-bus-drivers-legend.html",
   "website": "https://realwuhan.com",
+  "images": [
+    {
+      "src": "/images/posts/wuhan-bus-drivers-legend/wuhan-bus-drivers-hero.webp",
+      "alt": "A Wuhan city bus navigating through traffic on a busy boulevard, leaning slightly into a turn, with buildings and pedestrians blurring past"
+    },
+    {
+      "src": "/images/posts/wuhan-bus-drivers-legend/wuhan-bus-interior.webp",
+      "alt": "Interior of a Wuhan city bus during rush hour, packed with standing passengers holding overhead handles, a grandmother seated calmly in the front row"
+    },
+    {
+      "src": "/images/posts/wuhan-bus-drivers-legend/wuhan-bus-driver-portrait.webp",
+      "alt": "Portrait of a middle-aged Wuhan bus driver at the wheel, focused expression, one hand on the steering wheel, the city reflected in the windshield"
+    },
+    {
+      "src": "/images/posts/wuhan-bus-drivers-legend/wuhan-bus-night-street.webp",
+      "alt": "A Wuhan bus at night driving down a brightly lit boulevard, its windows glowing, motion blur suggesting speed, neon signs reflecting on wet pavement"
+    }
+  ],
   "bodyBlocks": [
     {
       "type": "text",

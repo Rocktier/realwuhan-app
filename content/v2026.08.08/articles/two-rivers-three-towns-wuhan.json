@@ -18,6 +18,24 @@
   ],
   "canonicalURL": "https://realwuhan.com/posts/two-rivers-three-towns-wuhan.html",
   "website": "https://realwuhan.com",
+  "images": [
+    {
+      "src": "/images/posts/three-towns/wuhan-three-towns-hero.webp",
+      "alt": "Aerial view of Wuhan's three towns at the confluence of the Yangtze and Han rivers: Hankou, Wuchang, and Hanyang"
+    },
+    {
+      "src": "/images/posts/three-towns/three-towns-map.webp",
+      "alt": "Map showing the geographic layout of Wuhan's three towns (Wuchang, Hankou, and Hanyang) divided by the Yangtze and Han rivers"
+    },
+    {
+      "src": "/images/posts/three-towns/wuchang-old-street.webp",
+      "alt": "A narrow old street in Wuchang, Wuhan, tree-lined, with students and bicycles, showing the quieter, more academic side of the city"
+    },
+    {
+      "src": "/images/posts/three-towns/hankou-skyline.webp",
+      "alt": "Hankou commercial district skyline in Wuhan: modern buildings and busy streets showing the city's commercial heart"
+    }
+  ],
   "bodyBlocks": [
     {
       "type": "text",

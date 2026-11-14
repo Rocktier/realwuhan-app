@@ -18,6 +18,16 @@
   ],
   "canonicalURL": "https://realwuhan.com/posts/wuhan-university-cherry-blossoms-campus.html",
   "website": "https://realwuhan.com",
+  "images": [
+    {
+      "src": "/images/posts/wuhan-university/cherry-avenue-hero.webp",
+      "alt": "Cherry blossom avenue at Wuhan University in full bloom with students walking between the trees"
+    },
+    {
+      "src": "/images/posts/wuhan-university/old-library-architecture.webp",
+      "alt": "Old Library of Wuhan University with green glazed-tile roof and stone steps, 1930s Chinese Renaissance architecture"
+    }
+  ],
   "bodyBlocks": [
     {
       "type": "text",

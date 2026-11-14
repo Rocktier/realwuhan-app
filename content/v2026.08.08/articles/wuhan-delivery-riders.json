@@ -17,6 +17,24 @@
   ],
   "canonicalURL": "https://realwuhan.com/posts/wuhan-delivery-riders.html",
   "website": "https://realwuhan.com",
+  "images": [
+    {
+      "src": "/images/posts/wuhan-delivery-riders/骑手-1.webp",
+      "alt": "Food delivery scooter crossing Wuhan's Second Yangtze River Bridge at dusk with stacked meal bags visible"
+    },
+    {
+      "src": "/images/posts/wuhan-delivery-riders/骑手-2.webp",
+      "alt": "Delivery rider in helmet at a residential compound gate at night, exchanging words with a gate guard under dim light"
+    },
+    {
+      "src": "/images/posts/wuhan-delivery-riders/骑手-3.webp",
+      "alt": "Close-up of delivery scooter rear showing stacked insulated food bag, phone mount with GPS navigation screen, and rider's gloved hand"
+    },
+    {
+      "src": "/images/posts/wuhan-delivery-riders/骑手-4.webp",
+      "alt": "Aerial view of Wuhan's Hankou skyline at night with amber-lit streets and tiny moving scooter headlights weaving through traffic"
+    }
+  ],
   "bodyBlocks": [
     {
       "type": "text",

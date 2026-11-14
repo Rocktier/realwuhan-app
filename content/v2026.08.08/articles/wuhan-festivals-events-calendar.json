@@ -17,6 +17,20 @@
   ],
   "canonicalURL": "https://realwuhan.com/posts/wuhan-festivals-events-calendar.html",
   "website": "https://realwuhan.com",
+  "images": [
+    {
+      "src": "/images/posts/wuhan-festivals/wuhan-festivals-hero.webp",
+      "alt": "Wuhan year-round festivals and events: cherry blossoms in spring, night markets in summer, Yangtze swimming competition, autumn lake cycling"
+    },
+    {
+      "src": "/images/posts/wuhan-festivals/wuhan-festivals-river-crossing.webp",
+      "alt": "Wuhan Yangtze River Crossing Festival: swimmers crossing the Yangtze with colorful swim caps, spectators on the bank, bridge in background"
+    },
+    {
+      "src": "/images/posts/wuhan-festivals/wuhan-festivals-flood-season.webp",
+      "alt": "Wuhan Yangtze River flood season: water level markers submerged, people watching the rising river from the bund"
+    }
+  ],
   "bodyBlocks": [
     {
       "type": "text",

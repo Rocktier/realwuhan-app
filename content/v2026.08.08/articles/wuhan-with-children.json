@@ -18,6 +18,24 @@
   ],
   "canonicalURL": "https://realwuhan.com/posts/wuhan-with-children.html",
   "website": "https://realwuhan.com",
+  "images": [
+    {
+      "src": "/images/posts/wuhan-with-children/children-1.webp",
+      "alt": "A lakeside park path with adults and children walking, a cyclist in a red helmet on the path behind them, white-trunked trees, red-leafed shrubs and a pond in the foreground, hills across the water"
+    },
+    {
+      "src": "/images/posts/wuhan-with-children/children-2.webp",
+      "alt": "A dark science museum hall with a suspended model of a prehistoric marine animal overhead, a wall panel on the history of life on Earth, and a grid of illuminated interactive touchscreen panels built into the floor"
+    },
+    {
+      "src": "/images/posts/wuhan-with-children/children-3.webp",
+      "alt": "A crowded aquarium tunnel with visitors pressed to the curved acrylic window photographing fish, a large shark swimming overhead and a child in a stroller among the crowd"
+    },
+    {
+      "src": "/images/posts/wuhan-with-children/children-4.webp",
+      "alt": "A white and green passenger ferry crowded with people along the upper deck railing, a Chinese flag at the stern and apartment towers on the far bank"
+    }
+  ],
   "bodyBlocks": [
     {
       "type": "text",

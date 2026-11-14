@@ -17,6 +17,24 @@
   ],
   "canonicalURL": "https://realwuhan.com/posts/wuhan-crayfish-summer-social-ritual.html",
   "website": "https://realwuhan.com",
+  "images": [
+    {
+      "src": "/images/posts/wuhan-crayfish/wuhan-crayfish-hero.webp",
+      "alt": "Wuhan summer night crayfish scene: table covered in red crayfish, beer bottles, people wearing plastic gloves eating together"
+    },
+    {
+      "src": "/images/posts/wuhan-crayfish/wuhan-crayfish-spicy-steamed.webp",
+      "alt": "Spicy steamed crayfish pile with Sichuan peppercorn and dried chili on red shells, freshly steamed"
+    },
+    {
+      "src": "/images/posts/wuhan-crayfish/wuhan-crayfish-peeling-ritual.webp",
+      "alt": "Hands in plastic gloves peeling crayfish at a Wuhan night market table, shells piling up, beer bottles nearby"
+    },
+    {
+      "src": "/images/posts/wuhan-crayfish/wuhan-crayfish-street-stall.webp",
+      "alt": "Roadside crayfish stall in Wuhan with wok steaming, owner stir-frying crayfish, folding tables full of diners"
+    }
+  ],
   "bodyBlocks": [
     {
       "type": "text",

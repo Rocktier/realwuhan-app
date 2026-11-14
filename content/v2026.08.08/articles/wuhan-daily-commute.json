@@ -18,6 +18,24 @@
   ],
   "canonicalURL": "https://realwuhan.com/posts/wuhan-daily-commute.html",
   "website": "https://realwuhan.com",
+  "images": [
+    {
+      "src": "/images/posts/wuhan-daily-commute/通勤-1.webp",
+      "alt": "Morning rush hour traffic on the Yangtze Bridge in Wuhan, with streams of vehicles crossing the river as the sun rises"
+    },
+    {
+      "src": "/images/posts/wuhan-daily-commute/通勤-2.webp",
+      "alt": "Aerial view of the Yangtze River showing the three towns of Wuhan: Hankou, Hanyang, and Wuchang, split by water"
+    },
+    {
+      "src": "/images/posts/wuhan-daily-commute/通勤-3.webp",
+      "alt": "Stream of electric scooters filtering through traffic at a busy Wuhan intersection during morning rush hour, showing the two-wheel commute culture"
+    },
+    {
+      "src": "/images/posts/wuhan-daily-commute/通勤-4.webp",
+      "alt": "Wuhan commuters walking briskly through a metro station transfer corridor during rush hour, showing the daily flow of city workers"
+    }
+  ],
   "bodyBlocks": [
     {
       "type": "text",

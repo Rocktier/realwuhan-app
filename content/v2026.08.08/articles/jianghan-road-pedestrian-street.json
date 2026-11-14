@@ -19,6 +19,20 @@
   ],
   "canonicalURL": "https://realwuhan.com/posts/jianghan-road-pedestrian-street.html",
   "website": "https://realwuhan.com",
+  "images": [
+    {
+      "src": "/images/posts/jianghan-road/jianghan-road-hero.webp",
+      "alt": "Elevated night view of Jianghan Road pedestrian street in Wuhan, with crowds walking between lit historic facades and neon towers"
+    },
+    {
+      "src": "/images/posts/jianghan-road/jianghan-customs-house.webp",
+      "alt": "Jianghan Customs House clock tower lit at night above a red bus on the Wuhan riverfront"
+    },
+    {
+      "src": "/images/posts/jianghan-road/jianghan-bank-facades.webp",
+      "alt": "Stone bank facade with columns, arched entrances and carved details on Jianghan Road in Wuhan"
+    }
+  ],
   "bodyBlocks": [
     {
       "type": "text",

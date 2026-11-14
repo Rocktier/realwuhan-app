@@ -17,6 +17,24 @@
   ],
   "canonicalURL": "https://realwuhan.com/posts/wuhan-floods-yangtze-history.html",
   "website": "https://realwuhan.com",
+  "images": [
+    {
+      "src": "/images/posts/wuhan-floods/wuhan-floods-hero.webp",
+      "alt": "The Yangtze River in flood season in Wuhan, with high brown water covering the stone steps and sandbars, the city skyline visible through river mist"
+    },
+    {
+      "src": "/images/posts/wuhan-floods/wuhan-floods-1931-history.webp",
+      "alt": "Historical flood marker in Wuhan showing the 1931 flood water level on the Hankou riverfront"
+    },
+    {
+      "src": "/images/posts/wuhan-floods/wuhan-flood-control-monument.webp",
+      "alt": "The Flood Control Monument in Hankou, a tall obelisk on the riverfront park, with relief sculptures at the base depicting workers carrying sandbags"
+    },
+    {
+      "src": "/images/posts/wuhan-floods/wuhan-floods-riverfront-park.webp",
+      "alt": "The Hankou riverfront park built on top of flood levees, with people walking along the promenade while the Yangtze flows at high water level"
+    }
+  ],
   "bodyBlocks": [
     {
       "type": "text",

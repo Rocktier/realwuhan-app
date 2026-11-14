@@ -18,6 +18,24 @@
   ],
   "canonicalURL": "https://realwuhan.com/posts/hankou-history-river-port.html",
   "website": "https://realwuhan.com",
+  "images": [
+    {
+      "src": "/images/posts/hankou-history/hankou-history-hero.webp",
+      "alt": "Historic buildings along Hankou's riverfront in Wuhan, the commercial heart that grew from a river bank"
+    },
+    {
+      "src": "/images/posts/hankou-history/hankou-old-port-trade.webp",
+      "alt": "Old Hankou port and trading boats on the Yangtze River, the thoroughfare of nine provinces in Wuhan"
+    },
+    {
+      "src": "/images/posts/hankou-history/hankou-customs-house.webp",
+      "alt": "Jianghan Customs House in Hankou, Wuhan, the 1924 clock tower that marked the old port"
+    },
+    {
+      "src": "/images/posts/hankou-history/hankou-jianghan-road-1920s.webp",
+      "alt": "Hankou's Jianghan Road in the 1920s, Wuhan's commercial golden age with early twentieth-century architecture"
+    }
+  ],
   "bodyBlocks": [
     {
       "type": "text",

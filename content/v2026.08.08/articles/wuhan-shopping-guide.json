@@ -17,6 +17,24 @@
   ],
   "canonicalURL": "https://realwuhan.com/posts/wuhan-shopping-guide.html",
   "website": "https://realwuhan.com",
+  "images": [
+    {
+      "src": "/images/posts/wuhan-shopping/wuhan-shopping-hero.webp",
+      "alt": "Wuhan shopping street at night with neon signs, crowds of shoppers, and storefronts lit up after dark"
+    },
+    {
+      "src": "/images/posts/wuhan-shopping/chuhe-han-street-canal.webp",
+      "alt": "Chuhe Han Street pedestrian shopping promenade along a canal in Wuhan with modern architecture and water views"
+    },
+    {
+      "src": "/images/posts/wuhan-shopping/hanzheng-street-wholesale.webp",
+      "alt": "Hanzheng Street wholesale market in Wuhan with dense stalls, goods piled high, and vendors selling in bulk"
+    },
+    {
+      "src": "/images/posts/wuhan-shopping/wuhan-local-products-souvenirs.webp",
+      "alt": "Wuhan local food products on shelves including vacuum packed duck neck snacks, hot dry noodle kits, and lotus root starch at a supermarket"
+    }
+  ],
   "bodyBlocks": [
     {
       "type": "text",

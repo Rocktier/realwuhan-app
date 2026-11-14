@@ -16,6 +16,24 @@
   ],
   "canonicalURL": "https://realwuhan.com/posts/wuhan-pet-culture.html",
   "website": "https://realwuhan.com",
+  "images": [
+    {
+      "src": "/images/posts/wuhan-pet-culture/宠物-1.webp",
+      "alt": "Dawn at a Wuhan park or greenway: dogs being walked by their owners in the early morning light, showing the scale of the city's dog-walking culture"
+    },
+    {
+      "src": "/images/posts/wuhan-pet-culture/宠物-2.webp",
+      "alt": "Inside a Wuhan cat café: cats resting on shelves and platforms while customers observe or interact with them at a comfortable distance"
+    },
+    {
+      "src": "/images/posts/wuhan-pet-culture/宠物-3.webp",
+      "alt": "A pet friendly café or restaurant in Wuhan with outdoor seating where a dog rests beside its owner's table"
+    },
+    {
+      "src": "/images/posts/wuhan-pet-culture/宠物-4.webp",
+      "alt": "Summer evening in Wuhan: dog owners and pets spending time outdoors after sunset during cooler hours"
+    }
+  ],
   "bodyBlocks": [
     {
       "type": "text",

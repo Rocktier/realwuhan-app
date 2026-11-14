@@ -17,6 +17,20 @@
   ],
   "canonicalURL": "https://realwuhan.com/posts/wuhan-summer-furnace-city.html",
   "website": "https://realwuhan.com",
+  "images": [
+    {
+      "src": "/images/posts/wuhan-summer/wuhan-summer-hero.webp",
+      "alt": "Summer street scene in Wuhan with intense sunlight, pedestrians carrying umbrellas for shade, and heat haze rising from the pavement"
+    },
+    {
+      "src": "/images/posts/wuhan-summer/wuhan-summer-riverside.webp",
+      "alt": "Wuhan residents walking along the Yangtze River at sunset in summer, seeking relief from the heat by the water"
+    },
+    {
+      "src": "/images/posts/wuhan-summer/wuhan-summer-night.webp",
+      "alt": "Wuhan city skyline at dusk in summer, showing lights coming on as the city comes alive after the daytime heat subsides"
+    }
+  ],
   "bodyBlocks": [
     {
       "type": "text",

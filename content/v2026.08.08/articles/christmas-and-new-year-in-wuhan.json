@@ -18,6 +18,16 @@
   ],
   "canonicalURL": "https://realwuhan.com/posts/christmas-and-new-year-in-wuhan.html",
   "website": "https://realwuhan.com",
+  "images": [
+    {
+      "src": "/images/posts/christmas-and-new-year-in-wuhan/jianghan-customs-house.webp",
+      "alt": "The Jianghan Customs House clock tower lit at night, its green clock faces glowing above a red bus passing on the road below"
+    },
+    {
+      "src": "/images/posts/christmas-and-new-year-in-wuhan/jianghan-road-night.webp",
+      "alt": "Jianghan Road pedestrian street at night seen from above, crowds walking between lit historic facades and modern towers"
+    }
+  ],
   "bodyBlocks": [
     {
       "type": "text",

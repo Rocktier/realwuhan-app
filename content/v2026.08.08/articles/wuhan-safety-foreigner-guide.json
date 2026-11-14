@@ -18,6 +18,16 @@
   ],
   "canonicalURL": "https://realwuhan.com/posts/wuhan-safety-foreigner-guide.html",
   "website": "https://realwuhan.com",
+  "images": [
+    {
+      "src": "/images/posts/wuhan-safety/wuhan-safety-hero.webp",
+      "alt": "Evening pedestrian street in Wuhan with families walking past lit shopfronts and streetlights"
+    },
+    {
+      "src": "/images/posts/wuhan-safety/wuhan-safety-traffic.webp",
+      "alt": "Busy Wuhan intersection with electric scooters, taxis and pedestrians crossing in heavy traffic"
+    }
+  ],
   "bodyBlocks": [
     {
       "type": "text",

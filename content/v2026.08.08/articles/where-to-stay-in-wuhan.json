@@ -16,6 +16,20 @@
   ],
   "canonicalURL": "https://realwuhan.com/posts/where-to-stay-in-wuhan.html",
   "website": "https://realwuhan.com",
+  "images": [
+    {
+      "src": "/images/posts/where-to-stay/wuhan-hotel-view-hero.webp",
+      "alt": "River view from a Hankou Bund hotel room overlooking the Yangtze and Wuchang skyline at dusk"
+    },
+    {
+      "src": "/images/posts/where-to-stay/wuchang-old-town-street.webp",
+      "alt": "Old street near Yellow Crane Tower in Wuchang, Wuhan: authentic neighborhood with food stalls and historic buildings"
+    },
+    {
+      "src": "/images/posts/where-to-stay/east-lake-greenery.webp",
+      "alt": "East Lake greenery in Wuhan: peaceful lakeside area ideal for family-friendly accommodation"
+    }
+  ],
   "bodyBlocks": [
     {
       "type": "text",

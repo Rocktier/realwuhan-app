@@ -16,6 +16,24 @@
   ],
   "canonicalURL": "https://realwuhan.com/posts/lotus-root-pork-rib-soup-wuhan-home-cooking.html",
   "website": "https://realwuhan.com",
+  "images": [
+    {
+      "src": "/images/posts/lotus-root-soup/lotus-root-soup-hero.webp",
+      "alt": "Lotus root and pork rib soup in a clay pot with milky broth, lotus root chunks and pork ribs"
+    },
+    {
+      "src": "/images/posts/lotus-root-soup/lotus-root-soup-ingredient.webp",
+      "alt": "Fresh lotus root segments on a cutting board, showing pale flesh and holes inside"
+    },
+    {
+      "src": "/images/posts/lotus-root-soup/lotus-root-soup-cooking-process.webp",
+      "alt": "A clay pot simmering on a stove with lotus root and pork rib soup"
+    },
+    {
+      "src": "/images/posts/lotus-root-soup/lotus-root-soup-family-meal.webp",
+      "alt": "People eating lotus root and pork rib soup at a table with bowls and side dishes"
+    }
+  ],
   "bodyBlocks": [
     {
       "type": "text",

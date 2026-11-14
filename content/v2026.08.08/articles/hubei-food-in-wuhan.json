@@ -18,6 +18,24 @@
   ],
   "canonicalURL": "https://realwuhan.com/posts/hubei-food-in-wuhan.html",
   "website": "https://realwuhan.com",
+  "images": [
+    {
+      "src": "/images/posts/hubei-food-in-wuhan/hubei-food-1.webp",
+      "alt": "A bowl of Xiangyang beef noodles in a deep red beef tallow broth with sliced beef, a tea egg and scallions"
+    },
+    {
+      "src": "/images/posts/hubei-food-in-wuhan/hubei-food-2.webp",
+      "alt": "A bamboo steamer holding pearl meatballs rolled in glutinous rice and rice-flour coated steamed meat, garnished with cucumber"
+    },
+    {
+      "src": "/images/posts/hubei-food-in-wuhan/hubei-food-3.webp",
+      "alt": "White rice jelly pieces shaped like small shrimp floating in brown sugar water in a clear plastic cup, lifted on a spoon"
+    },
+    {
+      "src": "/images/posts/hubei-food-in-wuhan/hubei-food-4.webp",
+      "alt": "A street-side noodle shop under a large painted sign, with staff working at counters and plastic stools on wet pavement"
+    }
+  ],
   "bodyBlocks": [
     {
       "type": "text",

@@ -17,6 +17,16 @@
   ],
   "canonicalURL": "https://realwuhan.com/posts/hot-dry-noodles-ultimate-guide.html",
   "website": "https://realwuhan.com",
+  "images": [
+    {
+      "src": "/images/posts/hot-dry-noodles/hot-dry-noodles-hero.webp",
+      "alt": "Wuhan hot dry noodles close-up with sesame paste coating every strand"
+    },
+    {
+      "src": "/images/posts/hot-dry-noodles/mixing-noodles.webp",
+      "alt": "Mixing Wuhan hot dry noodles with chopsticks, sesame paste coating the alkaline noodles"
+    }
+  ],
   "bodyBlocks": [
     {
       "type": "text",

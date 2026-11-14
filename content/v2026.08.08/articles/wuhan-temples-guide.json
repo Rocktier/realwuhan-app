@@ -17,6 +17,24 @@
   ],
   "canonicalURL": "https://realwuhan.com/posts/wuhan-temples-guide.html",
   "website": "https://realwuhan.com",
+  "images": [
+    {
+      "src": "/images/posts/wuhan-temples/wuhan-temples-hero.webp",
+      "alt": "A Buddhist temple courtyard in Wuhan with red walls, curved eaves and incense smoke"
+    },
+    {
+      "src": "/images/posts/wuhan-temples/wuhan-arhat-hall.webp",
+      "alt": "Rows of golden arhat statues inside the Arhat Hall at Guiyuan Temple in Wuhan"
+    },
+    {
+      "src": "/images/posts/wuhan-temples/wuhan-temple-vegetarian.webp",
+      "alt": "Simple vegetarian dishes served on trays at a temple meal in Wuhan"
+    },
+    {
+      "src": "/images/posts/wuhan-temples/wuhan-hongshan-pagoda.webp",
+      "alt": "A tall brick pagoda at Baotong Temple on Hongshan surrounded by trees"
+    }
+  ],
   "bodyBlocks": [
     {
       "type": "text",

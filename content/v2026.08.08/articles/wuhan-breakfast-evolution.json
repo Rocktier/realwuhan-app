@@ -17,6 +17,24 @@
   ],
   "canonicalURL": "https://realwuhan.com/posts/wuhan-breakfast-evolution.html",
   "website": "https://realwuhan.com",
+  "images": [
+    {
+      "src": "/images/posts/wuhan-breakfast-evolution/早餐-1.webp",
+      "alt": "A Wuhan street breakfast stall at dawn: a vendor serving hot dry noodles to a line of customers in work clothes, steam rising from the pots, plastic stools packed, capturing the morning ritual energy of a city universally recognized as China's breakfast capital"
+    },
+    {
+      "src": "/images/posts/wuhan-breakfast-evolution/早餐-2.webp",
+      "alt": "The underdog champions of Wuhan breakfast spread across a table: crispy doupi, deep-fried mianwo rings, luanguo piece, oily shaomai, each dish representing a specialized food craft that most visitors never discover beyond hot dry noodles"
+    },
+    {
+      "src": "/images/posts/wuhan-breakfast-evolution/早餐-3.webp",
+      "alt": "An old Wuhan neighborhood breakfast shop interior: locals sitting on low stools eating from steaming bowls, handwritten menu on the wall, morning light through the shopfront opening, representing the centuries-old tradition of street breakfast culture"
+    },
+    {
+      "src": "/images/posts/wuhan-breakfast-evolution/早餐-4.webp",
+      "alt": "A modern Wuhan breakfast scene: a chain restaurant interior with young professionals on phones ordering, contrasting with the traditional street stalls, showing the tension between convenience and authenticity in Wuhan's evolving breakfast landscape"
+    }
+  ],
   "bodyBlocks": [
     {
       "type": "text",

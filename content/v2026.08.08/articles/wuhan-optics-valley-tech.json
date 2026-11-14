@@ -16,6 +16,24 @@
   ],
   "canonicalURL": "https://realwuhan.com/posts/wuhan-optics-valley-tech.html",
   "website": "https://realwuhan.com",
+  "images": [
+    {
+      "src": "/images/posts/wuhan-optics-valley/wuhan-optics-valley-hero.webp",
+      "alt": "Wuhan Optics Valley modern skyline at dusk, showing glass towers of China's largest optoelectronics industry base"
+    },
+    {
+      "src": "/images/posts/wuhan-optics-valley/wuhan-optics-valley-location.webp",
+      "alt": "Map showing Optics Valley location in eastern Wuhan, 25 kilometers from the historic Hanyang Iron Works"
+    },
+    {
+      "src": "/images/posts/wuhan-optics-valley/wuhan-optics-valley-ymtc.webp",
+      "alt": "Yangtze Memory Technologies (YMTC) facility in Wuhan Optics Valley, China's leading 3D NAND flash memory manufacturer"
+    },
+    {
+      "src": "/images/posts/wuhan-optics-valley/wuhan-optics-valley-street-life.webp",
+      "alt": "Street life in Wuhan Optics Valley with engineers eating lunch near tech company offices"
+    }
+  ],
   "bodyBlocks": [
     {
       "type": "text",

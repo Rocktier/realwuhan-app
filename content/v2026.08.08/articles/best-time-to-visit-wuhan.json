@@ -17,6 +17,20 @@
   ],
   "canonicalURL": "https://realwuhan.com/posts/best-time-to-visit-wuhan.html",
   "website": "https://realwuhan.com",
+  "images": [
+    {
+      "src": "/images/posts/best-time/wuhan-spring-cherry-blossom-hero.webp",
+      "alt": "Cherry blossoms in full bloom at Wuhan University campus in spring, Wuhan's most beautiful season"
+    },
+    {
+      "src": "/images/posts/best-time/wuhan-summer-riverside.webp",
+      "alt": "People cooling off by the Yangtze River in Wuhan during summer: the city is one of China's 'Three Furnaces'"
+    },
+    {
+      "src": "/images/posts/best-time/wuhan-autumn-east-lake.webp",
+      "alt": "Golden autumn foliage at East Lake in Wuhan, the best season to visit the city"
+    }
+  ],
   "bodyBlocks": [
     {
       "type": "text",

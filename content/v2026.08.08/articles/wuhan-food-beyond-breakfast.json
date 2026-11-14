@@ -17,6 +17,20 @@
   ],
   "canonicalURL": "https://realwuhan.com/posts/wuhan-food-beyond-breakfast.html",
   "website": "https://realwuhan.com",
+  "images": [
+    {
+      "src": "/images/posts/wuhan-food/wuhan-feast-hero.webp",
+      "alt": "A table set with several Wuhan dishes, including fish, soup and vegetable plates"
+    },
+    {
+      "src": "/images/posts/wuhan-food/lotus-root-pork-rib-soup.webp",
+      "alt": "A clay pot of lotus root and pork rib soup with pale broth and thick lotus root pieces"
+    },
+    {
+      "src": "/images/posts/wuhan-food/wuhan-duck-neck-snack.webp",
+      "alt": "A plate of braised duck neck pieces coated in dark red spice"
+    }
+  ],
   "bodyBlocks": [
     {
       "type": "text",

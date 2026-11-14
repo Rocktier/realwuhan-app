@@ -18,6 +18,24 @@
   ],
   "canonicalURL": "https://realwuhan.com/posts/wuhan-survival-language-guide.html",
   "website": "https://realwuhan.com",
+  "images": [
+    {
+      "src": "/images/posts/wuhan-survival-language/wuhan-language-hero.webp",
+      "alt": "Wuhan street food stall with Chinese character signs and steam rising from noodle vats at breakfast time"
+    },
+    {
+      "src": "/images/posts/wuhan-survival-language/wuhan-breakfast-menu.webp",
+      "alt": "Handwritten breakfast stall menu board in Wuhan showing Chinese dish names and prices for reganmian, doupi, and mianwo"
+    },
+    {
+      "src": "/images/posts/wuhan-survival-language/wuhan-taxi-directions.webp",
+      "alt": "Wuhan street scene with taxis and Chinese road signs showing directions in the city center"
+    },
+    {
+      "src": "/images/posts/wuhan-survival-language/wuhan-mobile-payment.webp",
+      "alt": "Mobile payment QR code at a Wuhan food stall showing WeChat Pay and Alipay scan-to-pay options"
+    }
+  ],
   "bodyBlocks": [
     {
       "type": "text",

@@ -17,6 +17,20 @@
   ],
   "canonicalURL": "https://realwuhan.com/posts/wuhan-transportation-guide.html",
   "website": "https://realwuhan.com",
+  "images": [
+    {
+      "src": "/images/posts/wuhan-transport/wuhan-metro-hero.webp",
+      "alt": "Wuhan metro platform with a train arriving, modern urban transit system in Wuhan, China"
+    },
+    {
+      "src": "/images/posts/wuhan-transport/metro-network-map.webp",
+      "alt": "Wuhan metro network map with colour-coded lines across Hankou, Wuchang, and Hanyang"
+    },
+    {
+      "src": "/images/posts/wuhan-transport/yangtze-ferry.webp",
+      "alt": "Yangtze River ferry crossing between Hankou and Wuchang in Wuhan, with city skyline in the background"
+    }
+  ],
   "bodyBlocks": [
     {
       "type": "text",

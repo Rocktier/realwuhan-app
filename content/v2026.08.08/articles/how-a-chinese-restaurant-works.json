@@ -18,6 +18,24 @@
   ],
   "canonicalURL": "https://realwuhan.com/posts/how-a-chinese-restaurant-works.html",
   "website": "https://realwuhan.com",
+  "images": [
+    {
+      "src": "/images/posts/how-a-chinese-restaurant-works/chinese-table-1.webp",
+      "alt": "A round table crowded with shared dishes, with hands lifting food and chopsticks from the plates"
+    },
+    {
+      "src": "/images/posts/how-a-chinese-restaurant-works/chinese-table-2.webp",
+      "alt": "A round wooden table laid with blue and white porcelain plates, cups and chopsticks around a turntable"
+    },
+    {
+      "src": "/images/posts/how-a-chinese-restaurant-works/chinese-table-3.webp",
+      "alt": "A restaurant seafood tank with live fish in tiered glass enclosures, nets and price labels"
+    },
+    {
+      "src": "/images/posts/how-a-chinese-restaurant-works/chinese-table-4.webp",
+      "alt": "A checkout counter where a phone displaying a QR code is held under a handheld scanner"
+    }
+  ],
   "bodyBlocks": [
     {
       "type": "text",

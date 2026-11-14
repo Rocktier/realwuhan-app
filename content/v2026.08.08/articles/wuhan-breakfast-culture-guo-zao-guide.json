@@ -17,6 +17,24 @@
   ],
   "canonicalURL": "https://realwuhan.com/posts/wuhan-breakfast-culture-guo-zao-guide.html",
   "website": "https://realwuhan.com",
+  "images": [
+    {
+      "src": "/images/posts/wuhan-breakfast/hero.webp",
+      "alt": "Wuhan street breakfast stalls at dawn: steam rising from bamboo baskets, vendors cooking on the sidewalk, locals eating from paper bowls"
+    },
+    {
+      "src": "/images/posts/wuhan-breakfast/reganmian.webp",
+      "alt": "A bowl of Wuhan hot dry noodles coated in sesame paste with pickled radish and scallions, served in a street-side paper bowl"
+    },
+    {
+      "src": "/images/posts/wuhan-breakfast/doupi.webp",
+      "alt": "A Wuhan street vendor cooking doupi on a large flat iron pan, cracking an egg over the crispy mung bean batter"
+    },
+    {
+      "src": "/images/posts/wuhan-breakfast/street-eating.webp",
+      "alt": "Locals eating breakfast crouched on small plastic stools on a Wuhan sidewalk, holding noodle bowls in their hands"
+    }
+  ],
   "bodyBlocks": [
     {
       "type": "text",

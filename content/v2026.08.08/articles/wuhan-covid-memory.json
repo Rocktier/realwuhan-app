@@ -17,6 +17,20 @@
   ],
   "canonicalURL": "https://realwuhan.com/posts/wuhan-covid-memory.html",
   "website": "https://realwuhan.com",
+  "images": [
+    {
+      "src": "/images/posts/wuhan-covid/wuhan-covid-hero.webp",
+      "alt": "Empty Wuhan street during the 76-day COVID lockdown in 2020 with a few masked pedestrians and closed shops"
+    },
+    {
+      "src": "/images/posts/wuhan-covid/empty-compound-lockdown.webp",
+      "alt": "Empty residential compound courtyard during Wuhan COVID lockdown with laundry lines and no people visible from apartment window"
+    },
+    {
+      "src": "/images/posts/wuhan-covid/community-worker-checkpoint.webp",
+      "alt": "Community worker in protective suit checking temperature at residential compound gate during Wuhan COVID lockdown"
+    }
+  ],
   "bodyBlocks": [
     {
       "type": "text",

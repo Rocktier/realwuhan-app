@@ -19,6 +19,24 @@
   ],
   "canonicalURL": "https://realwuhan.com/posts/wuhan-bridge-history-yangtze-crossings.html",
   "website": "https://realwuhan.com",
+  "images": [
+    {
+      "src": "/images/posts/wuhan-bridge-history/bridge-history-hero.webp",
+      "alt": "Wuhan First Yangtze River Bridge panorama across the Yangtze, steel truss structure spanning the river"
+    },
+    {
+      "src": "/images/posts/wuhan-bridge-history/bridge-history-construction.webp",
+      "alt": "Historical memorial plaque of the Wuhan Yangtze River Bridge construction, 1955-1957"
+    },
+    {
+      "src": "/images/posts/wuhan-bridge-history/bridge-history-multiple-bridges.webp",
+      "alt": "Aerial view of multiple Yangtze River bridges in Wuhan seen from high vantage point"
+    },
+    {
+      "src": "/images/posts/wuhan-bridge-history/bridge-history-daily-life.webp",
+      "alt": "People walking and riding e-bikes across Wuhan Yangtze River Bridge in daily life"
+    }
+  ],
   "bodyBlocks": [
     {
       "type": "text",

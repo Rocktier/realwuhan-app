@@ -16,6 +16,24 @@
   ],
   "canonicalURL": "https://realwuhan.com/posts/wuhan-fitness-culture.html",
   "website": "https://realwuhan.com",
+  "images": [
+    {
+      "src": "/images/posts/wuhan-fitness-culture/运动-1.webp",
+      "alt": "Group of Wuhan residents cycling along the East Lake greenway at sunrise, showing the city's active morning exercise culture"
+    },
+    {
+      "src": "/images/posts/wuhan-fitness-culture/运动-2.webp",
+      "alt": "Morning square dancing group in a Wuhan park with dozens of participants following along to music from a portable speaker"
+    },
+    {
+      "src": "/images/posts/wuhan-fitness-culture/运动-3.webp",
+      "alt": "Outdoor basketball court in Wuhan with young people playing pickup games under floodlights in the evening"
+    },
+    {
+      "src": "/images/posts/wuhan-fitness-culture/运动-4.webp",
+      "alt": "Outdoor fitness equipment in a Wuhan park with senior residents using pull-up bars and stretching apparatus in the early morning"
+    }
+  ],
   "bodyBlocks": [
     {
       "type": "text",

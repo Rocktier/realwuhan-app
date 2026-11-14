@@ -16,6 +16,24 @@
   ],
   "canonicalURL": "https://realwuhan.com/posts/wuhan-young-people-weekend.html",
   "website": "https://realwuhan.com",
+  "images": [
+    {
+      "src": "/images/posts/wuhan-young-people-weekend/周末-1.webp",
+      "alt": "Young friends gathering at a sunny outdoor spot in Wuhan on a weekend, laughing and relaxing with drinks"
+    },
+    {
+      "src": "/images/posts/wuhan-young-people-weekend/周末-2.webp",
+      "alt": "East Lake greenway in Wuhan with cyclists riding along the lakeside path on a sunny weekend, trees framing the water"
+    },
+    {
+      "src": "/images/posts/wuhan-young-people-weekend/周末-3.webp",
+      "alt": "Wuhan indoor entertainment scene showing a lively barbecue restaurant with friends gathering around a grill, smoke rising from the meat"
+    },
+    {
+      "src": "/images/posts/wuhan-young-people-weekend/周末-4.webp",
+      "alt": "Wuhan weekend night scene: bustling pedestrian street with crowds of young people, neon lights, and lively nightlife atmosphere"
+    }
+  ],
   "bodyBlocks": [
     {
       "type": "text",

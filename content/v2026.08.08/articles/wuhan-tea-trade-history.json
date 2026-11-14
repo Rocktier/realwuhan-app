@@ -18,6 +18,24 @@
   ],
   "canonicalURL": "https://realwuhan.com/posts/wuhan-tea-trade-history.html",
   "website": "https://realwuhan.com",
+  "images": [
+    {
+      "src": "/images/posts/wuhan-tea-trade/wuhan-tea-trade-hero.webp",
+      "alt": "Historic Russian tea merchant buildings with red brick facades and arched windows on a Hankou street in Wuhan, remnants of the 19th century tea trade"
+    },
+    {
+      "src": "/images/posts/wuhan-tea-trade/wuhan-brick-tea.webp",
+      "alt": "Compressed brick tea blocks showing the dense rectangular form of zhuan cha, the tea format Russian merchants shipped from Hankou to Moscow"
+    },
+    {
+      "src": "/images/posts/wuhan-tea-trade/wuhan-tea-port-river.webp",
+      "alt": "Yangtze River waterfront at Hankou where tea ships once loaded cargo, showing the river that connected Wuhan to global tea markets"
+    },
+    {
+      "src": "/images/posts/wuhan-tea-trade/wuhan-tea-merchant-buildings.webp",
+      "alt": "Former European concession buildings along Hankou Bund in Wuhan, now used as offices and shops, the only physical trace of the tea trade era"
+    }
+  ],
   "bodyBlocks": [
     {
       "type": "text",

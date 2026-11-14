@@ -18,6 +18,20 @@
   ],
   "canonicalURL": "https://realwuhan.com/posts/wuhan-dumplings-and-soup-dumplings.html",
   "website": "https://realwuhan.com",
+  "images": [
+    {
+      "src": "/images/posts/wuhan-dumplings-and-soup-dumplings/tangbao-1.webp",
+      "alt": "Nine plump white soup dumplings with pleated tops sitting in a round bamboo steamer under warm low light, steam rising, with a second basket and small condiment dishes blurred behind"
+    },
+    {
+      "src": "/images/posts/wuhan-dumplings-and-soup-dumplings/tangbao-2.webp",
+      "alt": "The Wansongyuan Food Street sign above a crowded pavement breakfast scene, customers seated on red plastic stools beside a serving cart, with residential balconies and power lines overhead"
+    },
+    {
+      "src": "/images/posts/wuhan-dumplings-and-soup-dumplings/tangbao-3.webp",
+      "alt": "Close-up of soup dumplings in a bamboo steamer with golden broth showing through the thin skin and pooling at the open pleats, steam rising"
+    }
+  ],
   "bodyBlocks": [
     {
       "type": "text",

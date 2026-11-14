@@ -34,6 +34,7 @@ struct ArticleSummary: Codable, Identifiable, Equatable {
     let website: String?
     let cityIds: [String]
     let bodyBlocks: [BodyBlock]?
+    let images: [ArticleImage]?
 
     init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
@@ -50,6 +51,7 @@ struct ArticleSummary: Codable, Identifiable, Equatable {
         self.website = try container.decodeIfPresent(String.self, forKey: .website)
         self.cityIds = try container.decodeIfPresent([String].self, forKey: .cityIds) ?? []
         self.bodyBlocks = try container.decodeIfPresent([BodyBlock].self, forKey: .bodyBlocks)
+        self.images = try container.decodeIfPresent([ArticleImage].self, forKey: .images)
     }
 
     /// Removes description text that was accidentally merged into the title by the frontmatter parser.
@@ -144,6 +146,12 @@ struct Place: Codable, Identifiable, Equatable, Hashable {
 struct PlaceMedia: Codable, Identifiable, Equatable, Hashable {
     let id: String
     let coverImage: String?
+}
+
+/// A photograph from the website article, bundled for offline reading.
+struct ArticleImage: Codable, Equatable {
+    let src: String
+    let alt: String
 }
 
 struct Coordinate: Codable, Identifiable, Equatable, Hashable {

@@ -17,6 +17,24 @@
   ],
   "canonicalURL": "https://realwuhan.com/posts/wuhan-city-of-lakes.html",
   "website": "https://realwuhan.com",
+  "images": [
+    {
+      "src": "/images/posts/wuhan-city-of-lakes/wuhan-lakes-hero.webp",
+      "alt": "Aerial view of Wuhan's lakes scattered across the urban landscape, showing the contrast between city buildings and large water surfaces"
+    },
+    {
+      "src": "/images/posts/wuhan-city-of-lakes/wuhan-lakes-map.webp",
+      "alt": "Map showing the distribution of major lakes across Wuhan, including Tangxun Lake, East Lake, South Lake, and Sha Lake"
+    },
+    {
+      "src": "/images/posts/wuhan-city-of-lakes/wuhan-lakes-tangxun.webp",
+      "alt": "Tangxun Lake in Wuhan, a large urban lake, with calm water and city skyline in the distance"
+    },
+    {
+      "src": "/images/posts/wuhan-city-of-lakes/wuhan-lakes-shahu-park.webp",
+      "alt": "Sha Lake Park in Wuchang at sunset, with residents jogging and walking along the lakeside trail, high-rise apartments in the background"
+    }
+  ],
   "bodyBlocks": [
     {
       "type": "text",

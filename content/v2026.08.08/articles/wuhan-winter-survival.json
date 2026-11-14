@@ -17,6 +17,24 @@
   ],
   "canonicalURL": "https://realwuhan.com/posts/wuhan-winter-survival.html",
   "website": "https://realwuhan.com",
+  "images": [
+    {
+      "src": "/images/posts/wuhan-winter-survival/winter-1.webp",
+      "alt": "Yellow Crane Tower in heavy snow seen from a Wuhan street"
+    },
+    {
+      "src": "/images/posts/wuhan-winter-survival/winter-2.webp",
+      "alt": "Warm bedroom with a cushioned window seat and layered bedding"
+    },
+    {
+      "src": "/images/posts/wuhan-winter-survival/winter-3.webp",
+      "alt": "Lotus root and pork rib soup served on a metal spoon"
+    },
+    {
+      "src": "/images/posts/wuhan-winter-survival/winter-4.webp",
+      "alt": "Street vendor grilling meat skewers at a Wuhan night market"
+    }
+  ],
   "bodyBlocks": [
     {
       "type": "text",

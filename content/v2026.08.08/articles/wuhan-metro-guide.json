@@ -17,6 +17,24 @@
   ],
   "canonicalURL": "https://realwuhan.com/posts/wuhan-metro-guide.html",
   "website": "https://realwuhan.com",
+  "images": [
+    {
+      "src": "/images/posts/wuhan-metro-guide/地铁-1.webp",
+      "alt": "Interior of a Wuhan Metro train car showing passengers during a commute, capturing the energy and density of daily metro travel in the city"
+    },
+    {
+      "src": "/images/posts/wuhan-metro-guide/地铁-2.webp",
+      "alt": "Wuhan Metro route map with colour-coded lines and major transfer stations highlighted"
+    },
+    {
+      "src": "/images/posts/wuhan-metro-guide/地铁-3.webp",
+      "alt": "Wuhan Metro station exit sign board showing multiple exit options with Chinese and English labels, the kind that confuses newcomers"
+    },
+    {
+      "src": "/images/posts/wuhan-metro-guide/地铁-4.webp",
+      "alt": "Busy Wuhan Metro platform with passengers waiting for an arriving train, modern station design with clear signage"
+    }
+  ],
   "bodyBlocks": [
     {
       "type": "text",

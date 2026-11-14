@@ -18,6 +18,20 @@
   ],
   "canonicalURL": "https://realwuhan.com/posts/walking-yangtze-bridge-night.html",
   "website": "https://realwuhan.com",
+  "images": [
+    {
+      "src": "/images/posts/walking-yangtze-bridge/yangtze-bridge-sunset-hero.webp",
+      "alt": "Wuhan Yangtze River Bridge at sunset, golden light on the steel truss with pedestrians on the walkway"
+    },
+    {
+      "src": "/images/posts/walking-yangtze-bridge/two-rivers-confluence.webp",
+      "alt": "Confluence of the Han River and the Yangtze in Wuhan, two colours of water meeting below the bridge"
+    },
+    {
+      "src": "/images/posts/walking-yangtze-bridge/bridge-night-view.webp",
+      "alt": "Night view from the Wuhan Yangtze Bridge with the steel truss silhouette, city lights and river reflections"
+    }
+  ],
   "bodyBlocks": [
     {
       "type": "text",

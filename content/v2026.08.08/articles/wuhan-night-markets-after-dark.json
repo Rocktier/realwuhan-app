@@ -17,6 +17,20 @@
   ],
   "canonicalURL": "https://realwuhan.com/posts/wuhan-night-markets-after-dark.html",
   "website": "https://realwuhan.com",
+  "images": [
+    {
+      "src": "/images/posts/wuhan-night-markets/night-market-hero.webp",
+      "alt": "Wuhan night market panorama: food stalls, smoke, plastic stools, and crowds of diners"
+    },
+    {
+      "src": "/images/posts/wuhan-night-markets/night-market-young-people.webp",
+      "alt": "Young people dining at Wuhan night market: plastic tables, skewers, beer bottles, laughter"
+    },
+    {
+      "src": "/images/posts/wuhan-night-markets/bbq-skewers-closeup.webp",
+      "alt": "BBQ skewer stall close-up at Wuhan night market: grill full of lamb skewers with cumin and chili"
+    }
+  ],
   "bodyBlocks": [
     {
       "type": "text",

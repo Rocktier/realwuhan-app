@@ -17,6 +17,24 @@
   ],
   "canonicalURL": "https://realwuhan.com/posts/wuhan-foreigner-community.html",
   "website": "https://realwuhan.com",
+  "images": [
+    {
+      "src": "/images/posts/wuhan-foreigner-community/外国人-1.webp",
+      "alt": "A street scene in Wuhan showing a mix of Chinese and foreign pedestrians, capturing the everyday diversity of the city where foreigners live and work"
+    },
+    {
+      "src": "/images/posts/wuhan-foreigner-community/外国人-2.webp",
+      "alt": "University campus in Wuhan showing international students walking between buildings, representing the large student population that forms the backbone of the city's foreign community"
+    },
+    {
+      "src": "/images/posts/wuhan-foreigner-community/外国人-3.webp",
+      "alt": "A local Wuhan restaurant or gathering space where foreigners and locals interact, showing the everyday social mixing that defines the city's international community"
+    },
+    {
+      "src": "/images/posts/wuhan-foreigner-community/外国人-4.webp",
+      "alt": "A wide shot of Wuhan's urban landscape blending old and new architecture, representing the city environment where thousands of foreigners have made their home"
+    }
+  ],
   "bodyBlocks": [
     {
       "type": "text",

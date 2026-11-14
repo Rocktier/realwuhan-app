@@ -18,6 +18,24 @@
   ],
   "canonicalURL": "https://realwuhan.com/posts/wuhan-desserts-and-sweet-things.html",
   "website": "https://realwuhan.com",
+  "images": [
+    {
+      "src": "/images/posts/wuhan-desserts-and-sweet-things/dessert-1.webp",
+      "alt": "A bowl of glutinous rice paste wine in a blue-and-white porcelain bowl on a wooden table, the rice grains visible in a thick milky base with small golden flecks scattered through it"
+    },
+    {
+      "src": "/images/posts/wuhan-desserts-and-sweet-things/dessert-2.webp",
+      "alt": "A bowl of glutinous rice soup topped with goji berries and a mint sprig on an ornate white saucer with a ceramic spoon, staged on a lace cloth"
+    },
+    {
+      "src": "/images/posts/wuhan-desserts-and-sweet-things/dessert-3.webp",
+      "alt": "The interior of a busy Wuhan sweet shop, customers seated at wooden tables eating from green bowls, staff in blue uniforms and red aprons, and a wall mural reading 三镇民生甜食馆 beneath a Yellow Crane Tower illustration"
+    },
+    {
+      "src": "/images/posts/wuhan-desserts-and-sweet-things/dessert-4.webp",
+      "alt": "Clusters of tiny pale yellow osmanthus flowers in bloom along a woody branch, with glossy dark green leaves"
+    }
+  ],
   "bodyBlocks": [
     {
       "type": "text",

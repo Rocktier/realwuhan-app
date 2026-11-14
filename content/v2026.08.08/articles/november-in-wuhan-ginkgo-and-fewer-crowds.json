@@ -19,6 +19,20 @@
   ],
   "canonicalURL": "https://realwuhan.com/posts/november-in-wuhan-ginkgo-and-fewer-crowds.html",
   "website": "https://realwuhan.com",
+  "images": [
+    {
+      "src": "/images/posts/november-in-wuhan-ginkgo-and-fewer-crowds/ginkgo-1.webp",
+      "alt": "An aerial view looking straight down at a road lined with ginkgo, one row of trees bright gold and the row opposite still green, with a few people walking between them"
+    },
+    {
+      "src": "/images/posts/november-in-wuhan-ginkgo-and-fewer-crowds/ginkgo-2.webp",
+      "alt": "Potted chrysanthemums in yellow, magenta, purple and orange covering a riverside terrace, with a wire flower sculpture above them and a cable-stayed bridge behind"
+    },
+    {
+      "src": "/images/posts/november-in-wuhan-ginkgo-and-fewer-crowds/ginkgo-3.webp",
+      "alt": "A lakeside road lined with golden ginkgo trees and a few riders passing under them"
+    }
+  ],
   "bodyBlocks": [
     {
       "type": "text",

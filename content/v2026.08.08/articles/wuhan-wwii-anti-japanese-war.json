@@ -16,6 +16,24 @@
   ],
   "canonicalURL": "https://realwuhan.com/posts/wuhan-wwii-anti-japanese-war.html",
   "website": "https://realwuhan.com",
+  "images": [
+    {
+      "src": "/images/posts/wuhan-wwii/wuhan-wwii-hero.webp",
+      "alt": "Wuhan WWII war memorial commemorating the Battle of Wuhan 1938"
+    },
+    {
+      "src": "/images/posts/wuhan-wwii/wuhan-wwii-battle-map.webp",
+      "alt": "Strategic map of the Battle of Wuhan showing the Yangtze River defense line in 1938"
+    },
+    {
+      "src": "/images/posts/wuhan-wwii/wuhan-wwii-zhongshan-warship.webp",
+      "alt": "The Zhongshan Warship on display at the Wuhan museum, showing bomb damage from the 1938 battle"
+    },
+    {
+      "src": "/images/posts/wuhan-wwii/wuhan-wwii-peace-memorial.webp",
+      "alt": "War memorial at the Zhongshan Warship Museum in Wuhan, commemorating the WWII sacrifice"
+    }
+  ],
   "bodyBlocks": [
     {
       "type": "text",

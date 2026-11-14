@@ -17,6 +17,20 @@
   ],
   "canonicalURL": "https://realwuhan.com/posts/yellow-crane-tower-beyond-the-poem.html",
   "website": "https://realwuhan.com",
+  "images": [
+    {
+      "src": "/images/posts/yellow-crane-tower/yellow-crane-tower-sunset-hero.webp",
+      "alt": "Yellow Crane Tower at sunset in Wuhan, golden light on the pagoda with Yangtze River backdrop"
+    },
+    {
+      "src": "/images/posts/yellow-crane-tower/tower-architecture-detail.webp",
+      "alt": "Yellow Crane Tower architecture detail: flying eaves, yellow glazed tiles, and roof guardian beasts"
+    },
+    {
+      "src": "/images/posts/yellow-crane-tower/view-from-tower.webp",
+      "alt": "View from the top of Yellow Crane Tower overlooking Wuhan Yangtze River Bridge and the city"
+    }
+  ],
   "bodyBlocks": [
     {
       "type": "text",

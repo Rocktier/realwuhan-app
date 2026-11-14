@@ -17,6 +17,28 @@
   ],
   "canonicalURL": "https://realwuhan.com/posts/wuhan-flowers-calendar.html",
   "website": "https://realwuhan.com",
+  "images": [
+    {
+      "src": "/images/posts/wuhan-flowers-calendar/花历-1.webp",
+      "alt": "Seasonal flowers in Wuhan, showing blooming trees and garden scenes across the year"
+    },
+    {
+      "src": "/images/posts/wuhan-flowers-calendar/花历-4.webp",
+      "alt": "Pink plum blossoms blooming in winter at East Lake against a grey sky"
+    },
+    {
+      "src": "/images/posts/wuhan-flowers-calendar/花历-5.webp",
+      "alt": "Pink cherry blossoms forming a canopy over a path at East Lake"
+    },
+    {
+      "src": "/images/posts/wuhan-flowers-calendar/花历-2.webp",
+      "alt": "Pink lotus flowers blooming in an East Lake pond with green lily pads on the water"
+    },
+    {
+      "src": "/images/posts/wuhan-flowers-calendar/花历-3.webp",
+      "alt": "An osmanthus branch with small golden yellow flowers"
+    }
+  ],
   "bodyBlocks": [
     {
       "type": "text",

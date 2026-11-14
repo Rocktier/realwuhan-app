@@ -17,6 +17,16 @@
   ],
   "canonicalURL": "https://realwuhan.com/posts/wuchang-history-1800-years.html",
   "website": "https://realwuhan.com",
+  "images": [
+    {
+      "src": "/images/posts/wuchang-history/wuchang-history-hero.webp",
+      "alt": "Wuchang overlooking the Yangtze in Wuhan, seen from the southern side of the river"
+    },
+    {
+      "src": "/images/posts/wuchang-history/wuchang-uprising-memorial.webp",
+      "alt": "Wuchang Uprising Memorial inside the old Red Mansion in Wuhan"
+    }
+  ],
   "bodyBlocks": [
     {
       "type": "text",

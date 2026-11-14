@@ -127,6 +127,10 @@ struct ArticleDetailView: View {
                     .textSelection(.enabled)
             }
 
+            if let images = article.images, !images.isEmpty {
+                articleImageStrip(images)
+            }
+
             if let url = ContentClient.shared.canonicalURL(for: article) {
                 Button {
                     openURL(url)
@@ -149,6 +153,36 @@ struct ArticleDetailView: View {
         guard !blocks.isEmpty else { return nil }
         let combined = blocks.compactMap { $0.value }.joined(separator: "\n\n")
         return combined.isEmpty ? nil : combined
+    }
+
+    /// Website photography, bundled for offline reading. Horizontal strip of
+    /// the article's images with alt-text captions.
+    private func articleImageStrip(_ images: [ArticleImage]) -> some View {
+        VStack(alignment: .leading, spacing: DesignSystem.Space.sm) {
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: DesignSystem.Space.sm) {
+                    ForEach(Array(images.enumerated()), id: \.offset) { _, image in
+                        VStack(alignment: .leading, spacing: DesignSystem.Space.xs) {
+                            AsyncImage(url: URL(string: "https://realwuhan.com" + image.src)) { phase in
+                                switch phase {
+                                case .success(let image):
+                                    image.resizable().scaledToFill()
+                                default:
+                                    Rectangle().fill(DesignSystem.card)
+                                }
+                            }
+                            .frame(width: 220, height: 150)
+                            .clipShape(RoundedRectangle(cornerRadius: DesignSystem.Radius.sm, style: .continuous))
+                            Text(image.alt)
+                                .font(DesignSystem.Typeface.caption2)
+                                .foregroundStyle(DesignSystem.textTertiary)
+                                .lineLimit(2)
+                                .frame(width: 220, alignment: .leading)
+                        }
+                    }
+                }
+            }
+        }
     }
 
     // MARK: - States

@@ -18,6 +18,20 @@
   ],
   "canonicalURL": "https://realwuhan.com/posts/wuhan-parks-green-spaces.html",
   "website": "https://realwuhan.com",
+  "images": [
+    {
+      "src": "/images/posts/wuhan-parks/wuhan-parks-hero.webp",
+      "alt": "Aerial view of Wuhan's green parks and tree-lined streets with the Yangtze River in the background"
+    },
+    {
+      "src": "/images/posts/wuhan-parks/hankou-riverfront-morning.webp",
+      "alt": "Hankou Riverfront park along the Yangtze at sunrise with locals exercising and walking on the promenade"
+    },
+    {
+      "src": "/images/posts/wuhan-parks/jiefang-park-plaza.webp",
+      "alt": "People dancing and exercising in a plaza at Jiefang Park in Hankou, Wuhan, surrounded by trees and benches"
+    }
+  ],
   "bodyBlocks": [
     {
       "type": "text",

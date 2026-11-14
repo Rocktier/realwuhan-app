@@ -18,6 +18,24 @@
   ],
   "canonicalURL": "https://realwuhan.com/posts/hubei-provincial-museum-ancient-bells.html",
   "website": "https://realwuhan.com",
+  "images": [
+    {
+      "src": "/images/posts/hubei-museum/museum-exterior-hero.webp",
+      "alt": "Hubei Provincial Museum exterior in Wuhan, grand Chu-style architecture with overhanging eaves"
+    },
+    {
+      "src": "/images/posts/hubei-museum/bianzhong-bells.webp",
+      "alt": "Bianzhong of Marquis Yi of Zeng: 65 bronze bells on a lacquered wooden frame"
+    },
+    {
+      "src": "/images/posts/hubei-museum/goujian-sword.webp",
+      "alt": "Sword of Goujian, King of Yue: untarnished bronze blade with diamond patterns"
+    },
+    {
+      "src": "/images/posts/hubei-museum/chu-culture-gallery.webp",
+      "alt": "Chu Culture gallery inside Hubei Provincial Museum: lacquerware, bronze vessels, and wooden figurines on display"
+    }
+  ],
   "bodyBlocks": [
     {
       "type": "text",

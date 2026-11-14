@@ -17,6 +17,24 @@
   ],
   "canonicalURL": "https://realwuhan.com/posts/wuhan-drinking-culture-baijiu.html",
   "website": "https://realwuhan.com",
+  "images": [
+    {
+      "src": "/images/posts/wuhan-drinking-culture-baijiu/wuhan-drinking-culture-hero.webp",
+      "alt": "A crowded Wuhan restaurant table with baijiu bottles, small glasses, and people mid-toast, hands raised, faces animated"
+    },
+    {
+      "src": "/images/posts/wuhan-drinking-culture-baijiu/wuhan-drink-toast-seating.webp",
+      "alt": "Diagram or photo showing round table seating arrangement for a formal Wuhan dinner, host facing door, guest of honor to the right"
+    },
+    {
+      "src": "/images/posts/wuhan-drinking-culture-baijiu/wuhan-drink-glass-levels.webp",
+      "alt": "Three small baijiu glasses showing different fill levels (full, three-sip, and a small sip) arranged on a table"
+    },
+    {
+      "src": "/images/posts/wuhan-drinking-culture-baijiu/wuhan-late-night-recovery.webp",
+      "alt": "A late-night Wuhan street food stall serving congee and recovery food to the post-dinner crowd, steam rising in the cold night air"
+    }
+  ],
   "bodyBlocks": [
     {
       "type": "text",

@@ -16,6 +16,24 @@
   ],
   "canonicalURL": "https://realwuhan.com/posts/wuhan-elevated-highways.html",
   "website": "https://realwuhan.com",
+  "images": [
+    {
+      "src": "/images/posts/wuhan-elevated-highways/wuhan-elevated-hero.webp",
+      "alt": "Wuhan elevated highway interchange at dusk, showing multiple levels of curving concrete ramps with car lights turning on in golden light"
+    },
+    {
+      "src": "/images/posts/wuhan-elevated-highways/wuhan-elevated-map.webp",
+      "alt": "Map of Wuhan's elevated highway network showing the inner ring, middle ring, outer ring and major radial expressways crossing the Yangtze and Han rivers"
+    },
+    {
+      "src": "/images/posts/wuhan-elevated-highways/wuhan-elevated-wangjiadun.webp",
+      "alt": "Wangjiadun Interchange in Wuhan, a multi level elevated highway interchange with curved concrete ramps spiraling around each other"
+    },
+    {
+      "src": "/images/posts/wuhan-elevated-highways/wuhan-elevated-driving-view.webp",
+      "alt": "Driving view from a Wuhan elevated highway showing the road stretching ahead toward the city skyline, taken from driver's perspective above ground level"
+    }
+  ],
   "bodyBlocks": [
     {
       "type": "text",

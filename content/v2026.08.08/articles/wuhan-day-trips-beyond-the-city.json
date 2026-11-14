@@ -17,6 +17,20 @@
   ],
   "canonicalURL": "https://realwuhan.com/posts/wuhan-day-trips-beyond-the-city.html",
   "website": "https://realwuhan.com",
+  "images": [
+    {
+      "src": "/images/posts/wuhan-day-trips/wuhan-day-trips-hero.webp",
+      "alt": "Autumn landscape near Mulan Mountain in Huangpi, north of Wuhan, with golden rice fields and distant hills"
+    },
+    {
+      "src": "/images/posts/wuhan-day-trips/mulan-mountain-taoist-temple.webp",
+      "alt": "Taoist temple halls built against the rock face near the summit of Mulan Mountain in Huangpi"
+    },
+    {
+      "src": "/images/posts/wuhan-day-trips/longquan-ming-tombs-statues.webp",
+      "alt": "Weathered Ming dynasty stone spirit-way statues of horses and officials at the Longquan Mountain tombs near Wuhan"
+    }
+  ],
   "bodyBlocks": [
     {
       "type": "text",

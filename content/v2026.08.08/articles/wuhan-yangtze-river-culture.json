@@ -18,6 +18,20 @@
   ],
   "canonicalURL": "https://realwuhan.com/posts/wuhan-yangtze-river-culture.html",
   "website": "https://realwuhan.com",
+  "images": [
+    {
+      "src": "/images/posts/wuhan-yangtze-culture/wuhan-yangtze-culture-hero.webp",
+      "alt": "The sun setting behind the pavilions of the Wuhan Yangtze River Bridge, with the steel truss and river below"
+    },
+    {
+      "src": "/images/posts/wuhan-yangtze-culture/wuhan-yangtze-culture-tower-view.webp",
+      "alt": "Aerial view of the Yellow Crane Tower and the Wuhan skyline, with the Yangtze River and a bridge in the distance"
+    },
+    {
+      "src": "/images/posts/wuhan-yangtze-culture/wuhan-yangtze-culture-night-lights.webp",
+      "alt": "A lit river cruise boat on the Yangtze at night, with a cable-stayed bridge and city lights behind it"
+    }
+  ],
   "bodyBlocks": [
     {
       "type": "text",

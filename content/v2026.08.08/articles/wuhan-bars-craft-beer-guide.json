@@ -17,6 +17,24 @@
   ],
   "canonicalURL": "https://realwuhan.com/posts/wuhan-bars-craft-beer-guide.html",
   "website": "https://realwuhan.com",
+  "images": [
+    {
+      "src": "/images/posts/wuhan-bars/wuhan-bars-hero.webp",
+      "alt": "Wuhan nightlife scene with neon lights and crowds on a bar street after dark"
+    },
+    {
+      "src": "/images/posts/wuhan-bars/lihuangpi-road-bar-street.webp",
+      "alt": "Bars and cafes in renovated 1920s buildings along Lihuangpi Road in Hankou, Wuhan, with warm outdoor lighting"
+    },
+    {
+      "src": "/images/posts/wuhan-bars/tanhualin-bar-street.webp",
+      "alt": "Small bars and cafes along narrow Tanhualin street in Wuchang, Wuhan, with young people drinking beer outside"
+    },
+    {
+      "src": "/images/posts/wuhan-bars/craft-beer-bar-taps.webp",
+      "alt": "Craft beer bar interior with multiple tap handles and a chalkboard menu in Wuhan"
+    }
+  ],
   "bodyBlocks": [
     {
       "type": "text",

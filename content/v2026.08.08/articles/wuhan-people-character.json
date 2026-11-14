@@ -16,6 +16,28 @@
   ],
   "canonicalURL": "https://realwuhan.com/posts/wuhan-people-character.html",
   "website": "https://realwuhan.com",
+  "images": [
+    {
+      "src": "/images/posts/wuhan-people-character/wuhan-people-character-hero.webp",
+      "alt": "Busy Wuhan street scene with people crossing, vendors shouting orders, and the famous Wuhan hot dry noodle breakfast stall in the foreground"
+    },
+    {
+      "src": "/images/posts/wuhan-people-character/wuhan-breakfast-shout.webp",
+      "alt": "A breakfast vendor energetically calling out orders at a busy Wuhan morning food stall, steam rising from hot dry noodle pots, customers leaning in to shout their orders back"
+    },
+    {
+      "src": "/images/posts/wuhan-people-character/wuhan-guaizi-friendship.webp",
+      "alt": "Two older men sitting at a small Wuhan street table with beer bottles, one gesturing emphatically mid-argument, both laughing despite the animated conversation"
+    },
+    {
+      "src": "/images/posts/wuhan-people-character/wuhan-stranger-help.webp",
+      "alt": "A Wuhan local quietly picking up a dropped bag and handing it back to a confused-looking foreign traveler on a busy sidewalk, already walking away before thanks can be offered"
+    },
+    {
+      "src": "/images/posts/wuhan-people-character/wuhan-night-together.webp",
+      "alt": "A group of friends gathered around a late-night Wuhan food table, faces lit by warm yellow light, raising beer cans in a toast, laughing with mouths wide open"
+    }
+  ],
   "bodyBlocks": [
     {
       "type": "text",

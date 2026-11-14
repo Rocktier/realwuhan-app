@@ -17,6 +17,24 @@
   ],
   "canonicalURL": "https://realwuhan.com/posts/wuhan-marriage-market.html",
   "website": "https://realwuhan.com",
+  "images": [
+    {
+      "src": "/images/posts/wuhan-marriage-market/相亲-1.webp",
+      "alt": "Wide shot of Wuhan People's Park marriage market with A4 resumes pinned to trees and spread on benches"
+    },
+    {
+      "src": "/images/posts/wuhan-marriage-market/相亲-2.webp",
+      "alt": "Parent wearing reading glasses studying a laminated A4 resume at the marriage market"
+    },
+    {
+      "src": "/images/posts/wuhan-marriage-market/相亲-3.webp",
+      "alt": "Close-up of multiple A4 resumes posted on a board showing columns for age, salary, and property status"
+    },
+    {
+      "src": "/images/posts/wuhan-marriage-market/相亲-4.webp",
+      "alt": "Elderly mother sitting on a small folding stool taking notes beside a row of posted CVs"
+    }
+  ],
   "bodyBlocks": [
     {
       "type": "text",

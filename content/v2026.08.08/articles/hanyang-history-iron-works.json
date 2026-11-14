@@ -17,6 +17,24 @@
   ],
   "canonicalURL": "https://realwuhan.com/posts/hanyang-history-iron-works.html",
   "website": "https://realwuhan.com",
+  "images": [
+    {
+      "src": "/images/posts/hanyang-history/hanyang-iron-works-hero.webp",
+      "alt": "Hanyang Iron Works heritage site in Wuhan: red brick factory buildings and chimneys where China's first steel was forged"
+    },
+    {
+      "src": "/images/posts/hanyang-history/zhang-zhidong-statue.webp",
+      "alt": "Statue of Zhang Zhidong in Hanyang, Wuhan: the Qing Dynasty official who founded China's first modern steel mill"
+    },
+    {
+      "src": "/images/posts/hanyang-history/hanyang-iron-works-machinery.webp",
+      "alt": "Rusted machinery inside the Hanyang Iron Works in Wuhan: industrial relics from China's first modern steel mill"
+    },
+    {
+      "src": "/images/posts/hanyang-history/hanyang-heritage-park.webp",
+      "alt": "Hanyang Iron Works Heritage Park in modern Wuhan: the industrial past meets quiet residential life"
+    }
+  ],
   "bodyBlocks": [
     {
       "type": "text",

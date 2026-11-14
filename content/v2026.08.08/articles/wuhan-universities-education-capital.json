@@ -16,6 +16,20 @@
   ],
   "canonicalURL": "https://realwuhan.com/posts/wuhan-universities-education-capital.html",
   "website": "https://realwuhan.com",
+  "images": [
+    {
+      "src": "/images/posts/wuhan-universities/wuhan-universities-hero.webp",
+      "alt": "Aerial view of Wuhan University's green-roofed campus on Luojia Hill with East Lake in the distance"
+    },
+    {
+      "src": "/images/posts/wuhan-universities/wuhan-universities-hust.webp",
+      "alt": "Aerial view of Huazhong University of Science and Technology campus in autumn with the main building and Mao Zedong statue"
+    },
+    {
+      "src": "/images/posts/wuhan-universities/wuhan-universities-street-food.webp",
+      "alt": "Crowded night market street in Wuhan with lit food stalls and pedestrians"
+    }
+  ],
   "bodyBlocks": [
     {
       "type": "text",

@@ -17,6 +17,24 @@
   ],
   "canonicalURL": "https://realwuhan.com/posts/wuhan-wet-markets-alive.html",
   "website": "https://realwuhan.com",
+  "images": [
+    {
+      "src": "/images/posts/wuhan-wet-markets/wuhan-wet-markets-hero.webp",
+      "alt": "A busy Wuhan wet market aisle with vegetable stalls piled high with greens, vendors arranging produce, and shoppers carrying woven bags"
+    },
+    {
+      "src": "/images/posts/wuhan-wet-markets/wuhan-market-morning.webp",
+      "alt": "Early morning at a Wuhan wet market, sunlight slanting across vegetable stalls, a vendor weighing produce on a scale for a customer"
+    },
+    {
+      "src": "/images/posts/wuhan-wet-markets/wuhan-market-fish-stall.webp",
+      "alt": "A fish stall at a Wuhan wet market with live carp and shrimp in aerated tanks, a vendor netting a fish while a customer points"
+    },
+    {
+      "src": "/images/posts/wuhan-wet-markets/wuhan-market-evening.webp",
+      "alt": "A Wuhan wet market winding down in the evening, vendors chatting with each other, discounted vegetables piled on the last stall"
+    }
+  ],
   "bodyBlocks": [
     {
       "type": "text",

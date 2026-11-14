@@ -16,6 +16,24 @@
   ],
   "canonicalURL": "https://realwuhan.com/posts/wuhan-1911-wuchang-uprising.html",
   "website": "https://realwuhan.com",
+  "images": [
+    {
+      "src": "/images/posts/wuhan-1911-uprising/wuhan-1911-hero.webp",
+      "alt": "The Red House memorial hall in Wuchang, where the Republic was declared on October 11, 1911"
+    },
+    {
+      "src": "/images/posts/wuhan-1911-uprising/wuhan-1911-engineering-battalion.webp",
+      "alt": "Site of the engineering battalion in Wuchang where the first shot of the uprising was fired"
+    },
+    {
+      "src": "/images/posts/wuhan-1911-uprising/wuhan-1911-red-house-interior.webp",
+      "alt": "Interior of the Red House memorial hall, showing historical photographs and documents"
+    },
+    {
+      "src": "/images/posts/wuhan-1911-uprising/wuhan-1911-shouyi-park.webp",
+      "alt": "Shouyi Area in Wuchang around the 1911 revolutionary monuments"
+    }
+  ],
   "bodyBlocks": [
     {
       "type": "text",

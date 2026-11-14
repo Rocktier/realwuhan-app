@@ -18,6 +18,24 @@
   ],
   "canonicalURL": "https://realwuhan.com/posts/wuhan-photography-location-guide.html",
   "website": "https://realwuhan.com",
+  "images": [
+    {
+      "src": "/images/posts/wuhan-photography/wuhan-photography-hero.webp",
+      "alt": "Wuhan skyline at sunset with Yangtze Bridge silhouette and city lights from a photographer's vantage point"
+    },
+    {
+      "src": "/images/posts/wuhan-photography/yangtze-bridge-golden-hour.webp",
+      "alt": "View west from Wuhan Yangtze River Bridge at sunset showing bridge railing, Yangtze River, and Hankou skyline silhouette"
+    },
+    {
+      "src": "/images/posts/wuhan-photography/hankou-lifang-old-alley.webp",
+      "alt": "Old red-brick lifang alleyway in Hankou, Wuhan with laundry lines and morning side light"
+    },
+    {
+      "src": "/images/posts/wuhan-photography/hankou-bund-blue-hour.webp",
+      "alt": "Hankou Bund blue hour with Jianghan Customs House lit up against deep blue sky and ferry light trails on the Yangtze"
+    }
+  ],
   "bodyBlocks": [
     {
       "type": "text",

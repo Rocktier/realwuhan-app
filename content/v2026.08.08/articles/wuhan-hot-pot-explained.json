@@ -18,6 +18,16 @@
   ],
   "canonicalURL": "https://realwuhan.com/posts/wuhan-hot-pot-explained.html",
   "website": "https://realwuhan.com",
+  "images": [
+    {
+      "src": "/images/posts/wuhan-hot-pot-explained/hotpot-1.webp",
+      "alt": "A divided hot pot seen from above, with a clear broth on one side and an orange-red chilli oil broth on the other, separated by a metal chimney-style divider with a mesh skimmer resting across it"
+    },
+    {
+      "src": "/images/posts/wuhan-hot-pot-explained/hotpot-2.webp",
+      "alt": "A street stall laid out with rows of bamboo skewers holding grilled meat and vegetables, with customers selecting skewers at the counter and a vendor in an apron behind it"
+    }
+  ],
   "bodyBlocks": [
     {
       "type": "text",

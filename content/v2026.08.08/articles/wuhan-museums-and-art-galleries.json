@@ -18,6 +18,28 @@
   ],
   "canonicalURL": "https://realwuhan.com/posts/wuhan-museums-and-art-galleries.html",
   "website": "https://realwuhan.com",
+  "images": [
+    {
+      "src": "/images/posts/wuhan-museums-and-art-galleries/museum-1.webp",
+      "alt": "The white stone facade of the Wuhan Art Museum, with its Chinese and English name beside a round porthole window and maple leaves over the roofline"
+    },
+    {
+      "src": "/images/posts/wuhan-museums-and-art-galleries/museum-2.webp",
+      "alt": "The angular white exterior of the He Art Museum in Wuhan, with its name on the facade above a wide flight of steps"
+    },
+    {
+      "src": "/images/posts/wuhan-museums-and-art-galleries/museum-3.webp",
+      "alt": "Three stacked views of the Wuhan Art Museum's Qintai building: a sweeping white ribbed roof, the carved museum sign, and a circular sunken courtyard"
+    },
+    {
+      "src": "/images/posts/wuhan-museums-and-art-galleries/museum-4.webp",
+      "alt": "A weathered steel wall at the Museum of Zhang Zhidong in Wuhan, with the museum name in gold Chinese and English letters"
+    },
+    {
+      "src": "/images/posts/wuhan-museums-and-art-galleries/museum-5.webp",
+      "alt": "The entrance to the Wuhan Museum in Hankou, its name on a stone pillar and in gold characters on the building behind a retractable gate"
+    }
+  ],
   "bodyBlocks": [
     {
       "type": "text",

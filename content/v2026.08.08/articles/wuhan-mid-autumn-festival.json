@@ -17,6 +17,24 @@
   ],
   "canonicalURL": "https://realwuhan.com/posts/wuhan-mid-autumn-festival.html",
   "website": "https://realwuhan.com",
+  "images": [
+    {
+      "src": "/images/posts/wuhan-mid-autumn-festival/中秋-1.webp",
+      "alt": "Mid-Autumn Festival atmosphere in Wuhan with colorful mooncake boxes stacked at a market or shop, representing the gift-giving culture that defines the holiday"
+    },
+    {
+      "src": "/images/posts/wuhan-mid-autumn-festival/中秋-2.webp",
+      "alt": "A Wuhan bakery or street food stall showing freshly made mooncakes with flaky pastry crust, depicting the traditional local-style mooncake that Wuhan residents prefer"
+    },
+    {
+      "src": "/images/posts/wuhan-mid-autumn-festival/中秋-3.webp",
+      "alt": "Yangtze River at night with families gathered on the riverside promenade during Mid-Autumn Festival, the city lights and moon reflecting on the water"
+    },
+    {
+      "src": "/images/posts/wuhan-mid-autumn-festival/中秋-4.webp",
+      "alt": "A family dinner table during Mid-Autumn Festival with seasonal dishes and mooncakes, warm lighting suggesting the togetherness that defines the celebration"
+    }
+  ],
   "bodyBlocks": [
     {
       "type": "text",

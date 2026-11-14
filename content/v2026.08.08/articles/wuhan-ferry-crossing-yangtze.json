@@ -17,6 +17,24 @@
   ],
   "canonicalURL": "https://realwuhan.com/posts/wuhan-ferry-crossing-yangtze.html",
   "website": "https://realwuhan.com",
+  "images": [
+    {
+      "src": "/images/posts/wuhan-ferry/wuhan-ferry-hero.webp",
+      "alt": "Wuhan ferry boat crossing the Yangtze River with city skyline visible on both banks at sunset"
+    },
+    {
+      "src": "/images/posts/wuhan-ferry/wuhan-ferry-cabin.webp",
+      "alt": "Inside a Wuhan Yangtze ferry cabin with plastic flip-up seats and passengers including elderly shoppers and motorcycle riders"
+    },
+    {
+      "src": "/images/posts/wuhan-ferry/wuhan-ferry-view.webp",
+      "alt": "View from the Wuhan ferry boat showing the Yangtze River waterfront and city buildings from water level"
+    },
+    {
+      "src": "/images/posts/wuhan-ferry/wuhan-ferry-dock.webp",
+      "alt": "Wuhan ferry port dock entrance with metal ramp and old ticket booth showing the no-frills boarding area"
+    }
+  ],
   "bodyBlocks": [
     {
       "type": "text",

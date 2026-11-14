@@ -47,6 +47,7 @@ for (const file of files) {
   const modDate = frontmatter.modDatetime ? new Date(frontmatter.modDatetime).toISOString() : pubDate;
   const summary = frontmatter.description?.trim() ?? compactText(body, 180);
 
+  const images = extractImages(body);
   const cleanBody = stripHtmlAndFences(body)
     .split("\n")
     .map((line) => line.trimEnd())
@@ -66,6 +67,7 @@ for (const file of files) {
     cityIds: ["wuhan"],
     canonicalURL,
     website: "https://realwuhan.com",
+    images,
     bodyBlocks: [{ type: "text", value: cleanBody }],
   };
 
@@ -83,6 +85,7 @@ for (const file of files) {
     cityIds: ["wuhan"],
     canonicalURL,
     website: "https://realwuhan.com",
+    images: article.images,
     bodyBlocks: article.bodyBlocks,
   });
 }
@@ -258,6 +261,24 @@ function parseFrontmatterValue(raw: string): string | string[] | boolean | undef
     }
   }
   return raw;
+}
+
+
+/// Keep the website's real photography: first ≤6 images per post, with alt text.
+function extractImages(body: string): { src: string; alt: string }[] {
+  const images: { src: string; alt: string }[] = [];
+  const tagRe = /<img\b[^>]*>/gi;
+  for (const tag of body.match(tagRe) ?? []) {
+    const src = tag.match(/src="([^"]+)"/)?.[1];
+    const alt = tag.match(/alt="([^"]*)"/)?.[1] ?? "";
+    if (src && src.startsWith("/images/")) images.push({ src, alt });
+    if (images.length >= 6) break;
+  }
+  for (const m of body.matchAll(/!\[([^\]]*)\]\((\/images\/[^)\s]+)\)/g)) {
+    if (images.length >= 6) break;
+    if (!images.some((i) => i.src === m[2])) images.push({ src: m[2], alt: m[1] });
+  }
+  return images;
 }
 
 function stripHtmlAndFences(markdown: string): string {

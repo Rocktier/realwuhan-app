@@ -18,6 +18,24 @@
   ],
   "canonicalURL": "https://realwuhan.com/posts/wuhan-healthcare-foreigner-guide.html",
   "website": "https://realwuhan.com",
+  "images": [
+    {
+      "src": "/images/posts/wuhan-healthcare-foreigner-guide/医疗-1.webp",
+      "alt": "Interior of a busy Wuhan hospital waiting area with patients and medical staff"
+    },
+    {
+      "src": "/images/posts/wuhan-healthcare-foreigner-guide/医疗-2.webp",
+      "alt": "Hospital registration area in Wuhan with queue machines and digital kiosks where patients begin the visit"
+    },
+    {
+      "src": "/images/posts/wuhan-healthcare-foreigner-guide/医疗-3.webp",
+      "alt": "A 24-hour pharmacy in Wuhan with a consultation counter where a pharmacist speaks to a customer"
+    },
+    {
+      "src": "/images/posts/wuhan-healthcare-foreigner-guide/医疗-4.webp",
+      "alt": "The emergency entrance of a Wuhan hospital at night, lit and active with patients and staff"
+    }
+  ],
   "bodyBlocks": [
     {
       "type": "text",

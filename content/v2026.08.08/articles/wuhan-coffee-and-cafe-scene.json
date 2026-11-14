@@ -18,6 +18,20 @@
   ],
   "canonicalURL": "https://realwuhan.com/posts/wuhan-coffee-and-cafe-scene.html",
   "website": "https://realwuhan.com",
+  "images": [
+    {
+      "src": "/images/posts/wuhan-coffee-and-cafe-scene/coffee-1.webp",
+      "alt": "A chain coffee storefront on a city street, with a lit logo and signage on a dark facade"
+    },
+    {
+      "src": "/images/posts/wuhan-coffee-and-cafe-scene/coffee-3.webp",
+      "alt": "Inside an independent cafe, a cup of coffee sits on a dark wooden table in front of a bench, with framed art and shelves in the background"
+    },
+    {
+      "src": "/images/posts/wuhan-coffee-and-cafe-scene/coffee-2.webp",
+      "alt": "A backlit coffee menu board above a service counter in a cafe"
+    }
+  ],
   "bodyBlocks": [
     {
       "type": "text",

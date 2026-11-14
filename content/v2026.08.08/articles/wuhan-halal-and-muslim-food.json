@@ -18,6 +18,24 @@
   ],
   "canonicalURL": "https://realwuhan.com/posts/wuhan-halal-and-muslim-food.html",
   "website": "https://realwuhan.com",
+  "images": [
+    {
+      "src": "/images/posts/wuhan-halal-and-muslim-food/halal-1.webp",
+      "alt": "A Lanzhou beef noodle shopfront with a yellow signboard, red lettering, and a green 清真 halal mark with the Arabic halal symbol, flanked by congratulatory flower baskets and a red carpet"
+    },
+    {
+      "src": "/images/posts/wuhan-halal-and-muslim-food/halal-2.webp",
+      "alt": "A close-up of a yellow signboard reading 兰州牛肉面 in large red characters with a green 清真 mark and the Arabic halal symbol in a circle, above a menu of stir-fried dishes, cold noodles and rice"
+    },
+    {
+      "src": "/images/posts/wuhan-halal-and-muslim-food/halal-3.webp",
+      "alt": "A backlit menu board in a halal restaurant listing beef noodle dishes from 20 to 38 yuan, northwest hand-grab lamb, lamb skewers, cold side dishes, and a drinks section including beer and baijiu"
+    },
+    {
+      "src": "/images/posts/wuhan-halal-and-muslim-food/halal-4.webp",
+      "alt": "A cook in a white cap and apron stretching a long piece of dough by hand over a floured steel counter in an open restaurant kitchen, with extraction hoods and stacked bowls behind him"
+    }
+  ],
   "bodyBlocks": [
     {
       "type": "text",

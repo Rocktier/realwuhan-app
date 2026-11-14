@@ -16,6 +16,24 @@
   ],
   "canonicalURL": "https://realwuhan.com/posts/chu-culture-wuhan-ancient-roots.html",
   "website": "https://realwuhan.com",
+  "images": [
+    {
+      "src": "/images/posts/chu-culture/chu-culture-hero.webp",
+      "alt": "Chu culture artifacts with red and black lacquerware, ancient bronze vessels from the State of Chu"
+    },
+    {
+      "src": "/images/posts/chu-culture/chu-culture-territory.webp",
+      "alt": "Ancient site or museum display showing the territory of the State of Chu during the Eastern Zhou period"
+    },
+    {
+      "src": "/images/posts/chu-culture/chu-culture-modern-life.webp",
+      "alt": "Modern Wuhan life reflecting ancient Chu culture heritage, people in daily activities along the Yangtze"
+    },
+    {
+      "src": "/images/posts/chu-culture/chu-culture-qu-yuan.webp",
+      "alt": "Qu Yuan memorial site in Wuhan, commemorating the Chu poet whose drowning inspired the Dragon Boat Festival"
+    }
+  ],
   "bodyBlocks": [
     {
       "type": "text",

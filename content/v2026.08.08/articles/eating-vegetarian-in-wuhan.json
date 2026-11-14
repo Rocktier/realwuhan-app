@@ -18,6 +18,20 @@
   ],
   "canonicalURL": "https://realwuhan.com/posts/eating-vegetarian-in-wuhan.html",
   "website": "https://realwuhan.com",
+  "images": [
+    {
+      "src": "/images/posts/eating-vegetarian-in-wuhan/vegetarian-1.webp",
+      "alt": "Fried tofu pieces and bok choy in a dark sauce served in a scalloped bowl, the colour of the sauce the only thing on the table that cannot be identified by eye"
+    },
+    {
+      "src": "/images/posts/eating-vegetarian-in-wuhan/vegetarian-2.webp",
+      "alt": "A black plate laid out with whole spring onions, garlic bulbs, a full head of garlic and ginger roots, with celery and leafy greens in a basket behind"
+    },
+    {
+      "src": "/images/posts/eating-vegetarian-in-wuhan/vegetarian-3.webp",
+      "alt": "A busy self-service restaurant with several groups eating rice and shared vegetable dishes at long tables, and a serving counter with staff along the back"
+    }
+  ],
   "bodyBlocks": [
     {
       "type": "text",

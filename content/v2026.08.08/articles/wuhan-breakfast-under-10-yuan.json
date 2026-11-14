@@ -18,6 +18,24 @@
   ],
   "canonicalURL": "https://realwuhan.com/posts/wuhan-breakfast-under-10-yuan.html",
   "website": "https://realwuhan.com",
+  "images": [
+    {
+      "src": "/images/posts/wuhan-breakfast-under-10-yuan/breakfast-1.webp",
+      "alt": "Narrow Wuhan street lined with breakfast stalls where customers eat at low plastic stools beside parked scooters"
+    },
+    {
+      "src": "/images/posts/wuhan-breakfast-under-10-yuan/breakfast-2.webp",
+      "alt": "Six-photo collage of Wuhan breakfast dishes including doupi, egg drop soup, hot dry noodles and steamed dumplings"
+    },
+    {
+      "src": "/images/posts/wuhan-breakfast-under-10-yuan/breakfast-3.webp",
+      "alt": "Bowl of sesame-coated hot dry noodles lifted with chopsticks beside a paper cup of egg drop soup and two fried mianwo in a bamboo basket"
+    },
+    {
+      "src": "/images/posts/wuhan-breakfast-under-10-yuan/breakfast-4.webp",
+      "alt": "Customers eating at low vinyl-covered plastic stools along a Wuhan sidewalk beside parked bicycles and scooters"
+    }
+  ],
   "bodyBlocks": [
     {
       "type": "text",

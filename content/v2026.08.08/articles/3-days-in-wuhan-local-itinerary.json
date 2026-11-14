@@ -16,6 +16,28 @@
   ],
   "canonicalURL": "https://realwuhan.com/posts/3-days-in-wuhan-local-itinerary.html",
   "website": "https://realwuhan.com",
+  "images": [
+    {
+      "src": "/images/posts/3-days-in-wuhan/wuhan-skyline-hero.webp",
+      "alt": "Wuhan skyline at dusk showing the Yangtze River, three towns, and city lights"
+    },
+    {
+      "src": "/images/posts/3-days-in-wuhan/hankou-riverside-morning.webp",
+      "alt": "Hankou Riverfront morning walk along the Yangtze with locals exercising"
+    },
+    {
+      "src": "/images/posts/3-days-in-wuhan/itinerary-map.webp",
+      "alt": "3-day Wuhan itinerary map showing Day 1 Hankou, Day 2 Wuchang, Day 3 East Lake routes"
+    },
+    {
+      "src": "/images/posts/3-days-in-wuhan/hubei-museum-chime-bells.webp",
+      "alt": "Chime Bells of Marquis Yi of Zeng at Hubei Provincial Museum, 2400-year-old bronze bells"
+    },
+    {
+      "src": "/images/posts/3-days-in-wuhan/east-lake-teahouse.webp",
+      "alt": "Teahouse by East Lake in Wuhan with bamboo chairs, jasmine tea, and lake view"
+    }
+  ],
   "bodyBlocks": [
     {
       "type": "text",

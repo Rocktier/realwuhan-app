@@ -17,6 +17,24 @@
   ],
   "canonicalURL": "https://realwuhan.com/posts/wuhan-mahjong.html",
   "website": "https://realwuhan.com",
+  "images": [
+    {
+      "src": "/images/posts/wuhan-mahjong/麻将-1.webp",
+      "alt": "Close-up of Wuhan mahjong tiles spread on a green felt table surface with score chips scattered around"
+    },
+    {
+      "src": "/images/posts/wuhan-mahjong/麻将-3.webp",
+      "alt": "Wuhan living-room parlour with four players seated around a square mahjong table, tea cups and a water bottle visible"
+    },
+    {
+      "src": "/images/posts/wuhan-mahjong/麻将-2.webp",
+      "alt": "People playing mahjong at a street-side table under an awning in Wuhan, with onlookers and a nearby barbecue grill"
+    },
+    {
+      "src": "/images/posts/wuhan-mahjong/麻将-4.webp",
+      "alt": "Close-up of table corner showing paper scorecard, 5 RMB and 10 RMB notes, cigarette pack, and a half-empty tea cup"
+    }
+  ],
   "bodyBlocks": [
     {
       "type": "text",

@@ -16,6 +16,24 @@
   ],
   "canonicalURL": "https://realwuhan.com/posts/wuhan-education-school-district.html",
   "website": "https://realwuhan.com",
+  "images": [
+    {
+      "src": "/images/posts/wuhan-education-school-district/教育-1.webp",
+      "alt": "A high school entrance in Wuhan with students in uniform entering or exiting, showing the daily rhythm of the intense academic environment that defines parents' education obsession"
+    },
+    {
+      "src": "/images/posts/wuhan-education-school-district/教育-2.webp",
+      "alt": "A close-up of gaokao preparation materials, test papers, or students studying late into the night at a Wuhan tutoring school or library, representing the immense academic pressure students face"
+    },
+    {
+      "src": "/images/posts/wuhan-education-school-district/教育-3.webp",
+      "alt": "An older residential building in a central Wuhan district with a sign indicating school district enrollment information, showing the contrast between physical housing quality and its astronomical price driven by school access"
+    },
+    {
+      "src": "/images/posts/wuhan-education-school-district/教育-4.webp",
+      "alt": "A Wuhan international school campus or classroom scene showing the alternative education path that many expat families choose when their children reach school age in the city"
+    }
+  ],
   "bodyBlocks": [
     {
       "type": "text",

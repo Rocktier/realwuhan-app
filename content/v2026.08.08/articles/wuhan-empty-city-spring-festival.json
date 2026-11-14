@@ -17,6 +17,20 @@
   ],
   "canonicalURL": "https://realwuhan.com/posts/wuhan-empty-city-spring-festival.html",
   "website": "https://realwuhan.com",
+  "images": [
+    {
+      "src": "/images/posts/wuhan-empty-city/wuhan-empty-city-hero.webp",
+      "alt": "An empty multi-lane Wuhan avenue during Chinese New Year, normally packed with traffic, now with only a few cars and red lanterns hanging from streetlights"
+    },
+    {
+      "src": "/images/posts/wuhan-empty-city/wuhan-market-reopening.webp",
+      "alt": "A wet market reopening after Chinese New Year, stalls piled with regional specialty goods brought back by vendors returning from their hometowns"
+    },
+    {
+      "src": "/images/posts/wuhan-empty-city/wuhan-empty-street-winter.webp",
+      "alt": "A quiet Wuhan street during Chinese New Year with closed shopfronts, red lanterns, bare winter trees, and a single pedestrian in a red coat walking in the distance"
+    }
+  ],
   "bodyBlocks": [
     {
       "type": "text",

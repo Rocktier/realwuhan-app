@@ -18,6 +18,20 @@
   ],
   "canonicalURL": "https://realwuhan.com/posts/wuhan-skyscrapers-and-skyline.html",
   "website": "https://realwuhan.com",
+  "images": [
+    {
+      "src": "/images/posts/wuhan-skyscrapers-and-skyline/skyline-1.webp",
+      "alt": "The Wuchang skyline seen from above in haze, the 475-metre Wuhan Greenland Center rising right of centre, with the Yangtze behind it, two cable-stayed bridges with white A-frame pylons, and dense residential towers receding into the distance"
+    },
+    {
+      "src": "/images/posts/wuhan-skyscrapers-and-skyline/skyline-2.webp",
+      "alt": "Visitors at a curved steel railing on a high observation deck looking down over a wide river with boats, hazy skyline beyond, and low sun flaring on the left"
+    },
+    {
+      "src": "/images/posts/wuhan-skyscrapers-and-skyline/skyline-3.webp",
+      "alt": "Looking up at a curved blue glass office tower with a white capped crown against clear blue sky, with a slimmer white ribbed tower rising behind it"
+    }
+  ],
   "bodyBlocks": [
     {
       "type": "text",

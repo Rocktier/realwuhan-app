@@ -17,6 +17,20 @@
   ],
   "canonicalURL": "https://realwuhan.com/posts/hankou-bund-european-quarter.html",
   "website": "https://realwuhan.com",
+  "images": [
+    {
+      "src": "/images/posts/hankou-bund/hankou-bund-hero.webp",
+      "alt": "Hankou Bund European concession buildings along the Yangtze River in Wuhan"
+    },
+    {
+      "src": "/images/posts/hankou-bund/hankou-customs-house.webp",
+      "alt": "Jianghan Customs House clock tower in Hankou, Wuhan: neoclassical architecture from 1924"
+    },
+    {
+      "src": "/images/posts/hankou-bund/hankou-bund-promenade.webp",
+      "alt": "People walking and exercising along the Hankou Bund promenade at sunset, with European buildings in the background"
+    }
+  ],
   "bodyBlocks": [
     {
       "type": "text",

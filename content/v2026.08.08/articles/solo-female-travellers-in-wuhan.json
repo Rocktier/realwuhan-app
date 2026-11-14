@@ -18,6 +18,24 @@
   ],
   "canonicalURL": "https://realwuhan.com/posts/solo-female-travellers-in-wuhan.html",
   "website": "https://realwuhan.com",
+  "images": [
+    {
+      "src": "/images/posts/solo-female-travellers-in-wuhan/solo-female-1.webp",
+      "alt": "A woman travelling alone in a city"
+    },
+    {
+      "src": "/images/posts/solo-female-travellers-in-wuhan/solo-female-2.webp",
+      "alt": "A woman eating a meal alone at a table"
+    },
+    {
+      "src": "/images/posts/solo-female-travellers-in-wuhan/solo-female-3.webp",
+      "alt": "A crowded metro escalator with many passengers"
+    },
+    {
+      "src": "/images/posts/solo-female-travellers-in-wuhan/solo-female-4.webp",
+      "alt": "A busy night market food street with lights"
+    }
+  ],
   "bodyBlocks": [
     {
       "type": "text",

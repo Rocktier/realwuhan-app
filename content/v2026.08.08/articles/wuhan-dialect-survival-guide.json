@@ -16,6 +16,16 @@
   ],
   "canonicalURL": "https://realwuhan.com/posts/wuhan-dialect-survival-guide.html",
   "website": "https://realwuhan.com",
+  "images": [
+    {
+      "src": "/images/posts/wuhan-dialect/wuhan-dialect-hero.webp",
+      "alt": "Street scene in Wuhan showing a market vendor and customer talking, capturing the everyday moments where Wuhan dialect is spoken"
+    },
+    {
+      "src": "/images/posts/wuhan-dialect/wuhan-dialect-noodle-stall.webp",
+      "alt": "Wuhan breakfast stall with stacks of red noodle bowls and bowls of sesame paste, chili and scallions"
+    }
+  ],
   "bodyBlocks": [
     {
       "type": "text",

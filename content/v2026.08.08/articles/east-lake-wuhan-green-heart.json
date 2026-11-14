@@ -18,6 +18,20 @@
   ],
   "canonicalURL": "https://realwuhan.com/posts/east-lake-wuhan-green-heart.html",
   "website": "https://realwuhan.com",
+  "images": [
+    {
+      "src": "/images/posts/east-lake/east-lake-panorama-hero.webp",
+      "alt": "East Lake Wuhan panorama showing open water, wooded islands and the city skyline in the distance"
+    },
+    {
+      "src": "/images/posts/east-lake/east-lake-cherry-blossom.webp",
+      "alt": "Cherry trees in full bloom along a path at the East Lake cherry blossom garden in Wuhan"
+    },
+    {
+      "src": "/images/posts/east-lake/east-lake-greenway-cycling.webp",
+      "alt": "Cyclist on a tree-lined section of the East Lake greenway with the lake visible beside the path"
+    }
+  ],
   "bodyBlocks": [
     {
       "type": "text",

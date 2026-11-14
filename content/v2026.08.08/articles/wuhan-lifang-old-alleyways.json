@@ -19,6 +19,24 @@
   ],
   "canonicalURL": "https://realwuhan.com/posts/wuhan-lifang-old-alleyways.html",
   "website": "https://realwuhan.com",
+  "images": [
+    {
+      "src": "/images/posts/wuhan-lifang-alleyways/wuhan-lifang-hero.webp",
+      "alt": "A brick gate opening into a narrow Hankou lifang alley with red walls and laundry overhead"
+    },
+    {
+      "src": "/images/posts/wuhan-lifang-alleyways/wuhan-lifang-layout.webp",
+      "alt": "A simple overhead layout drawing of a Hankou lifang with a gate, main alley, side lanes and row houses"
+    },
+    {
+      "src": "/images/posts/wuhan-lifang-alleyways/wuhan-lifang-alley-life.webp",
+      "alt": "A narrow lifang alley in Hankou with bicycles, brick walls and a resident sitting near a doorway"
+    },
+    {
+      "src": "/images/posts/wuhan-lifang-alleyways/wuhan-lifang-renovated.webp",
+      "alt": "A renovated lifang block in Hankou with preserved brick facades and new commercial signage"
+    }
+  ],
   "bodyBlocks": [
     {
       "type": "text",

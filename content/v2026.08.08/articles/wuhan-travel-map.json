@@ -17,6 +17,24 @@
   ],
   "canonicalURL": "https://realwuhan.com/posts/wuhan-travel-map.html",
   "website": "https://realwuhan.com",
+  "images": [
+    {
+      "src": "/images/posts/wuhan-travel-map/旅行-1.webp",
+      "alt": "Travelers at a Wuhan high-speed rail station pulling suitcases toward platforms, showing the city's role as a major rail hub in central China"
+    },
+    {
+      "src": "/images/posts/wuhan-travel-map/旅行-2.webp",
+      "alt": "A busy Changsha street food area at night with crowds, neon signs, and people carrying drinks"
+    },
+    {
+      "src": "/images/posts/wuhan-travel-map/旅行-3.webp",
+      "alt": "Mountain and canyon scenery with rock formations and a bridge over a deep gorge, representing natural landscapes that draw visitors from Wuhan"
+    },
+    {
+      "src": "/images/posts/wuhan-travel-map/旅行-4.webp",
+      "alt": "A beach scene in Sanya with turquoise water, palm trees, and visitors relaxing by the shore in bright weather"
+    }
+  ],
   "bodyBlocks": [
     {
       "type": "text",

@@ -16,6 +16,24 @@
   ],
   "canonicalURL": "https://realwuhan.com/posts/wuhan-milk-tea-culture.html",
   "website": "https://realwuhan.com",
+  "images": [
+    {
+      "src": "/images/posts/wuhan-milk-tea-culture/奶茶-1.webp",
+      "alt": "A row of milk tea shops along a busy Wuhan street, showing the density and variety of tea chains competing for customers"
+    },
+    {
+      "src": "/images/posts/wuhan-milk-tea-culture/奶茶-2.webp",
+      "alt": "Mixue milk tea shop on a busy Chinese street, showing the iconic snowman mascot signage and a line of customers, the budget tea chain that dominates with 4-yuan drinks"
+    },
+    {
+      "src": "/images/posts/wuhan-milk-tea-culture/奶茶-3.webp",
+      "alt": "Smartphone screen showing a milk tea mini-program ordering interface with options for sweetness, ice, and add-ons, the standard way Wuhan locals order milk tea"
+    },
+    {
+      "src": "/images/posts/wuhan-milk-tea-culture/奶茶-4.webp",
+      "alt": "Collection of colorful milk tea cups from various Wuhan chains, showing the variety and signature designs of different tea brands"
+    }
+  ],
   "bodyBlocks": [
     {
       "type": "text",
