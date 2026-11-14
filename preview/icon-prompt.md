@@ -136,3 +136,40 @@ four ways:
 - Optional third layer: the two river bars at 60% opacity so Liquid Glass
   separates them from the tower.
 - Generate default/dark/tinted variants in Icon Composer; do not bake them.
+
+---
+
+## Review note — v2 correction + user direction (2026-11-14, evening)
+
+User direction: **do not alter the Yellow Crane Tower's recognizable form.**
+The tower's identity is the five-tiered structure with upturned flying eaves
+(飞檐, Song-style rebuild of 1985) on a high stone base — not an abstract
+"wedding cake" and not a generic pagoda.
+
+### Corrected primary prompt (v3 — faithful tower)
+
+> Layered iOS app icon, 1024x1024, for Apple Icon Composer / Liquid Glass.
+> Background layer: solid near-black #0E0F11, opaque, full bleed, no gradient,
+> no glow, no vignette.
+>
+> Foreground layer: a faithful, geometrically simplified Yellow Crane Tower —
+> FIVE tiers, each roof sweeping out into upturned flying eaves (concave curve
+> at the tips), tier widths narrowing step by step toward the top, a short
+> spire with a small orb at the peak, all resting on a wide stone-base plinth.
+> Golden-yellow roofs (#F5C542) with dark window bands so the tiers read
+> separately; the plinth in neutral stone gray.
+>
+> Below the tower, TWO thin horizontal river lines in the same gold at 50%
+> opacity: the lower one long (the Yangtze), the upper one shorter (the Han
+> river) — they meet the tower's district, Hanyang, at the confluence.
+>
+> Flat vector, crisp edges, generous black margins (mark within central 50%),
+> no glow, no baked shadows, no gradients on the mark, no text. Must be
+> recognizable as THE Yellow Crane Tower at 60 px, not a generic pagoda: the
+> five tiers and the flicked-up eave tips are the identity.
+
+### Reference geometry
+
+`preview/icon-tower.svg` is the working vector draft: 5 tiers with concave
+eave tips, stone plinth, spire+orb, two river rules. Iterate in Icon Composer
+from this file (convert text/paths to outline; keep as vector per HIG).
