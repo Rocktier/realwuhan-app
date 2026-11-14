@@ -47,4 +47,7 @@ Ship an offline-first iOS companion for travelers in Wuhan, using `https://realw
 - Completed (2026-11-14): content package regenerated from website (87 articles, contentVersion 20261111, appVersion 0.4.0); frontmatter parser bugs fixed (quoted strings, tag arrays, multiline values).
 - Completed (2026-11-14): trip planner (Plan tab: Trip/TripStore/TripViewModel, PlanTabView, NewTripSheet, TripDetailView, AddPlaceSheet) per docs/superpowers/plans/2026-08-27-trip-planner.md, plus TripPlannerTests covering CRUD, day generation, persistence round-trip, and corrupt-data fallback.
 - Completed (2026-11-14): CI fully green (run 43567244570, SPM + xcodegen Release both success) after fixing the PackingChecklistView binding-projection error; CI had not passed since 2026-09-07.
-- Next: real-device testing on iPhone SE (sign, install, walk the 6 tabs offline), then MVP requirement check against REALWUHAN_MVP_REQUIREMENTS.md.
+- Completed (2026-11-14): Apple HIG pass (semantic Dynamic Type fonts, 44pt touch targets, contrast notes, location permission copy).
+- Completed (2026-11-14): place database 6 -> 40 via website src/data/places.yaml (structured coords/hours/ticket/metro/timeNeeded), synced into places.json.
+- Completed (2026-11-14): offline Wuhan map: MapLibre.xcframework vendored (device slice, 8.7MB), wuhan-core.pmtiles (6MB, bbox 114.05-114.45/30.45-30.70 to z14, protomaps 20261113) bundled; PlacesView map toggle now renders it with per-place annotations. SPM job unaffected via canImport gate.
+- Next: real-device testing on iPhone SE (sign, install, walk the 6 tabs offline, verify PMTiles basemap renders), then MVP requirement check against REALWUHAN_MVP_REQUIREMENTS.md.
