@@ -137,6 +137,25 @@ struct PlacesView: View {
                     }
                     .tint(DesignSystem.accent)
                 }
+                ToolbarItem(placement: .topBarTrailing) {
+                    Menu {
+                        Button {
+                            sortByNearest = false
+                        } label: {
+                            Label("Default order", systemImage: sortByNearest ? "circle" : "checkmark.circle.fill")
+                        }
+                        Button {
+                            sortByNearest = true
+                            locationService.startUpdating()
+                        } label: {
+                            Label("Nearest first", systemImage: sortByNearest ? "checkmark.circle.fill" : "circle")
+                        }
+                        .disabled(locationService.authorizationStatus == .denied)
+                    } label: {
+                        Image(systemName: sortByNearest ? "location.circle.fill" : "location.circle")
+                    }
+                    .tint(DesignSystem.accent)
+                }
                 #endif
             }
         }
