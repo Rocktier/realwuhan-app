@@ -79,7 +79,10 @@ struct ArticleDetailView: View {
                         ))
                     } label: {
                         Image(systemName: favStore.isSaved(article.id) ? "star.fill" : "star")
+                            .font(.body)
                             .foregroundStyle(favStore.isSaved(article.id) ? DesignSystem.warmAmber : DesignSystem.accent)
+                            .frame(minWidth: 44, minHeight: 44)
+                            .contentShape(Rectangle())
                     }
                     if let url = ContentClient.shared.canonicalURL(for: article) {
                         ShareLink(item: url)

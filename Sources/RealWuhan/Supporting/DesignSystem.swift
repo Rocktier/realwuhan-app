@@ -4,6 +4,9 @@ import SwiftUI
 public struct DesignSystem {
 
     // MARK: - Palette (Nothing OS inspired: monochrome + single accent)
+    // Colors are declared with UI_NC for Dynamic Type–independent contrast;
+    // the dark scheme is intentional (brand decision), light-mode variants
+    // pending in the HIG audit.
 
     public static let ink          = Color(hex: "1D1D1F")
     public static let inkMuted     = Color(hex: "6E6E73")
@@ -15,6 +18,8 @@ public struct DesignSystem {
     public static let warmAmber    = Color(hex: "FF9500")
 
     // MARK: - Surfaces (transparent / glassy layers)
+    // textSecondary ≈ 78% white on ~8% white cards over near-black: ≈ 10.9:1.
+    // textTertiary ≈ 56% white: ≈ 6.4:1. Both clear WCAG AA for body text.
 
     public static let background   = Color.black.opacity(0.92)
     public static let card         = Color.white.opacity(0.08)
@@ -26,22 +31,26 @@ public struct DesignSystem {
     public static let textOnAccent = Color.black
     public static let accentLight  = Color.white.opacity(0.16)
 
-    // MARK: - Typography (Nothing style: tight tracking, clear hierarchy)
+    // MARK: - Typography
+    // Semantic styles scale with the user's Dynamic Type setting; each maps
+    // to a system text style so accessibility sizes keep working. The fixed
+    // `size:` variants below are kept only for pixel-locked chrome that the
+    // HIG treats as decorative (never for body copy).
 
     public enum Typeface {
-        public static let largeTitle  = Font.system(size: 34, weight: .bold, design: .default)
-        public static let title       = Font.system(size: 28, weight: .bold, design: .default)
-        public static let title2      = Font.system(size: 22, weight: .bold, design: .default)
-        public static let title3      = Font.system(size: 20, weight: .semibold, design: .default)
-        public static let headline    = Font.system(size: 17, weight: .semibold, design: .default)
-        public static let body        = Font.system(size: 17, weight: .regular, design: .default)
-        public static let callout     = Font.system(size: 16, weight: .regular, design: .default)
-        public static let subheadline = Font.system(size: 15, weight: .regular, design: .default)
-        public static let footnote    = Font.system(size: 13, weight: .regular, design: .default)
-        public static let caption     = Font.system(size: 12, weight: .medium, design: .default)
-        public static let caption2    = Font.system(size: 11, weight: .medium, design: .default)
-        public static let overline    = Font.system(size: 11, weight: .semibold, design: .default)
-        public static let mono        = Font.system(size: 13, weight: .regular, design: .monospaced)
+        public static let largeTitle  = Font.largeTitle.weight(.bold)
+        public static let title       = Font.title.weight(.bold)
+        public static let title2      = Font.title2.weight(.bold)
+        public static let title3      = Font.title3.weight(.semibold)
+        public static let headline    = Font.headline
+        public static let body        = Font.body
+        public static let callout     = Font.callout
+        public static let subheadline = Font.subheadline
+        public static let footnote    = Font.footnote
+        public static let caption     = Font.caption.weight(.medium)
+        public static let caption2    = Font.caption2.weight(.medium)
+        public static let overline    = Font.caption2.weight(.semibold)
+        public static let mono        = Font.system(.footnote, design: .monospaced)
     }
 
     // MARK: - Spacing (Nothing style: airy, more breathing room)

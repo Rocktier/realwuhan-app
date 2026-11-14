@@ -138,8 +138,10 @@ struct TripDetailView: View {
                 viewModel.removeItemFromDay(tripId: tripId, dayId: dayId, itemId: item.id)
             } label: {
                 Image(systemName: "xmark.circle.fill")
-                    .font(.caption)
+                    .font(.body)
                     .foregroundStyle(DesignSystem.textTertiary)
+                    .frame(minWidth: 44, minHeight: 44)
+                    .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
         }

@@ -142,8 +142,10 @@ struct ArticleListView: View {
                     ))
                 } label: {
                     Image(systemName: favStore.isSaved(article.id) ? "star.fill" : "star")
-                        .font(.caption)
+                        .font(.body)
                         .foregroundStyle(favStore.isSaved(article.id) ? DesignSystem.warmAmber : DesignSystem.textTertiary)
+                        .frame(minWidth: 44, minHeight: 44)
+                        .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
             }

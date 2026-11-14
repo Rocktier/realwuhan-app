@@ -259,8 +259,10 @@ struct PlacesView: View {
                         ))
                     } label: {
                         Image(systemName: favStore.isSaved(place.id) ? "star.fill" : "star")
-                            .font(.caption)
+                            .font(.body)
                             .foregroundStyle(favStore.isSaved(place.id) ? DesignSystem.warmAmber : DesignSystem.textTertiary)
+                            .frame(minWidth: 44, minHeight: 44)
+                            .contentShape(Rectangle())
                     }
                     .buttonStyle(.plain)
                     if place.englishFriendly == true {
