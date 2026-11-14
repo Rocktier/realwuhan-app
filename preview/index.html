@@ -45,6 +45,18 @@
   .ib svg { width:20px; height:20px; }
   .ic { width:16px; height:16px; flex:0 0 auto; }
   svg.sym { display:block; }
+  /* pushed-screen nav bar: back + title + trailing actions (system provides back) */
+  .nvb { display:flex; align-items:center; gap:8px; padding:8px 14px 12px; }
+  .nvb .back { width:36px; height:36px; display:flex; align-items:center; justify-content:center; color:var(--accent); }
+  .nvb .back svg { width:18px; height:18px; }
+  .nvb .ttl { flex:1; text-align:center; font-size:17px; font-weight:600; }
+  .nvb .act { min-width:36px; display:flex; justify-content:flex-end; gap:8px; color:var(--accent); }
+  .nvb .act svg { width:19px; height:19px; }
+  .nvb .txt { font-size:15px; color:var(--accent); }
+  /* bottom toolbar (ArticleDetailView .bottomBar item) */
+  .btb { position:absolute; left:0; right:0; bottom:78px; height:48px; border-top:1px solid var(--line); background:rgba(10,10,12,.95); display:flex; align-items:center; justify-content:center; gap:8px; font-size:15px; color:var(--accent); }
+  .btb svg { width:17px; height:17px; }
+  .ct2 { height:calc(100% - 44px - 78px - 48px); overflow-y:auto; padding:0 24px 24px; }
 </style>
 </head>
 <body>
@@ -83,7 +95,10 @@
 <div class="phone">
   <div class="sb"><span>9:41</span><span>100%&#9889;</span></div>
   <div class="ct">
-    <div class="bt">Pocket Wuhan</div>
+    <div class="row" style="align-items:center;">
+      <div class="bt" style="flex:1;padding-bottom:4px;">Pocket Wuhan</div>
+      <span class="ib" title="Refresh content (toolbar)"><svg><use href="#i-refresh"/></svg></span>
+    </div>
 
     <div class="card" style="margin-bottom:6px;">
       <div class="ov">FEATURED</div>
@@ -244,7 +259,12 @@
 <div class="phone">
   <div class="sb"><span>9:41</span><span>100%&#9889;</span></div>
   <div class="ct np">
-    <div style="height:290px;background:#0E0F11;position:relative;overflow:hidden;">
+    <div class="nvb">
+      <span class="back"><svg><use href="#i-chev"/></svg></span>
+      <span class="ttl">Yellow Crane Tower</span>
+      <span class="act"></span>
+    </div>
+    <div style="height:240px;background:#0E0F11;position:relative;overflow:hidden;">
       <div style="position:absolute;left:-60px;top:150px;width:520px;height:64px;background:var(--water);transform:rotate(-7deg);"></div>
       <div style="position:absolute;inset:0;background:
         linear-gradient(90deg,transparent 44%,var(--road1) 44%,var(--road1) 47%,transparent 47%),
@@ -336,11 +356,14 @@
   </div>
 </div>
 
-<!-- ==================== PLAN / TRIP DETAIL ==================== -->
+<!-- ==================== PLAN LIST ==================== -->
 <div class="phone">
   <div class="sb"><span>9:41</span><span>100%&#9889;</span></div>
   <div class="ct">
-    <div class="bt">Plan</div>
+    <div class="row" style="align-items:center;">
+      <div class="bt" style="flex:1;padding-bottom:4px;">Plan</div>
+      <span class="ib" title="New trip (sheet: Cancel / Create)"><svg><use href="#i-plus"/></svg></span>
+    </div>
     <div class="card m" style="margin-bottom:6px;">
       <div class="row">
         <div class="grow">
@@ -351,6 +374,28 @@
         <svg class="ic t3"><use href="#i-chev"/></svg>
       </div>
     </div>
+    <div class="c2 t3" style="margin-top:10px;">Swipe card left to delete · + opens the New Trip sheet (Cancel / Create)</div>
+  </div>
+  <div class="tb">
+    <div><svg><use href="#i-house"/></svg>Home</div>
+    <div><svg><use href="#i-book"/></svg>Stories</div>
+    <div><svg><use href="#i-map"/></svg>Places</div>
+    <div><svg><use href="#i-shield"/></svg>Survival</div>
+    <div class="on"><svg><use href="#i-pin"/></svg>Plan</div>
+    <div><svg><use href="#i-gear"/></svg>Settings</div>
+  </div>
+</div>
+
+<!-- ==================== TRIP DETAIL (pushed) ==================== -->
+<div class="phone">
+  <div class="sb"><span>9:41</span><span>100%&#9889;</span></div>
+  <div class="ct">
+    <div class="nvb">
+      <span class="back"><svg><use href="#i-chev"/></svg></span>
+      <span class="ttl">Wuhan Weekend</span>
+      <span class="act"><span class="txt">Edit</span></span>
+    </div>
+    <div class="row cp ts2" style="padding:2px 0 10px;gap:8px;"><svg class="ic"><use href="#i-clock"/></svg>Dec 5 – Dec 6, 2026<span class="grow"></span><span class="c2 t3">2 days</span></div>
 
     <div class="sl">Day 1 — Saturday, Dec 5</div>
     <div class="card m" style="margin-bottom:10px;">
@@ -384,8 +429,15 @@
 <!-- ==================== ARTICLE DETAIL ==================== -->
 <div class="phone">
   <div class="sb"><span>9:41</span><span>100%&#9889;</span></div>
-  <div class="ct">
-    <div class="c2 t3" style="padding:8px 0 10px;">STORIES</div>
+  <div class="ct2">
+    <div class="nvb" style="padding-top:0;">
+      <span class="back"><svg><use href="#i-chev"/></svg></span>
+      <span class="ttl">Story</span>
+      <span class="act">
+        <svg style="color:var(--amber);"><use href="#i-star-f"/></svg>
+        <svg><use href="#i-upright"/></svg>
+      </span>
+    </div>
     <div style="font-size:24px;font-weight:700;line-height:1.25;">3 Days in Wuhan: A Local's Itinerary</div>
     <div class="cp t3" style="margin:10px 0 14px;">Updated Nov 4, 2026 · realwuhan.com</div>
 
@@ -423,8 +475,8 @@
     </div>
 
     <div class="c2 t3" style="margin-top:14px;">Spot an error? showtime4ever@126.com</div>
-    <div class="sh t3" style="margin-top:16px;background:var(--card);border-radius:var(--r-md);padding:12px;text-align:center;">Open on realwuhan.com</div>
   </div>
+  <div class="btb"><svg><use href="#i-upright"/></svg>Open on realwuhan.com</div>
   <div class="tb">
     <div><svg><use href="#i-house"/></svg>Home</div>
     <div class="on"><svg><use href="#i-book"/></svg>Stories</div>
@@ -432,6 +484,18 @@
     <div><svg><use href="#i-shield"/></svg>Survival</div>
     <div><svg><use href="#i-pin"/></svg>Plan</div>
     <div><svg><use href="#i-gear"/></svg>Settings</div>
+  </div>
+</div>
+<!-- ==================== INTERACTION AUDIT ==================== -->
+<div style="max-width:760px;">
+  <h1 class="pt">Interaction audit — every control verified against the SwiftUI source</h1>
+  <div class="note" style="margin-top:12px;">
+    <b>Home</b> — toolbar: Refresh (top trailing). Tab bar: 6 tabs. Cards are static info.<br><br>
+    <b>Stories</b> — pushes Story detail (back is system-provided). Detail toolbar: star (favorite, 44pt) + Share link; <b>bottom toolbar: "Open on realwuhan.com"</b> (this is a .bottomBar item, not a card — fixed in this revision).<br><br>
+    <b>Places</b> — toolbar: map/list toggle + location menu (Default order / Nearest first; disabled when permission denied). Search field. Pull-to-refresh. Cards push Place detail (back + title, no trailing actions in code). Detail has "Open in Maps" (opens Apple Maps with ll+q).<br><br>
+    <b>Survival</b> — root only; every section row is a NavigationLink (Metro line detail, Phrasebook category, Internet/Food/Budget/Weather/Emergency/Currency/Packing/Events/Culture guides) — all pushed screens show a back button.<br><br>
+    <b>Plan</b> — toolbar: + (opens New Trip sheet with Cancel / Create). Trip card: tap pushes Trip detail (back + title + Edit; Edit raises a rename alert with Cancel/Save); swipe-left deletes. Trip detail: "+ Add Place" opens Add Place sheet (Cancel + searchable list).<br><br>
+    <b>Missing from v1 previews, now added:</b> back chevrons + titles on all pushed screens, Edit on trip detail, star/share on story detail, the story bottom toolbar, Home refresh, Plan "+" and the new-trip sheet hint.
   </div>
 </div>
 </body>
