@@ -90,7 +90,7 @@ for (const file of files) {
   });
 }
 
-const contentVersion = "20261114";
+const contentVersion = "20261115";
 const manifest = {
   id: generateId(),
   appVersion: "0.4.0",
