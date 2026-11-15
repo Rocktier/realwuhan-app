@@ -72,7 +72,7 @@ jobs:
             -destination "platform=iOS Simulator,name=$DEVICE" \
             -configuration Debug \
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO \
-            CODE_SIGN_IDENTITY="" DEVELOPMENT_TEAM="" | tail -3
+            CODE_SIGN_IDENTITY="" DEVELOPMENT_TEAM="" | tail -40
           SIM_ID=$(xcrun simctl list devices available | grep -m1 -oE '[0-9A-F-]{36}')
           echo "Simulator ID: $SIM_ID"
           xcrun simctl boot "$SIM_ID" || true
@@ -104,7 +104,7 @@ jobs:
             -destination 'generic/platform=iOS' \
             -archivePath ./RealWuhan.xcarchive \
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO \
-            CODE_SIGN_IDENTITY="" DEVELOPMENT_TEAM="" | tail -3
+            CODE_SIGN_IDENTITY="" DEVELOPMENT_TEAM="" | tail -40
           cd RealWuhan.xcarchive/Products/Applications && zip -qry ../../../RealWuhan-App.zip RealWuhan.app
 
       - uses: actions/upload-artifact@v4
