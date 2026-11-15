@@ -95,20 +95,14 @@ jobs:
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO \
             CODE_SIGN_IDENTITY="" DEVELOPMENT_TEAM=""
 
-      - name: Archive app (unsigned)
+      - name: Package app (IPA from Release build)
         run: |
-          xcodebuild archive \
-            -project RealWuhan.xcodeproj \
-            -scheme RealWuhan \
-            -configuration Release \
-            -destination 'generic/platform=iOS' \
-            -archivePath ./RealWuhan.xcarchive \
-            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO \
-            CODE_SIGN_IDENTITY="" DEVELOPMENT_TEAM="" | tail -40
-          cd RealWuhan.xcarchive/Products/Applications && zip -qry ../../../RealWuhan-App.zip RealWuhan.app
+          mkdir -p Payload
+          cp -R DerivedData/Build/Products/Release-iphoneos/RealWuhan.app Payload/
+          zip -qry RealWuhan-App.ipa Payload
 
       - uses: actions/upload-artifact@v4
         with:
           name: RealWuhan-App
-          path: RealWuhan-App.zip
+          path: RealWuhan-App.ipa
           retention-days: 30"
