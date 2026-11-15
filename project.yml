@@ -57,8 +57,6 @@ targets:
     platform: iOS
     sources:
       - Tests/RealWuhanUITests
-    dependencies:
-      - target: RealWuhan
     settings:
       base:
         GENERATE_INFOPLIST_FILE: "YES"
