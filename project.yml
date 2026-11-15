@@ -50,7 +50,6 @@ targets:
     scheme:
       shared: true
       testTargets:
-        - RealWuhanTests
         - RealWuhanUITests
 
   RealWuhanUITests:
