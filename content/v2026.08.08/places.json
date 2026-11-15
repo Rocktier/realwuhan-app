@@ -11,7 +11,7 @@
         "viewpoint"
       ],
       "coordinate": {
-        "id": "f1272c20-03c1-46eb-947f-e6f5ce6f2142",
+        "id": "d5b3030b-8688-42ee-b63f-d77f7adcdfb8",
         "latitude": 30.5495,
         "longitude": 114.3025
       },
@@ -28,10 +28,10 @@
       "englishFriendly": true,
       "localTips": "Buy tickets early and go at sunset for skyline views.",
       "post": "yellow-crane-tower-beyond-the-poem",
-      "updatedAt": "2026-11-15T07:21:29.343Z",
+      "updatedAt": "2026-11-15T08:00:45.283Z",
       "cityId": "wuhan",
       "media": {
-        "id": "3e2b5b6f-c457-4134-93f0-46c3252bba65",
+        "id": "44e878e8-28fb-43d8-8178-7ae716927d40",
         "coverImage": null
       }
     },
@@ -45,7 +45,7 @@
         "culture"
       ],
       "coordinate": {
-        "id": "a8090c6e-4023-4598-943d-5add6f899732",
+        "id": "8c653151-7082-45b5-a1fe-95d7aab9f462",
         "latitude": 30.5613,
         "longitude": 114.4122
       },
@@ -62,10 +62,10 @@
       "englishFriendly": true,
       "localTips": "Book 5 days ahead on official channels; bring passport/ID; arrive early for the bell exhibit.",
       "post": "hubei-provincial-museum-ancient-bells",
-      "updatedAt": "2026-11-15T07:21:29.343Z",
+      "updatedAt": "2026-11-15T08:00:45.283Z",
       "cityId": "wuhan",
       "media": {
-        "id": "e666c928-9e38-4c69-85a5-e5e6e21f8cba",
+        "id": "9bc5e1a4-735a-466f-80c7-671610217517",
         "coverImage": null
       }
     },
@@ -79,7 +79,7 @@
         "cycling"
       ],
       "coordinate": {
-        "id": "b2bace90-0d05-476e-9081-0513d6c48970",
+        "id": "102658df-83fd-4f44-a7bb-c9dced62d463",
         "latitude": 30.5488,
         "longitude": 114.4121
       },
@@ -96,10 +96,10 @@
       "englishFriendly": true,
       "localTips": "Use the cycling path near Luojiashan entrance; shared bikes about ¥1.5 per 30 min.",
       "post": "east-lake-wuhan-green-heart",
-      "updatedAt": "2026-11-15T07:21:29.343Z",
+      "updatedAt": "2026-11-15T08:00:45.283Z",
       "cityId": "wuhan",
       "media": {
-        "id": "8c6aaabc-b344-4f9c-ac4b-cf6b874ec354",
+        "id": "71a1433e-3f01-4395-b1c7-0d6262d31eb8",
         "coverImage": null
       }
     },
@@ -114,7 +114,7 @@
         "walking"
       ],
       "coordinate": {
-        "id": "4b985892-5b7f-4a86-bc22-e98e9d8c1dec",
+        "id": "0525324a-9f27-4367-8bd3-72b79938e65d",
         "latitude": 30.5807,
         "longitude": 114.2829
       },
@@ -131,10 +131,10 @@
       "englishFriendly": true,
       "localTips": "Morning and evenings are quieter than midday; walk south to the Customs House at dusk.",
       "post": "jianghan-road-pedestrian-street",
-      "updatedAt": "2026-11-15T07:21:29.343Z",
+      "updatedAt": "2026-11-15T08:00:45.283Z",
       "cityId": "wuhan",
       "media": {
-        "id": "95ac7184-afc8-48a1-a133-4dc8e61ff076",
+        "id": "8c6217f6-b792-4b87-9c8d-60d43a877739",
         "coverImage": null
       }
     },
@@ -148,7 +148,7 @@
         "culture"
       ],
       "coordinate": {
-        "id": "aabfe0ed-290c-45e5-ad80-5e1a49fed1cb",
+        "id": "85509a14-5154-416d-bf88-13b86ac4a731",
         "latitude": 30.5818,
         "longitude": 114.2673
       },
@@ -165,10 +165,10 @@
       "englishFriendly": true,
       "localTips": "Use this as a quick overview of Hubei history before the provincial museum.",
       "post": "wuhan-transportation-guide",
-      "updatedAt": "2026-11-15T07:21:29.343Z",
+      "updatedAt": "2026-11-15T08:00:45.283Z",
       "cityId": "wuhan",
       "media": {
-        "id": "16c211fd-b4a4-4a6e-89ce-56ee286ed971",
+        "id": "918fa6e2-6b4f-43a4-9b1b-7eb3f2e8b3cb",
         "coverImage": null
       }
     },
@@ -183,7 +183,7 @@
         "bund"
       ],
       "coordinate": {
-        "id": "cdfea339-6be1-42aa-bc9a-a816fdedca30",
+        "id": "be9b8584-9ec9-4a48-a6ac-3903a53a6338",
         "latitude": 30.5914,
         "longitude": 114.2891
       },
@@ -200,10 +200,10 @@
       "englishFriendly": true,
       "localTips": "Ask for a Yangtze-facing room for the Bund skyline view at dusk.",
       "post": "where-to-stay-in-wuhan",
-      "updatedAt": "2026-11-15T07:21:29.343Z",
+      "updatedAt": "2026-11-15T08:00:45.283Z",
       "cityId": "wuhan",
       "media": {
-        "id": "30f47a37-d1fc-4f9d-804e-1fe3a680b29a",
+        "id": "65f6975c-5dc0-45a3-a4c6-1b76c52c3b22",
         "coverImage": null
       }
     },
@@ -217,7 +217,7 @@
         "history"
       ],
       "coordinate": {
-        "id": "e31e47f0-bef5-4675-8868-3a6d3240a904",
+        "id": "2ac22a90-7577-4685-87aa-b8c05c34e1d9",
         "latitude": 30.5451,
         "longitude": 114.2451
       },
@@ -233,10 +233,10 @@
       "englishFriendly": true,
       "localTips": "The Arhat Hall has 500-plus statues; the temple dining room serves Buddhist vegetarian food.",
       "post": "wuhan-temples-guide",
-      "updatedAt": "2026-11-15T07:21:29.343Z",
+      "updatedAt": "2026-11-15T08:00:45.283Z",
       "cityId": "wuhan",
       "media": {
-        "id": "9ee11b18-3904-47cd-8b61-29b65f3bd7c9",
+        "id": "d9be5e68-4e22-4dda-a420-167dd90c6282",
         "coverImage": null
       }
     },
@@ -251,7 +251,7 @@
         "night"
       ],
       "coordinate": {
-        "id": "b4abfa5e-a995-4f49-b125-eb0fd2ed6ad8",
+        "id": "45fea175-4b1f-47d9-a8c7-149b1442759e",
         "latitude": 30.5927,
         "longitude": 114.3031
       },
@@ -264,10 +264,10 @@
       "englishFriendly": true,
       "localTips": "Best at dusk: river view on one side, concession-era buildings on the other.",
       "post": "hankou-bund-european-quarter",
-      "updatedAt": "2026-11-15T07:21:29.343Z",
+      "updatedAt": "2026-11-15T08:00:45.283Z",
       "cityId": "wuhan",
       "media": {
-        "id": "a2116c94-4b1e-4454-a750-f31bfea8e1db",
+        "id": "94d0d3e1-b08f-41f4-8aa6-40b0c3c36a84",
         "coverImage": null
       }
     },
@@ -282,7 +282,7 @@
         "night"
       ],
       "coordinate": {
-        "id": "2238443e-3571-4dfe-bcd3-d7b0a7c46956",
+        "id": "c9d18756-438f-4ebe-b7e6-440168e94de3",
         "latitude": 30.5482,
         "longitude": 114.3406
       },
@@ -298,10 +298,10 @@
       "englishFriendly": true,
       "localTips": "Good evening walk with the Han Show theatre nearby; chains plus local snacks.",
       "post": "wuhan-shopping-guide",
-      "updatedAt": "2026-11-15T07:21:29.343Z",
+      "updatedAt": "2026-11-15T08:00:45.283Z",
       "cityId": "wuhan",
       "media": {
-        "id": "e7b22e58-c9df-403a-8f74-d9bf351d37dc",
+        "id": "09221cd1-a509-4b71-87b1-1cca47eef6b7",
         "coverImage": null
       }
     },
@@ -316,7 +316,7 @@
         "night"
       ],
       "coordinate": {
-        "id": "08954218-9da8-451a-a116-6bfa206308b8",
+        "id": "0d6d7150-829e-40ed-b5c5-c73ab22d7d60",
         "latitude": 30.507,
         "longitude": 114.406
       },
@@ -332,10 +332,10 @@
       "englishFriendly": true,
       "localTips": "Tech-company district with malls and street food; busiest on weekends.",
       "post": "wuhan-optics-valley-tech",
-      "updatedAt": "2026-11-15T07:21:29.343Z",
+      "updatedAt": "2026-11-15T08:00:45.283Z",
       "cityId": "wuhan",
       "media": {
-        "id": "442b8d04-ebb3-466b-aaa2-1fda6a02e073",
+        "id": "745d6ab2-faa1-477e-b627-067227ab82dd",
         "coverImage": null
       }
     },
@@ -349,7 +349,7 @@
         "breakfast"
       ],
       "coordinate": {
-        "id": "f64d8fb3-ffdf-4b8a-b7ab-ae2ff8736004",
+        "id": "d647b2f9-fbbe-4aa4-a710-f82b85c37d5f",
         "latitude": 30.5451,
         "longitude": 114.3071
       },
@@ -365,10 +365,10 @@
       "englishFriendly": true,
       "localTips": "Classic breakfast alley: hot dry noodles, doupi, soup dumplings. Go early for shorter queues.",
       "post": "wuhan-breakfast-culture-guo-zao-guide",
-      "updatedAt": "2026-11-15T07:21:29.343Z",
+      "updatedAt": "2026-11-15T08:00:45.283Z",
       "cityId": "wuhan",
       "media": {
-        "id": "5e6e8b1c-f99c-47c7-9692-2a3ee2d0a0a0",
+        "id": "3b8afbab-fdbc-496e-8148-6dacf3cd2b40",
         "coverImage": null
       }
     },
@@ -382,7 +382,7 @@
         "night"
       ],
       "coordinate": {
-        "id": "c7591090-bde4-4bab-9d7c-dca659300e9c",
+        "id": "ca4e787a-a629-425c-b9a1-2e2901a6f9f0",
         "latitude": 30.5882,
         "longitude": 114.2988
       },
@@ -398,10 +398,10 @@
       "englishFriendly": true,
       "localTips": "Night counterpart to Hubu Alley: 老通城, 四季美, 蔡林记 and street performers. Noisy by design.",
       "post": "wuhan-night-markets-after-dark",
-      "updatedAt": "2026-11-15T07:21:29.343Z",
+      "updatedAt": "2026-11-15T08:00:45.283Z",
       "cityId": "wuhan",
       "media": {
-        "id": "4cfded96-bc12-4a80-87d8-a4447a3b6bae",
+        "id": "aff576d4-b28d-4264-9c40-cb6270c3b7df",
         "coverImage": null
       }
     },
@@ -416,7 +416,7 @@
         "local"
       ],
       "coordinate": {
-        "id": "0415e53d-4ed3-4d3d-964e-1d6dcefdbfc5",
+        "id": "18bf3f32-bb8d-4d40-ae4a-cb78b9e24acb",
         "latitude": 30.6055,
         "longitude": 114.2906
       },
@@ -432,10 +432,10 @@
       "englishFriendly": true,
       "localTips": "Where Hankou locals actually go for late barbecue; far fewer tourists than Jiqing.",
       "post": "wuhan-night-markets-after-dark",
-      "updatedAt": "2026-11-15T07:21:29.343Z",
+      "updatedAt": "2026-11-15T08:00:45.283Z",
       "cityId": "wuhan",
       "media": {
-        "id": "9e2c0b2f-c006-4120-b796-e16cd777a9b6",
+        "id": "c5036fd5-f77f-4f44-9f4a-10630fdd651a",
         "coverImage": null
       }
     },
@@ -450,7 +450,7 @@
         "student"
       ],
       "coordinate": {
-        "id": "a7674e39-8456-43ab-b31b-60aabda846eb",
+        "id": "7ae4a763-7a22-4ed1-ab99-4520db4dae44",
         "latitude": 30.5077,
         "longitude": 114.4057
       },
@@ -465,10 +465,10 @@
       "englishFriendly": true,
       "localTips": "80-plus stalls per the city management bureau in 2025: malatang, stinky tofu, grilled cold noodles.",
       "post": "wuhan-night-markets-after-dark",
-      "updatedAt": "2026-11-15T07:21:29.343Z",
+      "updatedAt": "2026-11-15T08:00:45.283Z",
       "cityId": "wuhan",
       "media": {
-        "id": "52de55b1-9285-498a-b3c6-3188456ef019",
+        "id": "9a289c94-9d51-4246-95e8-f882c0c65573",
         "coverImage": null
       }
     },
@@ -483,7 +483,7 @@
         "local"
       ],
       "coordinate": {
-        "id": "52cf8bb1-de40-41bc-988c-16a983a6273d",
+        "id": "cac9f56e-bc23-44b5-acc3-4e8922b2e895",
         "latitude": 30.5425,
         "longitude": 114.3165
       },
@@ -499,10 +499,10 @@
       "englishFriendly": true,
       "localTips": "The hot-dry-noodle street locals argue about; several shops have traded here for decades.",
       "post": "wuhan-breakfast-under-10-yuan",
-      "updatedAt": "2026-11-15T07:21:29.343Z",
+      "updatedAt": "2026-11-15T08:00:45.283Z",
       "cityId": "wuhan",
       "media": {
-        "id": "6d8a2a23-8ce2-49a8-bfa2-f31e9f3e84fc",
+        "id": "1bbc9d2b-e36a-40ac-9776-be68795643df",
         "coverImage": null
       }
     },
@@ -517,7 +517,7 @@
         "art"
       ],
       "coordinate": {
-        "id": "d8c5ca46-68b6-4c1b-8dcd-8564ccf4860a",
+        "id": "faaa72dd-6072-4062-8581-f55bd81c99c2",
         "latitude": 30.544,
         "longitude": 114.3095
       },
@@ -533,10 +533,10 @@
       "englishFriendly": true,
       "localTips": "Restored mission-era lane with cafes, small galleries and young crowds; pairs well with Hongshan Park.",
       "post": "wuhan-transportation-guide",
-      "updatedAt": "2026-11-15T07:21:29.343Z",
+      "updatedAt": "2026-11-15T08:00:45.283Z",
       "cityId": "wuhan",
       "media": {
-        "id": "395d5a64-64d7-492a-a771-cc400bcb5414",
+        "id": "07e53517-3d7c-40a6-aba2-01f2555fcca4",
         "coverImage": null
       }
     },
@@ -551,7 +551,7 @@
         "architecture"
       ],
       "coordinate": {
-        "id": "1731863e-2e58-43ad-ad99-ada8fd965062",
+        "id": "bf1bc612-9f7c-4ead-927c-22ad12520b1d",
         "latitude": 30.5868,
         "longitude": 114.2975
       },
@@ -567,10 +567,10 @@
       "englishFriendly": true,
       "localTips": "The most polished part of the old concession: restored 1920s houses now housing cafes and galleries.",
       "post": "hankou-bund-european-quarter",
-      "updatedAt": "2026-11-15T07:21:29.343Z",
+      "updatedAt": "2026-11-15T08:00:45.283Z",
       "cityId": "wuhan",
       "media": {
-        "id": "e1706719-8e7c-4997-8a29-13ecaa3c4eae",
+        "id": "4291cc48-764f-41bd-8008-30ee64156465",
         "coverImage": null
       }
     },
@@ -584,7 +584,7 @@
         "architecture"
       ],
       "coordinate": {
-        "id": "f0eda44e-100d-42d5-8484-12879d299a39",
+        "id": "7ac6a402-2197-4584-a8d3-f41776c10347",
         "latitude": 30.5917,
         "longitude": 114.2933
       },
@@ -597,10 +597,10 @@
       "englishFriendly": true,
       "localTips": "Built 1903 as the southern terminus of the Beijing-Hankou railway; protected building since 2001.",
       "post": "hankou-bund-european-quarter",
-      "updatedAt": "2026-11-15T07:21:29.343Z",
+      "updatedAt": "2026-11-15T08:00:45.283Z",
       "cityId": "wuhan",
       "media": {
-        "id": "501cecbc-8086-4712-a2f6-0824184c67fe",
+        "id": "759f1443-ee87-4869-8e70-6a9ea8524e46",
         "coverImage": null
       }
     },
@@ -615,7 +615,7 @@
         "viewpoint"
       ],
       "coordinate": {
-        "id": "63ec8a4e-40f6-4994-aca8-4fb68bc65215",
+        "id": "8bb8ef37-074d-4ff4-845c-1af68d063bb7",
         "latitude": 30.5507,
         "longitude": 114.2785
       },
@@ -628,10 +628,10 @@
       "englishFriendly": true,
       "localTips": "Ming-dynasty tower rebuilt in the 1540s, facing the Yellow Crane Tower across the Yangtze for 400 years. Quieter than its famous neighbour.",
       "post": "hanyang-history-iron-works",
-      "updatedAt": "2026-11-15T07:21:29.343Z",
+      "updatedAt": "2026-11-15T08:00:45.283Z",
       "cityId": "wuhan",
       "media": {
-        "id": "3a14ff56-7e68-49dc-b081-bd80e5b26cf9",
+        "id": "14dea191-bb81-4465-9102-d758760c6351",
         "coverImage": null
       }
     },
@@ -645,7 +645,7 @@
         "industry"
       ],
       "coordinate": {
-        "id": "22bb67ea-4c0d-4971-aa3e-ada0b255a0ba",
+        "id": "07f226fe-bc69-472c-bbde-abd20f980a52",
         "latitude": 30.5601,
         "longitude": 114.2493
       },
@@ -660,10 +660,10 @@
       "englishFriendly": true,
       "localTips": "China's first steel mill (1890-1938), now a museum inside surviving industrial structures.",
       "post": "hanyang-history-iron-works",
-      "updatedAt": "2026-11-15T07:21:29.343Z",
+      "updatedAt": "2026-11-15T08:00:45.283Z",
       "cityId": "wuhan",
       "media": {
-        "id": "6a7155a0-f9a1-43a5-91a5-028ce96ac89a",
+        "id": "471bb298-7d71-4bf3-b0a0-7b49be0ff2b6",
         "coverImage": null
       }
     },
@@ -677,7 +677,7 @@
         "architecture"
       ],
       "coordinate": {
-        "id": "b6e36fa3-9a81-4fe4-ac8e-053eacfbc7fb",
+        "id": "e0656ea0-5ff8-4175-9026-6997851a7bb9",
         "latitude": 30.5544,
         "longitude": 114.2467
       },
@@ -690,10 +690,10 @@
       "englishFriendly": true,
       "localTips": "Libeskind-attributed weathered-steel building by Moon Lake; do not plan your day around getting in.",
       "post": "wuhan-museums-and-art-galleries",
-      "updatedAt": "2026-11-15T07:21:29.343Z",
+      "updatedAt": "2026-11-15T08:00:45.283Z",
       "cityId": "wuhan",
       "media": {
-        "id": "0e594586-ee05-4a0a-90a6-08f9343b3358",
+        "id": "67a92d10-c1f3-4281-a4a7-aa715589ed6c",
         "coverImage": null
       }
     },
@@ -707,7 +707,7 @@
         "contemporary"
       ],
       "coordinate": {
-        "id": "166d8061-ba56-414a-a7bc-ca8aaf2756dd",
+        "id": "6b897494-6224-4538-a5f0-02139a4f47b9",
         "latitude": 30.4936,
         "longitude": 114.3832
       },
@@ -720,10 +720,10 @@
       "englishFriendly": true,
       "localTips": "Private contemporary museum funded by a tech-park developer; known for artists' manuscripts.",
       "post": "wuhan-museums-and-art-galleries",
-      "updatedAt": "2026-11-15T07:21:29.343Z",
+      "updatedAt": "2026-11-15T08:00:45.283Z",
       "cityId": "wuhan",
       "media": {
-        "id": "fdfe3467-05fb-465c-acfd-b7930527d234",
+        "id": "ba62d1fd-b13e-4dfb-8a1b-61542b86eb89",
         "coverImage": null
       }
     },
@@ -736,7 +736,7 @@
         "art"
       ],
       "coordinate": {
-        "id": "e7ad6f30-b25e-4bd3-9fa3-17dd71c98eb7",
+        "id": "e854d377-469f-4213-9f4c-0c17fc1c5b4d",
         "latitude": 30.5596,
         "longitude": 114.4174
       },
@@ -749,10 +749,10 @@
       "englishFriendly": true,
       "localTips": "A short walk from the provincial museum; go for temporary shows and quiet.",
       "post": "wuhan-museums-and-art-galleries",
-      "updatedAt": "2026-11-15T07:21:29.343Z",
+      "updatedAt": "2026-11-15T08:00:45.283Z",
       "cityId": "wuhan",
       "media": {
-        "id": "202a74a8-175f-4c23-aa0e-6a138ed06f4a",
+        "id": "3b0c80f7-8d5a-4bab-a632-9739955cf8bb",
         "coverImage": null
       }
     },
@@ -766,7 +766,7 @@
         "architecture"
       ],
       "coordinate": {
-        "id": "627e668f-fb58-4cc7-a601-1007a83477a0",
+        "id": "06647642-b96c-40ef-806e-241232bd8388",
         "latitude": 30.5858,
         "longitude": 114.294
       },
@@ -779,10 +779,10 @@
       "englishFriendly": true,
       "localTips": "A 1930 bank interior (former Kincheng Bank) that now hosts art; the building is half the draw.",
       "post": "wuhan-museums-and-art-galleries",
-      "updatedAt": "2026-11-15T07:21:29.343Z",
+      "updatedAt": "2026-11-15T08:00:45.283Z",
       "cityId": "wuhan",
       "media": {
-        "id": "7e5114af-1569-4074-af8b-21f4f8999047",
+        "id": "227cbdac-7b62-4eca-9941-16449a43fff4",
         "coverImage": null
       }
     },
@@ -796,7 +796,7 @@
         "contemporary"
       ],
       "coordinate": {
-        "id": "0bd2ff1c-353b-4550-acc3-ac974a8b1969",
+        "id": "9ea3e9a4-a487-4ed4-a975-38200472b81f",
         "latitude": 30.5565,
         "longitude": 114.2648
       },
@@ -809,10 +809,10 @@
       "englishFriendly": true,
       "localTips": "Purpose-built ribbon-roofed space by Moon Lake; hosts the larger exhibitions.",
       "post": "wuhan-museums-and-art-galleries",
-      "updatedAt": "2026-11-15T07:21:29.343Z",
+      "updatedAt": "2026-11-15T08:00:45.283Z",
       "cityId": "wuhan",
       "media": {
-        "id": "089d923e-b569-4dad-810e-c66961eb4f65",
+        "id": "8a2514a5-dfac-433a-8d2b-236e36081e92",
         "coverImage": null
       }
     },
@@ -826,7 +826,7 @@
         "history"
       ],
       "coordinate": {
-        "id": "9574a91b-847f-406e-ae5d-a689dabca791",
+        "id": "9cc7dfd6-4486-46d8-b76f-d3272f1f724e",
         "latitude": 30.535,
         "longitude": 114.3257
       },
@@ -842,10 +842,10 @@
       "englishFriendly": true,
       "localTips": "1,600-year hillside monastery with a Song bell and Yuan pagoda; expect stairs.",
       "post": "wuhan-temples-guide",
-      "updatedAt": "2026-11-15T07:21:29.343Z",
+      "updatedAt": "2026-11-15T08:00:45.283Z",
       "cityId": "wuhan",
       "media": {
-        "id": "186de3a7-2b52-48f6-b730-fca4b1fcd31a",
+        "id": "aba031b3-b115-4b6a-b475-d1b88d2dc567",
         "coverImage": null
       }
     },
@@ -859,7 +859,7 @@
         "autumn"
       ],
       "coordinate": {
-        "id": "3a16dedd-f65c-4bc0-a49b-4d0cae1f6a7b",
+        "id": "7c466b7f-22cf-4b53-b769-9b37a7208008",
         "latitude": 30.5361,
         "longitude": 114.3223
       },
@@ -872,10 +872,10 @@
       "englishFriendly": true,
       "localTips": "Small steep hill next to Baotong Temple; late-November ginkgo with a rooftop view of Wuchang.",
       "post": "wuhan-parks-green-spaces",
-      "updatedAt": "2026-11-15T07:21:29.343Z",
+      "updatedAt": "2026-11-15T08:00:45.283Z",
       "cityId": "wuhan",
       "media": {
-        "id": "b6048960-f625-44b3-8d72-b5935329313e",
+        "id": "e7aeedfa-3da0-40f8-af74-86c486833702",
         "coverImage": null
       }
     },
@@ -889,7 +889,7 @@
         "local-life"
       ],
       "coordinate": {
-        "id": "1c28d11e-0014-4192-877e-0c27a3735b4c",
+        "id": "d786c671-7e2c-4a41-897d-713cb16759bb",
         "latitude": 30.6046,
         "longitude": 114.2999
       },
@@ -902,10 +902,10 @@
       "englishFriendly": true,
       "localTips": "Former 1902 racecourse turned park; ballroom dancers, caged birds and a Soviet-pilots memorial.",
       "post": "wuhan-parks-green-spaces",
-      "updatedAt": "2026-11-15T07:21:29.343Z",
+      "updatedAt": "2026-11-15T08:00:45.283Z",
       "cityId": "wuhan",
       "media": {
-        "id": "7ff16301-e43e-4327-8e6a-1d0fa75fe0a4",
+        "id": "14513b6c-a1e7-425f-a203-ac361aee8541",
         "coverImage": null
       }
     },
@@ -919,7 +919,7 @@
         "quiet"
       ],
       "coordinate": {
-        "id": "94c8cc6e-b88b-4849-8fad-3eb306ee5358",
+        "id": "b93c21c8-c598-4fc1-b548-e26a76e2c8f9",
         "latitude": 30.562,
         "longitude": 114.3435
       },
@@ -932,10 +932,10 @@
       "englishFriendly": true,
       "localTips": "Quiet lake park between East Lake and the Yangtze; come on a weekday morning to read.",
       "post": "wuhan-parks-green-spaces",
-      "updatedAt": "2026-11-15T07:21:29.343Z",
+      "updatedAt": "2026-11-15T08:00:45.283Z",
       "cityId": "wuhan",
       "media": {
-        "id": "8cc2caca-29a3-4740-8482-bdcdcdc2fae0",
+        "id": "79349402-e88c-43fd-99a5-19eb24656f43",
         "coverImage": null
       }
     },
@@ -950,7 +950,7 @@
         "architecture"
       ],
       "coordinate": {
-        "id": "46ef375d-170a-4c14-a68c-fdd8e43921ab",
+        "id": "fb741bde-de6b-4a22-986a-68c08d3205ca",
         "latitude": 30.5385,
         "longitude": 114.3647
       },
@@ -963,10 +963,10 @@
       "englishFriendly": true,
       "localTips": "Cherry Blossom Avenue peaks mid-to-late March; November brings ginkgo and fewer people. Drones not allowed.",
       "post": "wuhan-university-cherry-blossoms-campus",
-      "updatedAt": "2026-11-15T07:21:29.343Z",
+      "updatedAt": "2026-11-15T08:00:45.283Z",
       "cityId": "wuhan",
       "media": {
-        "id": "f7bc0fd3-5bae-4413-9f4a-87bf484162c1",
+        "id": "6bf30498-17fc-4da2-851c-ecfb466bad52",
         "coverImage": null
       }
     },
@@ -980,7 +980,7 @@
         "market"
       ],
       "coordinate": {
-        "id": "d5fcf022-3f15-498c-99eb-8aea77d6b631",
+        "id": "8bd3b795-9002-4e91-b126-83033b83e716",
         "latitude": 30.5969,
         "longitude": 114.2871
       },
@@ -996,10 +996,10 @@
       "englishFriendly": true,
       "localTips": "Wholesale crayfish source; operation and prices could not be verified, so confirm on the day.",
       "post": "wuhan-crayfish-summer-social-ritual",
-      "updatedAt": "2026-11-15T07:21:29.343Z",
+      "updatedAt": "2026-11-15T08:00:45.283Z",
       "cityId": "wuhan",
       "media": {
-        "id": "811ba1c1-3c21-48ef-8c62-5333c0d9bf35",
+        "id": "de02c31f-ccd7-4fb2-80c3-afe22736224b",
         "coverImage": null
       }
     },
@@ -1013,7 +1013,7 @@
         "market"
       ],
       "coordinate": {
-        "id": "f51e371b-2fd7-49b6-b01f-16a83359c782",
+        "id": "0b618473-236e-4d83-b160-cf84b6edbe83",
         "latitude": 30.5752,
         "longitude": 114.2652
       },
@@ -1029,10 +1029,10 @@
       "englishFriendly": true,
       "localTips": "One of Wuhan's oldest market areas, now mostly wholesale: fabric, bulk clothing, small goods. Chaotic by design.",
       "post": "wuhan-shopping-guide",
-      "updatedAt": "2026-11-15T07:21:29.343Z",
+      "updatedAt": "2026-11-15T08:00:45.283Z",
       "cityId": "wuhan",
       "media": {
-        "id": "9c4e1683-5882-49f1-a2f7-edd7b0214bde",
+        "id": "f0f3577d-5d98-40b9-a357-5c4f162a3b82",
         "coverImage": null
       }
     },
@@ -1046,7 +1046,7 @@
         "local"
       ],
       "coordinate": {
-        "id": "504d5043-15bb-4e7d-aea2-7671496d36be",
+        "id": "e8d4a59b-c363-41d9-9927-abe671dcf550",
         "latitude": 30.5701,
         "longitude": 114.2721
       },
@@ -1062,10 +1062,10 @@
       "englishFriendly": true,
       "localTips": "More local than the visitor streets: practical goods, older department stores, stationery.",
       "post": "wuhan-shopping-guide",
-      "updatedAt": "2026-11-15T07:21:29.343Z",
+      "updatedAt": "2026-11-15T08:00:45.283Z",
       "cityId": "wuhan",
       "media": {
-        "id": "cd63fa00-dccc-410b-9e7f-5ea02bdb58ad",
+        "id": "fcc5875f-95d8-4a6b-ade0-1a4ef980818c",
         "coverImage": null
       }
     },
@@ -1079,7 +1079,7 @@
         "night"
       ],
       "coordinate": {
-        "id": "6bd44ed7-d079-4fd2-996b-9f56c4e3f1aa",
+        "id": "553a8f82-8293-4e0d-8974-0a998702a3c7",
         "latitude": 30.5308,
         "longitude": 114.3353
       },
@@ -1094,10 +1094,10 @@
       "englishFriendly": true,
       "localTips": "Key venue of the Wuhan punk scene; the surrounding streets fill with small bars on show nights.",
       "post": "wuhan-punk-rock-capital",
-      "updatedAt": "2026-11-15T07:21:29.343Z",
+      "updatedAt": "2026-11-15T08:00:45.283Z",
       "cityId": "wuhan",
       "media": {
-        "id": "a6324399-86c4-41f5-bf20-8ea1fdfa0154",
+        "id": "b36c72dc-6cfd-4b58-86a7-3b9dbd911392",
         "coverImage": null
       }
     },
@@ -1111,7 +1111,7 @@
         "practical"
       ],
       "coordinate": {
-        "id": "387fb481-8db3-44d3-91b1-bc06cae4221a",
+        "id": "46e5848f-3571-4393-b82c-2334bf4c88c4",
         "latitude": 30.5836,
         "longitude": 114.2557
       },
@@ -1128,10 +1128,10 @@
       "englishFriendly": true,
       "localTips": "Email ims@tjh.tjmu.edu.cn (Hankou) or ggims@tjh.tjmu.edu.cn (Guanggu). Email beats phone for English.",
       "post": "wuhan-healthcare-foreigner-guide",
-      "updatedAt": "2026-11-15T07:21:29.343Z",
+      "updatedAt": "2026-11-15T08:00:45.283Z",
       "cityId": "wuhan",
       "media": {
-        "id": "b8c976e0-4a3b-47b7-9d18-c2ea1649e15c",
+        "id": "58d0eb8e-23d5-4c82-8e5f-4c41d277a151",
         "coverImage": null
       }
     },
@@ -1145,7 +1145,7 @@
         "practical"
       ],
       "coordinate": {
-        "id": "4b99eb73-3684-40cb-9f88-e1213ec8f83d",
+        "id": "5a3ce2c9-ba5e-48e0-b8c9-1898ddebda53",
         "latitude": 30.5902,
         "longitude": 114.2817
       },
@@ -1162,10 +1162,10 @@
       "englishFriendly": true,
       "localTips": "Appointment line 027-85726646; 24h emergency 18302702030. English-speaking nurses, separate waiting area.",
       "post": "wuhan-healthcare-foreigner-guide",
-      "updatedAt": "2026-11-15T07:21:29.343Z",
+      "updatedAt": "2026-11-15T08:00:45.283Z",
       "cityId": "wuhan",
       "media": {
-        "id": "12e6dd7a-f972-4a6c-a8f4-c0945d643475",
+        "id": "5c612c59-5fdb-434f-b5a7-f38f985618ac",
         "coverImage": null
       }
     },
@@ -1179,7 +1179,7 @@
         "viewpoint"
       ],
       "coordinate": {
-        "id": "77128443-837d-40b1-a332-ee07ab02c731",
+        "id": "f5db9885-1286-429e-9fb7-01cb64ad7364",
         "latitude": 30.5554,
         "longitude": 114.2762
       },
@@ -1192,10 +1192,10 @@
       "englishFriendly": true,
       "localTips": "Forested hill between the two rivers with a view of the confluence; pairs with Qingchuan Pavilion below.",
       "post": "two-rivers-three-towns-wuhan",
-      "updatedAt": "2026-11-15T07:21:29.343Z",
+      "updatedAt": "2026-11-15T08:00:45.283Z",
       "cityId": "wuhan",
       "media": {
-        "id": "ced9ffa2-2d80-4b32-9def-c3ae81fcacca",
+        "id": "a2597328-ca7a-4aee-94d4-0dba5a3bc695",
         "coverImage": null
       }
     },
@@ -1209,7 +1209,7 @@
         "viewpoint"
       ],
       "coordinate": {
-        "id": "c0799b55-4df2-44af-8f3f-84754e580cea",
+        "id": "94bbae4a-d3bf-4422-8d75-f99991b9101e",
         "latitude": 30.5653,
         "longitude": 114.3378
       },
@@ -1224,10 +1224,10 @@
       "englishFriendly": true,
       "localTips": "Tallest completed building in Wuhan and central China at about 475 m; bring ID if going up.",
       "post": "wuhan-skyscrapers-and-skyline",
-      "updatedAt": "2026-11-15T07:21:29.343Z",
+      "updatedAt": "2026-11-15T08:00:45.283Z",
       "cityId": "wuhan",
       "media": {
-        "id": "e0432b76-2558-43aa-97a1-c478296f1a28",
+        "id": "56f23d25-7f09-40c4-990b-2e231a0b4302",
         "coverImage": null
       }
     },
@@ -1241,7 +1241,7 @@
         "season"
       ],
       "coordinate": {
-        "id": "d5940c5d-541a-4de2-936e-bcceff48ead1",
+        "id": "82926f58-08c1-46c9-97bb-6627c966b0da",
         "latitude": 30.5518,
         "longitude": 114.4285
       },
@@ -1256,10 +1256,10 @@
       "englishFriendly": true,
       "localTips": "Plum blossoms can appear while the city still feels cold; calmer than the spring cherry rush.",
       "post": "wuhan-flowers-calendar",
-      "updatedAt": "2026-11-15T07:21:29.343Z",
+      "updatedAt": "2026-11-15T08:00:45.283Z",
       "cityId": "wuhan",
       "media": {
-        "id": "2c55baef-490e-45a0-8508-85b90db74195",
+        "id": "6753adc5-2040-46d0-9e49-622cd3b485d3",
         "coverImage": null
       }
     },
@@ -1272,7 +1272,7 @@
         "nature"
       ],
       "coordinate": {
-        "id": "f1fb8dd9-c734-4c70-badf-8057b200271b",
+        "id": "c4bfab9e-5d0c-42c8-9093-5675f8dc2e85",
         "latitude": 30.5383,
         "longitude": 114.4165
       },
@@ -1287,10 +1287,10 @@
       "englishFriendly": true,
       "localTips": "CAS garden by East Lake; azalea and seasonal displays in spring.",
       "post": "wuhan-flowers-calendar",
-      "updatedAt": "2026-11-15T07:21:29.343Z",
+      "updatedAt": "2026-11-15T08:00:45.283Z",
       "cityId": "wuhan",
       "media": {
-        "id": "a412e1fa-c90d-4c1a-b96b-c744747cbf77",
+        "id": "48c46ec7-55f1-4e74-a85e-37d008726c7e",
         "coverImage": null
       }
     }
