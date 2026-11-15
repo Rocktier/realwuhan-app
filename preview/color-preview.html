@@ -62,6 +62,11 @@
   .nvb { display:flex; align-items:center; gap:8px; padding:8px 14px 12px; }
   .nvb .back { width:36px; height:36px; display:flex; align-items:center; justify-content:center; color:var(--accent); }
   .nvb .back svg { width:18px; height:18px; }
+  /* Apple-standard back control: leading glass capsule, left chevron (tap area 44x36 + hitSlop) */
+  .nvb .back { min-width:44px; height:36px; padding:0 12px 0 8px; border-radius:999px;
+    background:rgba(255,255,255,0.72); border:1px solid rgba(24,32,52,0.10);
+    backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); box-shadow:0 2px 8px rgba(24,32,52,0.08); }
+
   .nvb .ttl { flex:1; text-align:center; font-size:17px; font-weight:600; }
   .nvb .act { min-width:36px; display:flex; justify-content:flex-end; gap:8px; color:var(--accent); }
   .nvb .act svg { width:19px; height:19px; }
@@ -159,8 +164,8 @@
     <div class="nt">Places</div>
     <div class="row" style="margin-bottom:12px;">
       <div class="row c2 t3" style="flex:1;background:#FFFFFF;border:1px solid var(--line);border-radius:12px;padding:10px 12px;gap:8px;"><svg class="ic" style="color:var(--accent);"><use href="#i-search"/></svg>Search places</div>
-      <div class="ib"><svg><use href="#i-map"/></svg></div>
-      <div class="ib"><svg><use href="#i-loc"/></svg></div>
+      <div class="ib" role="button" aria-label="Toggle map view"><svg><use href="#i-map"/></svg></div>
+      <div class="ib" role="button" aria-label="Sort: nearest first"><svg><use href="#i-loc"/></svg></div>
     </div>
     <div style="display:flex;gap:8px;overflow-x:auto;padding-bottom:14px;">
       <span class="chip" style="background:var(--accent);color:#fff;">All · 40</span>
@@ -218,6 +223,11 @@
   .nvb { display:flex; align-items:center; gap:8px; padding:8px 14px 12px; }
   .nvb .back { width:36px; height:36px; display:flex; align-items:center; justify-content:center; color:var(--accent); }
   .nvb .back svg { width:18px; height:18px; }
+  /* Apple-standard back control: leading glass capsule, left chevron (tap area 44x36 + hitSlop) */
+  .nvb .back { min-width:44px; height:36px; padding:0 12px 0 8px; border-radius:999px;
+    background:rgba(255,255,255,0.72); border:1px solid rgba(24,32,52,0.10);
+    backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); box-shadow:0 2px 8px rgba(24,32,52,0.08); }
+
   .nvb .ttl { flex:1; text-align:center; font-size:17px; font-weight:600; }
   .nvb .act { min-width:36px; display:flex; justify-content:flex-end; gap:8px; color:var(--accent); }
   .nvb .act svg { width:19px; height:19px; }
@@ -228,28 +238,29 @@
 </style>
 <svg width="0" height="0" style="position:absolute">
   <defs>
-    <g id="i-house" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V20h13V9.5"/></g>
-    <g id="i-book" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 18.5V5.5"/><path d="M9 8h7M9 11.5h5"/></g>
-    <g id="i-pin" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.2-6.5-10a6.5 6.5 0 0 1 13 0c0 4.8-6.5 10-6.5 10z"/><circle cx="12" cy="10.6" r="2.2"/></g>
-    <g id="i-shield" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 2.8v5.4c0 4.6-3 7.9-7 9.8-4-1.9-7-5.2-7-9.8V5.8z"/><path d="M9.2 12.2l2 2 3.6-4"/></g>
-    <g id="i-gear" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M4.3 7.5l2.6 1.5M17.1 15l2.6 1.5M4.3 16.5 6.9 15M17.1 9l2.6-1.5"/></g>
-    <g id="i-star" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="m12 3.6 2.6 5.3 5.8.9-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.9z"/></g>
-    <g id="i-star-f" fill="currentColor"><path d="m12 3.6 2.6 5.3 5.8.9-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.9z"/></g>
-    <g id="i-search" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></g>
-    <g id="i-map" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3.5 6v14L9 18l6 2 5.5-2V4L15 6z"/><path d="M9 4v14M15 6v14"/></g>
-    <g id="i-loc" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.4"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3"/></g>
-    <g id="i-clock" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5.2l3.2 2"/></g>
-    <g id="i-ticket" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2.2a1.8 1.8 0 0 0 0 3.6V16a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2.2a1.8 1.8 0 0 0 0-3.6z"/><path d="M14 6v12" stroke-dasharray="2.4 3"/></g>
-    <g id="i-tram" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5.5" y="4" width="13" height="12" rx="2.5"/><path d="M9 2.5 7.5 4M15 2.5 16.5 4M5.5 10.5h13M9.5 19.5 8 21.5M14.5 19.5 16 21.5M9 13.2h.01M15 13.2h.01"/></g>
-    <g id="i-timer" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.6 1.8M9.5 2.5h5"/></g>
-    <g id="i-chev" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></g>
-    <g id="i-refresh" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 3v4h-4"/></g>
-    <g id="i-upright" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6"/><path d="M9 6h9v9"/></g>
-    <g id="i-check-c" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="m8.4 12.2 2.4 2.4 4.8-5"/></g>
-    <g id="i-plus" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></g>
-    <g id="i-bulb" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 18h5M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/></g>
-    <g id="i-backpack" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8a5 5 0 0 1 10 0v13H7z"/><path d="M7 13h10M9.5 8V6a2.5 2.5 0 0 1 5 0v2M10 17h4"/></g>
-    <g id="i-x" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></g>
+    <symbol id="i-house" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V20h13V9.5"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 18.5V5.5"/><path d="M9 8h7M9 11.5h5"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.2-6.5-10a6.5 6.5 0 0 1 13 0c0 4.8-6.5 10-6.5 10z"/><circle cx="12" cy="10.6" r="2.2"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 2.8v5.4c0 4.6-3 7.9-7 9.8-4-1.9-7-5.2-7-9.8V5.8z"/><path d="M9.2 12.2l2 2 3.6-4"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M4.3 7.5l2.6 1.5M17.1 15l2.6 1.5M4.3 16.5 6.9 15M17.1 9l2.6-1.5"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="m12 3.6 2.6 5.3 5.8.9-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.9z"/></symbol>
+    <symbol id="i-star-f" viewBox="0 0 24 24" fill="currentColor"><path d="m12 3.6 2.6 5.3 5.8.9-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.9z"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></symbol>
+    <symbol id="i-map" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3.5 6v14L9 18l6 2 5.5-2V4L15 6z"/><path d="M9 4v14M15 6v14"/></symbol>
+    <symbol id="i-loc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.4"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5.2l3.2 2"/></symbol>
+    <symbol id="i-ticket" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2.2a1.8 1.8 0 0 0 0 3.6V16a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2.2a1.8 1.8 0 0 0 0-3.6z"/><path d="M14 6v12" stroke-dasharray="2.4 3"/></symbol>
+    <symbol id="i-tram" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5.5" y="4" width="13" height="12" rx="2.5"/><path d="M9 2.5 7.5 4M15 2.5 16.5 4M5.5 10.5h13M9.5 19.5 8 21.5M14.5 19.5 16 21.5M9 13.2h.01M15 13.2h.01"/></symbol>
+    <symbol id="i-timer" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.6 1.8M9.5 2.5h5"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="i-chevleft" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 3v4h-4"/></symbol>
+    <symbol id="i-upright" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6"/><path d="M9 6h9v9"/></symbol>
+    <symbol id="i-check-c" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="m8.4 12.2 2.4 2.4 4.8-5"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-bulb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 18h5M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/></symbol>
+    <symbol id="i-backpack" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8a5 5 0 0 1 10 0v13H7z"/><path d="M7 13h10M9.5 8V6a2.5 2.5 0 0 1 5 0v2M10 17h4"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></symbol>
   </defs>
 </svg>
 
@@ -258,7 +269,7 @@
   <div class="sb"><span>9:41</span><span>100%&#9889;</span></div>
   <div class="ct np">
     <div class="nvb">
-      <span class="back"><svg><use href="#i-chev"/></svg></span>
+      <span class="back" role="button" aria-label="Back"><svg><use href="#i-chevleft"/></svg></span>
       <span class="ttl">Yellow Crane Tower</span>
       <span class="act"></span>
     </div>
@@ -350,7 +361,7 @@
   <div class="sb"><span>9:41</span><span>100%&#9889;</span></div>
   <div class="ct">
     <div class="nvb">
-      <span class="back"><svg><use href="#i-chev"/></svg></span>
+      <span class="back" role="button" aria-label="Back"><svg><use href="#i-chevleft"/></svg></span>
       <span class="ttl">Wuhan Weekend</span>
       <span class="act"><span class="txt">Edit</span></span>
     </div>
@@ -445,7 +456,7 @@
     2) Shadows soften to the light-mode values above; nothing else moves.
     3) Map gets a light style JSON (<code>wuhan-map-style-light.json</code>: #EEF0F3 land, #C9DCE8 water, white roads); the view picks it with the SwiftUI <code>colorScheme</code> environment.
     4) Contrast re-checked: #111114 on #FFF = 17.9:1; secondary 7.5:1; tertiary 4.6:1 — all pass.
-    5) The app icon (blue on white) now matches the in-app accent exactly.
+    5) The app icon (blue on white) now matches the in-app accent exactly. v3 fixes: sprite icons scale correctly at every size (symbol viewBox), and the back control uses the Apple idiom — left chevron in a leading glass capsule (44pt tap area, 36pt visual + hitSlop), centered title.
   </div>
 </div>
 </body>
