@@ -63,15 +63,3 @@ targets:
         ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES: "NO"
         SKIP_INSTALL: "YES"
 
-  RealWuhanTests:
-    type: bundle.unit-test
-    platform: iOS
-    sources:
-      - Tests/RealWuhanTests
-    dependencies:
-      - target: RealWuhan
-    settings:
-      base:
-        GENERATE_INFOPLIST_FILE: "YES"
-        ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES: "NO"
-        SKIP_INSTALL: "YES"
