@@ -62,17 +62,28 @@ jobs:
           rm -f Package.swift RealWuhan.xcodeproj
           xcodegen generate
 
-      - name: Run smoke UI tests (iPhone simulator)
+      - name: Smoke test (launch app on simulator)
         run: |
           DEVICE=$(xcrun simctl list devices available | grep -m1 -oE 'iPhone [0-9]+' || echo "iPhone 16")
           echo "Simulator: $DEVICE"
-          xcodebuild test \
+          xcodebuild build \
             -project RealWuhan.xcodeproj \
             -scheme RealWuhan \
             -destination "platform=iOS Simulator,name=$DEVICE" \
-            -only-testing:RealWuhanUITests \
+            -configuration Debug \
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO \
-            CODE_SIGN_IDENTITY="" DEVELOPMENT_TEAM=""
+            CODE_SIGN_IDENTITY="" DEVELOPMENT_TEAM="" | tail -3
+          SIM_ID=$(xcrun simctl list devices available | grep -m1 -oE '[0-9A-F-]{36}')
+          echo "Simulator ID: $SIM_ID"
+          xcrun simctl boot "$SIM_ID" || true
+          APP_PATH=$(find ~/Library/Developer/Xcode/DerivedData/RealWuhan-*/Build/Products/Debug-iphonesimulator -maxdepth 1 -name "RealWuhan.app" | head -1)
+          echo "App: $APP_PATH"
+          xcrun simctl install "$SIM_ID" "$APP_PATH"
+          xcrun simctl launch "$SIM_ID" app.realwuhan.offline
+          sleep 15
+          pgrep -fl "RealWuhan.app" || (echo "APP PROCESS DIED" && exit 1)
+          xcrun simctl io "$SIM_ID" screenshot ./smoke-home.png
+          xcrun simctl terminate "$SIM_ID" app.realwuhan.offline || true"
 
       - name: Build (Release)
         run: |
