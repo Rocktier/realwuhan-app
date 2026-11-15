@@ -62,6 +62,18 @@ jobs:
           rm -f Package.swift RealWuhan.xcodeproj
           xcodegen generate
 
+      - name: Run smoke UI tests (iPhone simulator)
+        run: |
+          DEVICE=$(xcrun simctl list devices available | grep -m1 -oE 'iPhone [0-9]+' || echo "iPhone 16")
+          echo "Simulator: $DEVICE"
+          xcodebuild test \
+            -project RealWuhan.xcodeproj \
+            -scheme RealWuhan \
+            -destination "platform=iOS Simulator,name=$DEVICE" \
+            -only-testing:RealWuhanUITests \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" DEVELOPMENT_TEAM=""
+
       - name: Build (Release)
         run: |
           xcodebuild build \
