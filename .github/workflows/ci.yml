@@ -83,7 +83,7 @@ jobs:
           sleep 15
           pgrep -fl "RealWuhan.app" || (echo "APP PROCESS DIED" && exit 1)
           xcrun simctl io "$SIM_ID" screenshot ./smoke-home.png
-          xcrun simctl terminate "$SIM_ID" app.realwuhan.offline || true"
+          xcrun simctl terminate "$SIM_ID" app.realwuhan.offline || true
 
       - name: Build (Release)
         run: |
