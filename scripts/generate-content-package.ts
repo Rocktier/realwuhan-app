@@ -18,6 +18,7 @@ const guideFiles = new Set([
   "food-guide.json",
   "internet-guide.json",
   "weather-guide.json",
+  "wuhan-core.pmtiles",
 ]);
 fs.mkdirSync(outDir, { recursive: true });
 for (const entry of fs.readdirSync(outDir)) {
