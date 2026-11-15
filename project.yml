@@ -33,6 +33,7 @@ targets:
     sources:
       - Sources/RealWuhan
       - RealWuhan/Info.plist
+      - RealWuhan/Assets.xcassets
       - content
       - path: scripts/wuhan-map-style.json
         buildPhase: resources
