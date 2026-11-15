@@ -43,6 +43,7 @@ targets:
       path: RealWuhan/Info.plist
     settings:
       base:
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         INFOPLIST_KEY_UILaunchScreen_Generation: "NO"
         INFOPLIST_KEY_UIApplicationSceneManifest_Generation: "NO"
         SWIFT_INSTALL_MODULES: "NO"
