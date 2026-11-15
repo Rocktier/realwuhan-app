@@ -155,6 +155,8 @@ struct HomeView: View {
     private var homeContent: some View {
             ScrollView {
                 VStack(spacing: DesignSystem.Space.xl) {
+                    heroHeader
+
                     if let article = viewModel.featuredArticle {
                         featuredCard(article)
                     }
@@ -234,6 +236,38 @@ struct HomeView: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(DesignSystem.Space.lg)
         .nothingCard()
+    }
+
+    // MARK: - Hero header
+
+    private var heroHeader: some View {
+        ZStack(alignment: .bottomLeading) {
+            Image("HeroBridge")
+                .resizable()
+                .scaledToFill()
+                .frame(maxWidth: .infinity)
+                .frame(height: 200)
+                .clipped()
+                .overlay(
+                    LinearGradient(
+                        colors: [.clear, .black.opacity(0.55)],
+                        startPoint: .center,
+                        endPoint: .bottom
+                    )
+                )
+            VStack(alignment: .leading, spacing: 4) {
+                Text("WUHAN · CHINA")
+                    .font(.caption2.weight(.bold))
+                    .tracking(2)
+                    .foregroundStyle(.white.opacity(0.85))
+                Text("The city between two rivers")
+                    .font(.title3.weight(.bold))
+                    .foregroundStyle(.white)
+            }
+            .padding(18)
+        }
+        .clipShape(RoundedRectangle(cornerRadius: DesignSystem.Radius.lg, style: .continuous))
+        .accessibilityHidden(true)
     }
 
     // MARK: - Quick access
