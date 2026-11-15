@@ -62,7 +62,6 @@ targets:
         GENERATE_INFOPLIST_FILE: "YES"
         ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES: "NO"
         SKIP_INSTALL: "YES"
-        TEST_TARGET_NAME: RealWuhan
 
   RealWuhanTests:
     type: bundle.unit-test
