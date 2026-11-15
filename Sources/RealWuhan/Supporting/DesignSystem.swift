@@ -113,6 +113,33 @@ extension View {
                 .shadow(color: .black.opacity(0.18), radius: 16, x: 0, y: 8)
         )
     }
+
+    /// Glass card (毛玻璃): ultra-thin material + 0.5px inner highlight + soft shadow.
+    /// Use where content floats over imagery or color; keep ≤3 glass layers per screen.
+    func glassCard(cornerRadius: CGFloat = DesignSystem.Radius.lg) -> some View {
+        background(
+            RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
+                .fill(.ultraThinMaterial)
+                .shadow(color: .black.opacity(0.18), radius: 16, x: 0, y: 8)
+        )
+        .overlay(
+            RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
+                .strokeBorder(Color.white.opacity(0.14), lineWidth: 0.5)
+        )
+    }
+
+    /// Thin glass: for search fields, banners and secondary list rows.
+    func glassThin(cornerRadius: CGFloat = DesignSystem.Radius.md) -> some View {
+        background(
+            RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
+                .fill(.thinMaterial)
+                .shadow(color: .black.opacity(0.12), radius: 12, x: 0, y: 6)
+        )
+        .overlay(
+            RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
+                .strokeBorder(Color.white.opacity(0.14), lineWidth: 0.5)
+        )
+    }
 }
 
 // MARK: - Modifiers
@@ -156,7 +183,7 @@ struct FloatingOfflineBanner: ViewModifier {
                     }
                     .padding(.horizontal, DesignSystem.Space.md)
                     .padding(.vertical, 12)
-                    .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: DesignSystem.Radius.md, style: .continuous))
+                    .background(.thinMaterial, in: RoundedRectangle(cornerRadius: DesignSystem.Radius.md, style: .continuous))
                     .padding(.horizontal, DesignSystem.Space.md)
                     .padding(.top, DesignSystem.Space.xs)
                 }

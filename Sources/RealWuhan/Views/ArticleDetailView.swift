@@ -64,6 +64,7 @@ struct ArticleDetailView: View {
             .padding(.bottom, DesignSystem.Space.xxl)
         }
         .navigationTitle("Story")
+        .toolbarBackground(.ultraThinMaterial, for: .bottomBar)
         .modernListBackground()
         .toolbar {
             #if os(iOS)

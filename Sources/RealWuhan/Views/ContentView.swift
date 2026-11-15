@@ -13,26 +13,32 @@ struct ContentView: View {
             HomeView(tabSelection: $selection)
                 .tabItem { Label("Home", systemImage: "house") }
                 .tag(Tab.home)
+                .toolbarBackground(.ultraThinMaterial, for: .tabBar)
 
             ArticleListView()
                 .tabItem { Label("Stories", systemImage: "book") }
                 .tag(Tab.stories)
+                .toolbarBackground(.ultraThinMaterial, for: .tabBar)
 
             PlacesView()
                 .tabItem { Label("Places", systemImage: "map") }
                 .tag(Tab.places)
+                .toolbarBackground(.ultraThinMaterial, for: .tabBar)
 
             SurvivalView()
                 .tabItem { Label("Survival", systemImage: "shield") }
                 .tag(Tab.survival)
+                .toolbarBackground(.ultraThinMaterial, for: .tabBar)
 
             PlanTabView()
                 .tabItem { Label("Plan", systemImage: "map") }
                 .tag(Tab.plan)
+                .toolbarBackground(.ultraThinMaterial, for: .tabBar)
 
             SettingsView()
                 .tabItem { Label("Settings", systemImage: "gearshape") }
                 .tag(Tab.settings)
+                .toolbarBackground(.ultraThinMaterial, for: .tabBar)
         }
         .tint(DesignSystem.accent)
         #if os(iOS)

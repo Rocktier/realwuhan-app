@@ -324,7 +324,7 @@ struct PlacesView: View {
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(DesignSystem.Space.lg)
-            .nothingCard()
+            .glassCard()
         }
         .buttonStyle(.plain)
         #if os(iOS)
