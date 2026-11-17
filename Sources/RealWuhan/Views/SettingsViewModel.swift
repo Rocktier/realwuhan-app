@@ -4,11 +4,9 @@ import SwiftUI
 @MainActor
 final class SettingsViewModel: ObservableObject {
     @AppStorage("contentVersion") private var storedContentVersion = ""
-    @AppStorage("packageVersion") private var storedPackageVersion = ""
     @AppStorage("lastRefreshDate") private var storedLastRefreshDate = ""
 
     @Published var contentVersion = ""
-    @Published var packageVersion = ""
     @Published var lastRefreshDate = ""
     @Published var isRefreshing = false
     @Published var errorMessage: String?
@@ -48,7 +46,6 @@ final class SettingsViewModel: ObservableObject {
         // First try persisted versions from previous refreshes
         if !storedContentVersion.isEmpty {
             contentVersion = storedContentVersion
-            packageVersion = storedPackageVersion
             lastRefreshDate = storedLastRefreshDate
             return
         }
@@ -61,8 +58,6 @@ final class SettingsViewModel: ObservableObject {
             contentVersion = await client.bundledContentVersion
             storedContentVersion = contentVersion
         }
-        packageVersion = manifest?.cities.first?.version ?? "—"
-        storedPackageVersion = packageVersion
     }
 
     func refreshContent() async {
@@ -84,10 +79,6 @@ final class SettingsViewModel: ObservableObject {
             _ = try? await placeRepo.fetchPlaces()
             _ = try? await tipRepo.fetchTips()
 
-            if let summary = manifest.cities.first {
-                packageVersion = summary.version
-                storedPackageVersion = summary.version
-            }
             errorMessage = nil
         } catch {
             // Fall back to bundled content when remote refresh fails
@@ -95,10 +86,6 @@ final class SettingsViewModel: ObservableObject {
             if let version = manifest?.contentVersion {
                 contentVersion = version
                 storedContentVersion = version
-            }
-            if let summary = manifest?.cities.first {
-                packageVersion = summary.version
-                storedPackageVersion = summary.version
             }
             let formatter = DateFormatter()
             formatter.dateStyle = .medium

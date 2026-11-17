@@ -83,7 +83,6 @@ struct SettingsView: View {
 
             VStack(alignment: .leading, spacing: DesignSystem.Space.md) {
                 settingsRow(title: "Content version", value: viewModel.contentVersion)
-                settingsRow(title: "Package version", value: viewModel.packageVersion)
             }
             .padding(DesignSystem.Space.lg)
             .nothingCard(cornerRadius: DesignSystem.Radius.md)

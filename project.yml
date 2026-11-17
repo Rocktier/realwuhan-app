@@ -45,7 +45,7 @@ targets:
       properties:
         CFBundleIconName: AppIcon
         CFBundleShortVersionString: "1.0"
-        CFBundleVersion: "1"
+        CFBundleVersion: "2"
         ITSAppUsesNonExemptEncryption: false
         NSLocationWhenInUseUsageDescription: Shows how far each place is from you and sorts nearby places first. Location is used only in the foreground and is never transmitted.
         UILaunchScreen: {}

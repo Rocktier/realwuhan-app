@@ -7,13 +7,10 @@ final class HomeViewModel: ObservableObject {
     @Published var isLoading = false
     @Published var errorMessage: String?
     @Published var remoteRefreshDate: Date?
-    @Published var packageVersion: String?
 
     @Published var appVersion: String = {
         Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "?"
     }()
-
-    let packageViewModel: PackageViewModel
 
     var featuredArticle: ArticleSummary? {
         manifest?.latestArticles.first ?? (try? FileCacheStore.shared.loadArticles())?.first
@@ -32,11 +29,9 @@ final class HomeViewModel: ObservableObject {
             client: ContentClient.shared,
             cache: FileCacheStore.shared
         ),
-        packageViewModel: PackageViewModel? = nil
     ) {
         self.client = client
         self.articleRepo = articleRepo
-        self.packageViewModel = packageViewModel ?? PackageViewModel()
     }
 
     func load() async {
@@ -61,7 +56,6 @@ final class HomeViewModel: ObservableObject {
     @MainActor
     private func applyVersions(from manifest: ContentManifest?) async {
         self.bundledContentVersion = await client.bundledContentVersion
-        self.packageVersion = manifest?.cities.first?.version
     }
 }
 
@@ -164,8 +158,6 @@ struct HomeView: View {
                     quickAccessSection
 
                     statusSection
-
-                    offlinePackageSection
 
                     bookmarksSection
                 }
@@ -328,9 +320,6 @@ struct HomeView: View {
                     value: viewModel.isOnline ? "Synced" : "Offline",
                     tint: viewModel.isOnline ? DesignSystem.warmGreen : DesignSystem.textTertiary
                 )
-                if let pkg = viewModel.packageVersion {
-                    statusRow(title: "City package", value: pkg)
-                }
             }
             .padding(DesignSystem.Space.lg)
             .nothingCard()
@@ -347,99 +336,6 @@ struct HomeView: View {
             Text(value)
                 .font(DesignSystem.Typeface.subheadline.weight(.medium))
                 .foregroundStyle(tint)
-        }
-    }
-
-    // MARK: - Offline package
-
-    @ViewBuilder
-    private var offlinePackageSection: some View {
-        VStack(alignment: .leading, spacing: DesignSystem.Space.sm) {
-            DesignSystem.sectionLabel("Offline package")
-
-            if viewModel.packageViewModel.isInstalled {
-                VStack(alignment: .leading, spacing: DesignSystem.Space.md) {
-                    HStack(spacing: DesignSystem.Space.md) {
-                        Image(systemName: "checkmark.circle.fill")
-                            .font(.title2)
-                            .foregroundStyle(DesignSystem.warmGreen)
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text("Package installed")
-                                .font(DesignSystem.Typeface.headline)
-                                .foregroundStyle(DesignSystem.textPrimary)
-                            if let v = viewModel.packageVersion {
-                                Text("Version \(v)")
-                                    .font(DesignSystem.Typeface.caption)
-                                    .foregroundStyle(DesignSystem.textTertiary)
-                            }
-                        }
-                        Spacer()
-                    }
-
-                    Button(role: .destructive) {
-                        viewModel.packageViewModel.remove()
-                    } label: {
-                        Text("Remove package")
-                            .font(DesignSystem.Typeface.subheadline.weight(.medium))
-                    }
-                    .disabled(viewModel.packageViewModel.isDownloading)
-                    .buttonStyle(.plain)
-                }
-                .padding(DesignSystem.Space.lg)
-                .nothingCard()
-            } else {
-                VStack(alignment: .leading, spacing: DesignSystem.Space.md) {
-                    VStack(alignment: .leading, spacing: DesignSystem.Space.xs) {
-                        Text("Download Wuhan package")
-                            .font(DesignSystem.Typeface.headline)
-                            .foregroundStyle(DesignSystem.textPrimary)
-                    Text("Stories, places, and survival tips available without mobile data.")
-                        .font(DesignSystem.Typeface.body)
-                        .foregroundStyle(DesignSystem.textSecondary)
-
-                    if !networkMonitor.isOnline {
-                        Text("Connect to Wi-Fi or cellular to download.")
-                            .font(DesignSystem.Typeface.caption)
-                            .foregroundStyle(DesignSystem.warmAmber)
-                            .padding(.top, DesignSystem.Space.xs)
-                    }
-                    }
-
-                    Button {
-                        guard let summary = viewModel.manifest?.cities.first else { return }
-                        Task { await viewModel.packageViewModel.download(from: summary.downloadURL, checksum: summary.checksum) }
-                    } label: {
-                        HStack {
-                            if viewModel.packageViewModel.isDownloading {
-                                ProgressView(value: viewModel.packageViewModel.downloadProgress)
-                                    .tint(.black)
-                            } else {
-                                Image(systemName: "arrow.down.circle.fill")
-                            }
-                            Text(viewModel.packageViewModel.downloadLabel.isEmpty ? "Download" : viewModel.packageViewModel.downloadLabel)
-                                .font(DesignSystem.Typeface.subheadline.weight(.medium))
-                        }
-                        .frame(maxWidth: .infinity)
-                        .padding(.vertical, 14)
-                    }
-                    .buttonStyle(.plain)
-                    .tint(.black)
-                    .background(
-                        RoundedRectangle(cornerRadius: DesignSystem.Radius.md, style: .continuous)
-                            .fill(DesignSystem.accent)
-                    )
-                    .disabled(viewModel.packageViewModel.isDownloading || viewModel.isLoading || !networkMonitor.isOnline)
-                }
-                .padding(DesignSystem.Space.lg)
-                .nothingCard()
-            }
-
-            if let error = viewModel.packageViewModel.errorMessage {
-                Text(error)
-                    .font(DesignSystem.Typeface.caption)
-                    .foregroundStyle(DesignSystem.warmRed)
-                    .padding(.top, DesignSystem.Space.xs)
-            }
         }
     }
 
