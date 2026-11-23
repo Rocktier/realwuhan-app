@@ -3,23 +3,15 @@ import Foundation
 actor ContentClient {
     static let shared = ContentClient()
 
-    let session: URLSession
     nonisolated let decoder: JSONDecoder
 
     init(
-        session: URLSession = {
-            let config = URLSessionConfiguration.default
-            config.urlCache = URLCache(memoryCapacity: 10_000_000, diskCapacity: 50_000_000, diskPath: "pocketwuhan-cache")
-            config.requestCachePolicy = .returnCacheDataElseLoad
-            return URLSession(configuration: config)
-        }(),
         decoder: JSONDecoder = {
             let decoder = JSONDecoder()
             decoder.dateDecodingStrategy = .iso8601
             return decoder
         }()
     ) {
-        self.session = session
         self.decoder = decoder
     }
 
@@ -51,36 +43,6 @@ actor ContentClient {
         return bundledTips()
     }
 
-    func fetchManifest() async throws -> ContentManifest {
-        let url = Config.baseURL.appendingPathComponent(Config.manifestPath)
-        let (data, _) = try await session.data(from: url)
-        return try decoder.decode(ContentManifest.self, from: data)
-    }
-
-    func fetchArticles() async throws -> [ArticleSummary] {
-        let url = Config.baseURL.appendingPathComponent("\(Config.contentPath)/articles.json")
-        let (data, _) = try await session.data(from: url)
-        return try decoder.decode([ArticleSummary].self, from: data)
-    }
-
-    func fetchPlaces() async throws -> [Place] {
-        let url = Config.baseURL.appendingPathComponent("\(Config.contentPath)/places.json")
-        let (data, _) = try await session.data(from: url)
-        return try decoder.decode([Place].self, from: data)
-    }
-
-    func fetchTips() async throws -> [Tip] {
-        let url = Config.baseURL.appendingPathComponent("\(Config.contentPath)/tips.json")
-        let (data, _) = try await session.data(from: url)
-        return try decoder.decode([Tip].self, from: data)
-    }
-
-    func fetchArticleDetail(slug: String) async throws -> Article? {
-        let url = Config.baseURL.appendingPathComponent("\(Config.contentPath)/articles/\(slug).json")
-        let (data, _) = try await session.data(from: url)
-        return try decoder.decode(Article.self, from: data)
-    }
-
     var bundledContentVersion: String {
         contentVersionString(from: bundledManifest()?.contentVersion)
     }
@@ -104,6 +66,12 @@ actor ContentClient {
 
     func bundledPlaces() -> [Place] {
         fetchLocalWrapperList("places.json") ?? []
+    }
+
+    func bundledArticleDetail(slug: String) async -> Article? {
+        guard let url = latestBundledContentURL(for: "articles/\(slug)") else { return nil }
+        let data = try? Data(contentsOf: url)
+        return data.flatMap { try? decoder.decode(Article.self, from: $0) }
     }
 
     func bundledTips() -> [Tip] {

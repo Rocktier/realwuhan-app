@@ -16,13 +16,13 @@ struct RemoteArticleRepository: ArticleRepository {
     }
 
     func fetchLatestArticles() async throws -> [ArticleSummary] {
-        let articles = try await client.fetchArticles()
+        let articles = await client.bundledArticles()
         try? await cache.saveArticles(articles)
         return articles
     }
 
     func fetchArticleDetail(slug: String) async throws -> Article? {
-        try await client.fetchArticleDetail(slug: slug)
+        await client.bundledArticleDetail(slug: slug)
     }
 
     func offlineFirstArticles() async throws -> [ArticleSummary] {

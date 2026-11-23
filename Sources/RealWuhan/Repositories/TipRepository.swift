@@ -15,7 +15,7 @@ struct RemoteTipRepository: TipRepository {
     }
 
     func fetchTips() async throws -> [Tip] {
-        let tips = try await client.fetchTips()
+        let tips = await client.bundledTips()
         try? await cache.saveTips(tips)
         return tips
     }

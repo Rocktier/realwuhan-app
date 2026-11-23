@@ -15,7 +15,7 @@ struct RemotePlaceRepository: PlaceRepository {
     }
 
     func fetchPlaces() async throws -> [Place] {
-        let places = try await client.fetchPlaces()
+        let places = await client.bundledPlaces()
         try? await cache.savePlaces(places)
         return places
     }

@@ -8,8 +8,6 @@ final class SettingsViewModel: ObservableObject {
 
     @Published var contentVersion = ""
     @Published var lastRefreshDate = ""
-    @Published var isRefreshing = false
-    @Published var errorMessage: String?
 
     private let networkMonitor: any NetworkMonitoring
     private let client: ContentClient
@@ -60,41 +58,4 @@ final class SettingsViewModel: ObservableObject {
         }
     }
 
-    func refreshContent() async {
-        isRefreshing = true
-        errorMessage = nil
-        do {
-            let manifest = try await client.fetchManifest()
-            contentVersion = manifest.contentVersion
-            storedContentVersion = manifest.contentVersion
-            let formatter = DateFormatter()
-            formatter.dateStyle = .medium
-            formatter.timeStyle = .short
-            formatter.locale = Locale(identifier: "en_US_POSIX")
-            lastRefreshDate = formatter.string(from: Date())
-            storedLastRefreshDate = lastRefreshDate
-
-            // Save content incrementally so partial failures don't lose data
-            _ = try? await articleRepo.fetchLatestArticles()
-            _ = try? await placeRepo.fetchPlaces()
-            _ = try? await tipRepo.fetchTips()
-
-            errorMessage = nil
-        } catch {
-            // Fall back to bundled content when remote refresh fails
-            let manifest = await client.bundledManifest()
-            if let version = manifest?.contentVersion {
-                contentVersion = version
-                storedContentVersion = version
-            }
-            let formatter = DateFormatter()
-            formatter.dateStyle = .medium
-            formatter.timeStyle = .short
-            formatter.locale = Locale(identifier: "en_US_POSIX")
-            lastRefreshDate = "\(formatter.string(from: Date())) (bundled)"
-            storedLastRefreshDate = lastRefreshDate
-            errorMessage = "Refresh failed — using bundled content. \(error.localizedDescription)"
-        }
-        isRefreshing = false
-    }
 }

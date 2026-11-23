@@ -37,20 +37,9 @@ final class HomeViewModel: ObservableObject {
     func load() async {
         isLoading = true
         defer { isLoading = false }
-        do {
-            let result = try await client.fetchManifest()
-            self.manifest = result
-            await applyVersions(from: result)
-            self.remoteRefreshDate = Date()
-            UserDefaults.standard.set(self.remoteRefreshDate, forKey: "remoteContentDate")
-            self.errorMessage = nil
-        } catch {
-            self.manifest = await client.bundledManifest()
-            await applyVersions(from: manifest)
-            self.remoteRefreshDate = nil
-            UserDefaults.standard.removeObject(forKey: "remoteContentDate")
-            self.errorMessage = error.localizedDescription
-        }
+        let manifest = await client.bundledManifest()
+        self.manifest = manifest
+        await applyVersions(from: manifest)
     }
 
     @MainActor
