@@ -22,23 +22,6 @@ final class ArticleDetailViewModel: ObservableObject {
         let bundled = summary
         self.article = bundled
         self.source = .bundled
-
-        do {
-            let remote = try await client.fetchArticleDetail(slug: summary.slug)
-            if let remote {
-                self.article = remote
-                self.source = .remote
-            }
-            self.errorMessage = nil
-        } catch {
-            if bundled.bodyBlocks?.isEmpty ?? true {
-                self.source = .unknown
-                self.errorMessage = "Article unavailable. Open on realwuhan.com for the full text."
-            } else {
-                self.source = .bundled
-                self.errorMessage = "Showing offline copy."
-            }
-        }
     }
 }
 
