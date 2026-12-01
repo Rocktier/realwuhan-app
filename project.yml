@@ -63,15 +63,32 @@ targets:
     scheme:
       shared: true
       testTargets:
+        - RealWuhanTests
         - RealWuhanUITests
+
+  RealWuhanTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - Tests/RealWuhanTests
+    dependencies:
+      - target: RealWuhan
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: "YES"
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/RealWuhan.app/RealWuhan"
+        BUNDLE_LOADER: "$(TEST_HOST)"
 
   RealWuhanUITests:
     type: bundle.ui-testing
     platform: iOS
     sources:
       - Tests/RealWuhanUITests
+    dependencies:
+      - target: RealWuhan
     settings:
       base:
+        TEST_TARGET_NAME: RealWuhan
         GENERATE_INFOPLIST_FILE: "YES"
         ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES: "NO"
         SKIP_INSTALL: "YES"
