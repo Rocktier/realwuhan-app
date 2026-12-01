@@ -12,8 +12,8 @@ settings:
   base:
     PRODUCT_BUNDLE_IDENTIFIER: app.realwuhan.offline
     PRODUCT_NAME: RealWuhan
-    MARKETING_VERSION: "0.5.0"
-    CURRENT_PROJECT_VERSION: "1"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "4"
     DEVELOPMENT_ASSET_PATHS: RealWuhan
     GENERATE_INFOPLIST_FILE: "NO"
     INFOPLIST_FILE: RealWuhan/Info.plist
@@ -45,7 +45,7 @@ targets:
       properties:
         CFBundleIconName: AppIcon
         CFBundleShortVersionString: "1.0"
-        CFBundleVersion: "3"
+        CFBundleVersion: "4"
         ITSAppUsesNonExemptEncryption: false
         NSLocationWhenInUseUsageDescription: Shows how far each place is from you and sorts nearby places first. Location is used only in the foreground and is never transmitted.
         UILaunchScreen: {}

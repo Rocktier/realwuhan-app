@@ -8,10 +8,7 @@
       "id": "wuhan",
       "cityName": "Wuhan",
       "version": "20261115",
-      "sizeMB": 6.7,
       "required": true,
-      "downloadURL": "https://realwuhan.com/city-packages/wuhan.zip",
-      "checksum": "sha256:545424632c5ad205f4528e141d9c8ca531fc8971eff50334c678be718e18a7fe",
       "changelog": [
         "Synced from website markdown posts."
       ]
@@ -30,7 +27,6 @@
         "travel"
       ],
       "offlineCapable": true,
-      "contentURL": "https://realwuhan.com/posts/3-days-in-wuhan-local-itinerary.html",
       "cityIds": [
         "wuhan"
       ],
@@ -78,7 +74,6 @@
         "travel"
       ],
       "offlineCapable": true,
-      "contentURL": "https://realwuhan.com/posts/best-time-to-visit-wuhan.html",
       "cityIds": [
         "wuhan"
       ],
@@ -118,7 +113,6 @@
         "foreigner"
       ],
       "offlineCapable": true,
-      "contentURL": "https://realwuhan.com/posts/buy-china-train-tickets-with-passport.html",
       "cityIds": [
         "wuhan"
       ],
@@ -154,7 +148,6 @@
         "foreigner"
       ],
       "offlineCapable": true,
-      "contentURL": "https://realwuhan.com/posts/china-address-cards-for-drivers.html",
       "cityIds": [
         "wuhan"
       ],
@@ -190,7 +183,6 @@
         "wuhan"
       ],
       "offlineCapable": true,
-      "contentURL": "https://realwuhan.com/posts/china-survival-details.html",
       "cityIds": [
         "wuhan"
       ],
@@ -230,7 +222,6 @@
         "guide"
       ],
       "offlineCapable": true,
-      "contentURL": "https://realwuhan.com/posts/china-visa-free-transit-240-hours.html",
       "cityIds": [
         "wuhan"
       ],
@@ -267,7 +258,6 @@
         "hankou"
       ],
       "offlineCapable": true,
-      "contentURL": "https://realwuhan.com/posts/christmas-and-new-year-in-wuhan.html",
       "cityIds": [
         "wuhan"
       ],
@@ -302,7 +292,6 @@
         "history"
       ],
       "offlineCapable": true,
-      "contentURL": "https://realwuhan.com/posts/chu-culture-wuhan-ancient-roots.html",
       "cityIds": [
         "wuhan"
       ],
@@ -347,7 +336,6 @@
         "park"
       ],
       "offlineCapable": true,
-      "contentURL": "https://realwuhan.com/posts/east-lake-wuhan-green-heart.html",
       "cityIds": [
         "wuhan"
       ],
@@ -388,7 +376,6 @@
         "culture"
       ],
       "offlineCapable": true,
-      "contentURL": "https://realwuhan.com/posts/eating-vegetarian-in-wuhan.html",
       "cityIds": [
         "wuhan"
       ],
@@ -428,7 +415,6 @@
         "history"
       ],
       "offlineCapable": true,
-      "contentURL": "https://realwuhan.com/posts/hankou-bund-european-quarter.html",
       "cityIds": [
         "wuhan"
       ],
@@ -469,7 +455,6 @@
         "hankou"
       ],
       "offlineCapable": true,
-      "contentURL": "https://realwuhan.com/posts/hankou-history-river-port.html",
       "cityIds": [
         "wuhan"
       ],
@@ -513,7 +498,6 @@
         "history"
       ],
       "offlineCapable": true,
-      "contentURL": "https://realwuhan.com/posts/hanyang-history-iron-works.html",
       "cityIds": [
         "wuhan"
       ],
@@ -557,7 +541,6 @@
         "guide"
       ],
       "offlineCapable": true,
-      "contentURL": "https://realwuhan.com/posts/hot-dry-noodles-ultimate-guide.html",
       "cityIds": [
         "wuhan"
       ],
@@ -594,7 +577,6 @@
         "culture"
       ],
       "offlineCapable": true,
-      "contentURL": "https://realwuhan.com/posts/how-a-chinese-restaurant-works.html",
       "cityIds": [
         "wuhan"
       ],
@@ -639,7 +621,6 @@
         "travel"
       ],
       "offlineCapable": true,
-      "contentURL": "https://realwuhan.com/posts/hubei-food-in-wuhan.html",
       "cityIds": [
         "wuhan"
       ],
@@ -684,7 +665,6 @@
         "history"
       ],
       "offlineCapable": true,
-      "contentURL": "https://realwuhan.com/posts/hubei-provincial-museum-ancient-bells.html",
       "cityIds": [
         "wuhan"
       ],
@@ -730,7 +710,6 @@
         "history"
       ],
       "offlineCapable": true,
-      "contentURL": "https://realwuhan.com/posts/jianghan-road-pedestrian-street.html",
       "cityIds": [
         "wuhan"
       ],
@@ -770,7 +749,6 @@
         "practical"
       ],
       "offlineCapable": true,
-      "contentURL": "https://realwuhan.com/posts/lost-passport-in-wuhan.html",
       "cityIds": [
         "wuhan"
       ],
@@ -805,7 +783,6 @@
         "food"
       ],
       "offlineCapable": true,
-      "contentURL": "https://realwuhan.com/posts/lotus-root-pork-rib-soup-wuhan-home-cooking.html",
       "cityIds": [
         "wuhan"
       ],
@@ -851,7 +828,6 @@
         "park"
       ],
       "offlineCapable": true,
-      "contentURL": "https://realwuhan.com/posts/november-in-wuhan-ginkgo-and-fewer-crowds.html",
       "cityIds": [
         "wuhan"
       ],
@@ -891,7 +867,6 @@
         "guide"
       ],
       "offlineCapable": true,
-      "contentURL": "https://realwuhan.com/posts/paying-in-china.html",
       "cityIds": [
         "wuhan"
       ],
@@ -928,7 +903,6 @@
         "travel"
       ],
       "offlineCapable": true,
-      "contentURL": "https://realwuhan.com/posts/solo-female-travellers-in-wuhan.html",
       "cityIds": [
         "wuhan"
       ],
@@ -972,7 +946,6 @@
         "wuhan"
       ],
       "offlineCapable": true,
-      "contentURL": "https://realwuhan.com/posts/taxis-and-didi-in-wuhan.html",
       "cityIds": [
         "wuhan"
       ],
@@ -1009,7 +982,6 @@
         "guide"
       ],
       "offlineCapable": true,
-      "contentURL": "https://realwuhan.com/posts/two-rivers-three-towns-wuhan.html",
       "cityIds": [
         "wuhan"
       ],
@@ -1053,7 +1025,6 @@
         "guide"
       ],
       "offlineCapable": true,
-      "contentURL": "https://realwuhan.com/posts/using-apps-in-china.html",
       "cityIds": [
         "wuhan"
       ],
@@ -1090,7 +1061,6 @@
         "night"
       ],
       "offlineCapable": true,
-      "contentURL": "https://realwuhan.com/posts/walking-yangtze-bridge-night.html",
       "cityIds": [
         "wuhan"
       ],
@@ -1129,7 +1099,6 @@
         "travel"
       ],
       "offlineCapable": true,
-      "contentURL": "https://realwuhan.com/posts/where-to-stay-in-wuhan.html",
       "cityIds": [
         "wuhan"
       ],
@@ -1169,7 +1138,6 @@
         "history"
       ],
       "offlineCapable": true,
-      "contentURL": "https://realwuhan.com/posts/wuchang-history-1800-years.html",
       "cityIds": [
         "wuhan"
       ],
@@ -1204,7 +1172,6 @@
         "history"
       ],
       "offlineCapable": true,
-      "contentURL": "https://realwuhan.com/posts/wuhan-1911-wuchang-uprising.html",
       "cityIds": [
         "wuhan"
       ],
@@ -1248,7 +1215,6 @@
         "transport"
       ],
       "offlineCapable": true,
-      "contentURL": "https://realwuhan.com/posts/wuhan-accessibility-guide.html",
       "cityIds": [
         "wuhan"
       ],
@@ -1284,7 +1250,6 @@
         "guide"
       ],
       "offlineCapable": true,
-      "contentURL": "https://realwuhan.com/posts/wuhan-airport-to-city.html",
       "cityIds": [
         "wuhan"
       ],
@@ -1321,7 +1286,6 @@
         "food"
       ],
       "offlineCapable": true,
-      "contentURL": "https://realwuhan.com/posts/wuhan-autumn-what-to-do-now.html",
       "cityIds": [
         "wuhan"
       ],
@@ -1365,7 +1329,6 @@
         "night"
       ],
       "offlineCapable": true,
-      "contentURL": "https://realwuhan.com/posts/wuhan-bars-craft-beer-guide.html",
       "cityIds": [
         "wuhan"
       ],
@@ -1409,7 +1372,6 @@
         "food"
       ],
       "offlineCapable": true,
-      "contentURL": "https://realwuhan.com/posts/wuhan-breakfast-culture-guo-zao-guide.html",
       "cityIds": [
         "wuhan"
       ],
@@ -1453,7 +1415,6 @@
         "food"
       ],
       "offlineCapable": true,
-      "contentURL": "https://realwuhan.com/posts/wuhan-breakfast-evolution.html",
       "cityIds": [
         "wuhan"
       ],
@@ -1498,7 +1459,6 @@
         "culture"
       ],
       "offlineCapable": true,
-      "contentURL": "https://realwuhan.com/posts/wuhan-breakfast-under-10-yuan.html",
       "cityIds": [
         "wuhan"
       ],
@@ -1544,7 +1504,6 @@
         "yangtze"
       ],
       "offlineCapable": true,
-      "contentURL": "https://realwuhan.com/posts/wuhan-bridge-history-yangtze-crossings.html",
       "cityIds": [
         "wuhan"
       ],
@@ -1587,7 +1546,6 @@
         "transport"
       ],
       "offlineCapable": true,
-      "contentURL": "https://realwuhan.com/posts/wuhan-bus-drivers-legend.html",
       "cityIds": [
         "wuhan"
       ],
@@ -1631,7 +1589,6 @@
         "outdoors"
       ],
       "offlineCapable": true,
-      "contentURL": "https://realwuhan.com/posts/wuhan-city-of-lakes.html",
       "cityIds": [
         "wuhan"
       ],
@@ -1676,7 +1633,6 @@
         "daily-life"
       ],
       "offlineCapable": true,
-      "contentURL": "https://realwuhan.com/posts/wuhan-coffee-and-cafe-scene.html",
       "cityIds": [
         "wuhan"
       ],
@@ -1716,7 +1672,6 @@
         "history"
       ],
       "offlineCapable": true,
-      "contentURL": "https://realwuhan.com/posts/wuhan-covid-memory.html",
       "cityIds": [
         "wuhan"
       ],
@@ -1756,7 +1711,6 @@
         "season"
       ],
       "offlineCapable": true,
-      "contentURL": "https://realwuhan.com/posts/wuhan-crayfish-summer-social-ritual.html",
       "cityIds": [
         "wuhan"
       ],
@@ -1801,7 +1755,6 @@
         "culture"
       ],
       "offlineCapable": true,
-      "contentURL": "https://realwuhan.com/posts/wuhan-daily-commute.html",
       "cityIds": [
         "wuhan"
       ],
@@ -1845,7 +1798,6 @@
         "travel"
       ],
       "offlineCapable": true,
-      "contentURL": "https://realwuhan.com/posts/wuhan-day-trips-beyond-the-city.html",
       "cityIds": [
         "wuhan"
       ],
@@ -1885,7 +1837,6 @@
         "food"
       ],
       "offlineCapable": true,
-      "contentURL": "https://realwuhan.com/posts/wuhan-delivery-riders.html",
       "cityIds": [
         "wuhan"
       ],
@@ -1930,7 +1881,6 @@
         "breakfast"
       ],
       "offlineCapable": true,
-      "contentURL": "https://realwuhan.com/posts/wuhan-desserts-and-sweet-things.html",
       "cityIds": [
         "wuhan"
       ],
@@ -1973,7 +1923,6 @@
         "language"
       ],
       "offlineCapable": true,
-      "contentURL": "https://realwuhan.com/posts/wuhan-dialect-survival-guide.html",
       "cityIds": [
         "wuhan"
       ],
@@ -2009,7 +1958,6 @@
         "yangtze"
       ],
       "offlineCapable": true,
-      "contentURL": "https://realwuhan.com/posts/wuhan-dragon-boat-festival.html",
       "cityIds": [
         "wuhan"
       ],
@@ -2053,7 +2001,6 @@
         "society"
       ],
       "offlineCapable": true,
-      "contentURL": "https://realwuhan.com/posts/wuhan-drinking-culture-baijiu.html",
       "cityIds": [
         "wuhan"
       ],
@@ -2098,7 +2045,6 @@
         "culture"
       ],
       "offlineCapable": true,
-      "contentURL": "https://realwuhan.com/posts/wuhan-dumplings-and-soup-dumplings.html",
       "cityIds": [
         "wuhan"
       ],
@@ -2137,7 +2083,6 @@
         "education"
       ],
       "offlineCapable": true,
-      "contentURL": "https://realwuhan.com/posts/wuhan-education-school-district.html",
       "cityIds": [
         "wuhan"
       ],
@@ -2180,7 +2125,6 @@
         "transport"
       ],
       "offlineCapable": true,
-      "contentURL": "https://realwuhan.com/posts/wuhan-elevated-highways.html",
       "cityIds": [
         "wuhan"
       ],
@@ -2224,7 +2168,6 @@
         "society"
       ],
       "offlineCapable": true,
-      "contentURL": "https://realwuhan.com/posts/wuhan-empty-city-spring-festival.html",
       "cityIds": [
         "wuhan"
       ],
@@ -2264,7 +2207,6 @@
         "yangtze"
       ],
       "offlineCapable": true,
-      "contentURL": "https://realwuhan.com/posts/wuhan-ferry-crossing-yangtze.html",
       "cityIds": [
         "wuhan"
       ],
@@ -2308,7 +2250,6 @@
         "guide"
       ],
       "offlineCapable": true,
-      "contentURL": "https://realwuhan.com/posts/wuhan-festivals-events-calendar.html",
       "cityIds": [
         "wuhan"
       ],
@@ -2347,7 +2288,6 @@
         "society"
       ],
       "offlineCapable": true,
-      "contentURL": "https://realwuhan.com/posts/wuhan-fitness-culture.html",
       "cityIds": [
         "wuhan"
       ],
@@ -2391,7 +2331,6 @@
         "yangtze"
       ],
       "offlineCapable": true,
-      "contentURL": "https://realwuhan.com/posts/wuhan-floods-yangtze-history.html",
       "cityIds": [
         "wuhan"
       ],
@@ -2435,7 +2374,6 @@
         "travel"
       ],
       "offlineCapable": true,
-      "contentURL": "https://realwuhan.com/posts/wuhan-flowers-calendar.html",
       "cityIds": [
         "wuhan"
       ],
@@ -2483,7 +2421,6 @@
         "guide"
       ],
       "offlineCapable": true,
-      "contentURL": "https://realwuhan.com/posts/wuhan-food-beyond-breakfast.html",
       "cityIds": [
         "wuhan"
       ],
@@ -2523,7 +2460,6 @@
         "society"
       ],
       "offlineCapable": true,
-      "contentURL": "https://realwuhan.com/posts/wuhan-foreigner-community.html",
       "cityIds": [
         "wuhan"
       ],
@@ -2568,7 +2504,6 @@
         "culture"
       ],
       "offlineCapable": true,
-      "contentURL": "https://realwuhan.com/posts/wuhan-halal-and-muslim-food.html",
       "cityIds": [
         "wuhan"
       ],
@@ -2613,7 +2548,6 @@
         "safety"
       ],
       "offlineCapable": true,
-      "contentURL": "https://realwuhan.com/posts/wuhan-healthcare-foreigner-guide.html",
       "cityIds": [
         "wuhan"
       ],
@@ -2658,7 +2592,6 @@
         "daily-life"
       ],
       "offlineCapable": true,
-      "contentURL": "https://realwuhan.com/posts/wuhan-hot-pot-explained.html",
       "cityIds": [
         "wuhan"
       ],
@@ -2696,7 +2629,6 @@
         "hankou"
       ],
       "offlineCapable": true,
-      "contentURL": "https://realwuhan.com/posts/wuhan-lifang-old-alleyways.html",
       "cityIds": [
         "wuhan"
       ],
@@ -2740,7 +2672,6 @@
         "guide"
       ],
       "offlineCapable": true,
-      "contentURL": "https://realwuhan.com/posts/wuhan-luggage-storage.html",
       "cityIds": [
         "wuhan"
       ],
@@ -2776,7 +2707,6 @@
         "society"
       ],
       "offlineCapable": true,
-      "contentURL": "https://realwuhan.com/posts/wuhan-mahjong.html",
       "cityIds": [
         "wuhan"
       ],
@@ -2820,7 +2750,6 @@
         "society"
       ],
       "offlineCapable": true,
-      "contentURL": "https://realwuhan.com/posts/wuhan-marriage-market.html",
       "cityIds": [
         "wuhan"
       ],
@@ -2864,7 +2793,6 @@
         "travel"
       ],
       "offlineCapable": true,
-      "contentURL": "https://realwuhan.com/posts/wuhan-metro-guide.html",
       "cityIds": [
         "wuhan"
       ],
@@ -2908,7 +2836,6 @@
         "food"
       ],
       "offlineCapable": true,
-      "contentURL": "https://realwuhan.com/posts/wuhan-mid-autumn-festival.html",
       "cityIds": [
         "wuhan"
       ],
@@ -2951,7 +2878,6 @@
         "food"
       ],
       "offlineCapable": true,
-      "contentURL": "https://realwuhan.com/posts/wuhan-milk-tea-culture.html",
       "cityIds": [
         "wuhan"
       ],
@@ -2995,7 +2921,6 @@
         "culture"
       ],
       "offlineCapable": true,
-      "contentURL": "https://realwuhan.com/posts/wuhan-mosques-and-prayer.html",
       "cityIds": [
         "wuhan"
       ],
@@ -3032,7 +2957,6 @@
         "travel"
       ],
       "offlineCapable": true,
-      "contentURL": "https://realwuhan.com/posts/wuhan-museums-and-art-galleries.html",
       "cityIds": [
         "wuhan"
       ],
@@ -3080,7 +3004,6 @@
         "night"
       ],
       "offlineCapable": true,
-      "contentURL": "https://realwuhan.com/posts/wuhan-night-markets-after-dark.html",
       "cityIds": [
         "wuhan"
       ],
@@ -3119,7 +3042,6 @@
         "technology"
       ],
       "offlineCapable": true,
-      "contentURL": "https://realwuhan.com/posts/wuhan-optics-valley-tech.html",
       "cityIds": [
         "wuhan"
       ],
@@ -3164,7 +3086,6 @@
         "park"
       ],
       "offlineCapable": true,
-      "contentURL": "https://realwuhan.com/posts/wuhan-parks-green-spaces.html",
       "cityIds": [
         "wuhan"
       ],
@@ -3203,7 +3124,6 @@
         "society"
       ],
       "offlineCapable": true,
-      "contentURL": "https://realwuhan.com/posts/wuhan-people-character.html",
       "cityIds": [
         "wuhan"
       ],
@@ -3250,7 +3170,6 @@
         "society"
       ],
       "offlineCapable": true,
-      "contentURL": "https://realwuhan.com/posts/wuhan-pet-culture.html",
       "cityIds": [
         "wuhan"
       ],
@@ -3295,7 +3214,6 @@
         "travel"
       ],
       "offlineCapable": true,
-      "contentURL": "https://realwuhan.com/posts/wuhan-photography-location-guide.html",
       "cityIds": [
         "wuhan"
       ],
@@ -3338,7 +3256,6 @@
         "history"
       ],
       "offlineCapable": true,
-      "contentURL": "https://realwuhan.com/posts/wuhan-punk-rock-capital.html",
       "cityIds": [
         "wuhan"
       ],
@@ -3382,7 +3299,6 @@
         "park"
       ],
       "offlineCapable": true,
-      "contentURL": "https://realwuhan.com/posts/wuhan-retirees-life.html",
       "cityIds": [
         "wuhan"
       ],
@@ -3423,7 +3339,6 @@
         "safety"
       ],
       "offlineCapable": true,
-      "contentURL": "https://realwuhan.com/posts/wuhan-safety-foreigner-guide.html",
       "cityIds": [
         "wuhan"
       ],
@@ -3459,7 +3374,6 @@
         "travel"
       ],
       "offlineCapable": true,
-      "contentURL": "https://realwuhan.com/posts/wuhan-shopping-guide.html",
       "cityIds": [
         "wuhan"
       ],
@@ -3503,7 +3417,6 @@
         "guide"
       ],
       "offlineCapable": true,
-      "contentURL": "https://realwuhan.com/posts/wuhan-shows-and-performances.html",
       "cityIds": [
         "wuhan"
       ],
@@ -3540,7 +3453,6 @@
         "daily-life"
       ],
       "offlineCapable": true,
-      "contentURL": "https://realwuhan.com/posts/wuhan-skyscrapers-and-skyline.html",
       "cityIds": [
         "wuhan"
       ],
@@ -3580,7 +3492,6 @@
         "season"
       ],
       "offlineCapable": true,
-      "contentURL": "https://realwuhan.com/posts/wuhan-summer-furnace-city.html",
       "cityIds": [
         "wuhan"
       ],
@@ -3621,7 +3532,6 @@
         "safety"
       ],
       "offlineCapable": true,
-      "contentURL": "https://realwuhan.com/posts/wuhan-survival-language-guide.html",
       "cityIds": [
         "wuhan"
       ],
@@ -3666,7 +3576,6 @@
         "history"
       ],
       "offlineCapable": true,
-      "contentURL": "https://realwuhan.com/posts/wuhan-tea-trade-history.html",
       "cityIds": [
         "wuhan"
       ],
@@ -3710,7 +3619,6 @@
         "history"
       ],
       "offlineCapable": true,
-      "contentURL": "https://realwuhan.com/posts/wuhan-temples-guide.html",
       "cityIds": [
         "wuhan"
       ],
@@ -3754,7 +3662,6 @@
         "travel"
       ],
       "offlineCapable": true,
-      "contentURL": "https://realwuhan.com/posts/wuhan-transportation-guide.html",
       "cityIds": [
         "wuhan"
       ],
@@ -3794,7 +3701,6 @@
         "practical"
       ],
       "offlineCapable": true,
-      "contentURL": "https://realwuhan.com/posts/wuhan-travel-map.html",
       "cityIds": [
         "wuhan"
       ],
@@ -3837,7 +3743,6 @@
         "education"
       ],
       "offlineCapable": true,
-      "contentURL": "https://realwuhan.com/posts/wuhan-universities-education-capital.html",
       "cityIds": [
         "wuhan"
       ],
@@ -3878,7 +3783,6 @@
         "nature"
       ],
       "offlineCapable": true,
-      "contentURL": "https://realwuhan.com/posts/wuhan-university-cherry-blossoms-campus.html",
       "cityIds": [
         "wuhan"
       ],
@@ -3913,7 +3817,6 @@
         "daily-life"
       ],
       "offlineCapable": true,
-      "contentURL": "https://realwuhan.com/posts/wuhan-wedding-observation.html",
       "cityIds": [
         "wuhan"
       ],
@@ -3957,7 +3860,6 @@
         "food"
       ],
       "offlineCapable": true,
-      "contentURL": "https://realwuhan.com/posts/wuhan-wet-markets-alive.html",
       "cityIds": [
         "wuhan"
       ],
@@ -4001,7 +3903,6 @@
         "season"
       ],
       "offlineCapable": true,
-      "contentURL": "https://realwuhan.com/posts/wuhan-winter-survival.html",
       "cityIds": [
         "wuhan"
       ],
@@ -4046,7 +3947,6 @@
         "outdoors"
       ],
       "offlineCapable": true,
-      "contentURL": "https://realwuhan.com/posts/wuhan-with-children.html",
       "cityIds": [
         "wuhan"
       ],
@@ -4089,7 +3989,6 @@
         "history"
       ],
       "offlineCapable": true,
-      "contentURL": "https://realwuhan.com/posts/wuhan-wwii-anti-japanese-war.html",
       "cityIds": [
         "wuhan"
       ],
@@ -4134,7 +4033,6 @@
         "yangtze"
       ],
       "offlineCapable": true,
-      "contentURL": "https://realwuhan.com/posts/wuhan-yangtze-river-culture.html",
       "cityIds": [
         "wuhan"
       ],
@@ -4173,7 +4071,6 @@
         "daily-life"
       ],
       "offlineCapable": true,
-      "contentURL": "https://realwuhan.com/posts/wuhan-young-people-weekend.html",
       "cityIds": [
         "wuhan"
       ],
@@ -4217,7 +4114,6 @@
         "history"
       ],
       "offlineCapable": true,
-      "contentURL": "https://realwuhan.com/posts/yellow-crane-tower-beyond-the-poem.html",
       "cityIds": [
         "wuhan"
       ],
@@ -4244,6 +4140,5 @@
         }
       ]
     }
-  ],
-  "checksum": "sha256:545424632c5ad205f4528e141d9c8ca531fc8971eff50334c678be718e18a7fe"
+  ]
 }

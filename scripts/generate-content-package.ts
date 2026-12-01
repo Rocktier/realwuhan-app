@@ -1,15 +1,12 @@
 import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
-import { gzipSync } from "zlib";
-import { createHash } from "crypto";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const websiteDir = path.resolve(__dirname, "..", "..", "武汉对外");
 const appDir = path.resolve(__dirname, "..");
 const outDir = path.join(appDir, "content", "v2026.08.08");
 const outArticles = path.join(outDir, "articles");
-const zipPath = path.join(outDir, "wuhan.zip");
 
 // Clear only generated files; preserve manually-maintained guide files
 const guideFiles = new Set([
@@ -64,7 +61,6 @@ for (const file of files) {
     updatedAt: modDate,
     tags: Array.isArray(frontmatter.tags) ? frontmatter.tags : [],
     offlineCapable: true,
-    contentURL: canonicalURL,
     cityIds: ["wuhan"],
     canonicalURL,
     website: "https://realwuhan.com",
@@ -82,7 +78,6 @@ for (const file of files) {
     updatedAt: article.updatedAt,
     tags: article.tags,
     offlineCapable: true,
-    contentURL: canonicalURL,
     cityIds: ["wuhan"],
     canonicalURL,
     website: "https://realwuhan.com",
@@ -102,11 +97,8 @@ const manifest = {
       id: "wuhan",
       cityName: "Wuhan",
       version: contentVersion,
-      sizeMB: Math.max(5, Math.round(articles.length * 0.18 + 2.4)),
       required: true,
-      downloadURL: "https://realwuhan.com/city-packages/wuhan.zip",
-      checksum: null,
-      changelog: ["Synced from website markdown posts."],
+      changelog: ["Bundled with the app."],
     },
   ],
   latestArticles: articles,
@@ -116,14 +108,6 @@ fs.writeFileSync(path.join(outDir, "content-manifest.json"), JSON.stringify(mani
 fs.writeFileSync(path.join(outDir, "articles.json"), JSON.stringify({ contentVersion, items: articles }, null, 2));
 fs.writeFileSync(path.join(outDir, "places.json"), JSON.stringify({ contentVersion, items: placesFromData().length ? placesFromData() : existingPlaces() }, null, 2));
 fs.writeFileSync(path.join(outDir, "tips.json"), JSON.stringify({ contentVersion, items: existingTips() }, null, 2));
-
-writeZipSync(outDir, zipPath);
-const checksum = `sha256:${createHash("sha256").update(fs.readFileSync(zipPath)).digest("hex")}`;
-const finalizedManifest = JSON.parse(fs.readFileSync(path.join(outDir, "content-manifest.json"), "utf8"));
-finalizedManifest.checksum = checksum;
-finalizedManifest.cities[0].checksum = checksum;
-finalizedManifest.cities[0].sizeMB = Number((fs.statSync(zipPath).size / (1024 * 1024)).toFixed(1));
-fs.writeFileSync(path.join(outDir, "content-manifest.json"), JSON.stringify(finalizedManifest, null, 2));
 
 console.log("Generated content package", { articles: articles.length, outDir });
 
@@ -216,32 +200,6 @@ function parseMarkdownPost(raw: string) {
   }
 
   return { frontmatter, body };
-}
-
-function writeZipSync(rootDir: string, destination: string) {
-  const paths: string[] = [];
-  const walk = (directory: string) => {
-    for (const entry of fs.readdirSync(directory)) {
-      const entryPath = path.join(directory, entry);
-      const stat = fs.statSync(entryPath);
-      if (stat.isDirectory()) {
-        walk(entryPath);
-      } else if (entryPath !== destination) {
-        paths.push(entryPath);
-      }
-    }
-  };
-
-  walk(rootDir);
-  const chunks: Buffer[] = [];
-
-  for (const filePath of paths.sort()) {
-    const relative = path.relative(rootDir, filePath).split(path.sep).join("/");
-    chunks.push(Buffer.from(`\n${relative}\n`));
-    chunks.push(fs.readFileSync(filePath));
-  }
-
-  fs.writeFileSync(destination, gzipSync(Buffer.concat(chunks)));
 }
 
 function parseFrontmatterValue(raw: string): string | string[] | boolean | undefined {
@@ -545,7 +503,6 @@ type Article = {
   updatedAt: string;
   tags: string[];
   offlineCapable: boolean;
-  contentURL: string;
   cityIds: string[];
   canonicalURL: string;
   website: string;

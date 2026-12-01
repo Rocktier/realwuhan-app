@@ -5,7 +5,7 @@ protocol TipRepository {
     func offlineFirstTips() async throws -> [Tip]
 }
 
-struct RemoteTipRepository: TipRepository {
+struct BundledTipRepository: TipRepository {
     private let client: ContentClient
     private let cache: FileCacheStore
 
@@ -25,21 +25,5 @@ struct RemoteTipRepository: TipRepository {
             return cached
         }
         return await client.bundledTips()
-    }
-}
-
-struct BundledTipRepository: TipRepository {
-    private let client: ContentClient
-
-    init(client: ContentClient) {
-        self.client = client
-    }
-
-    func fetchTips() async throws -> [Tip] {
-        await client.bundledTips()
-    }
-
-    func offlineFirstTips() async throws -> [Tip] {
-        await client.bundledTips()
     }
 }

@@ -85,6 +85,30 @@ jobs:
           xcrun simctl io "$SIM_ID" screenshot ./smoke-home.png
           xcrun simctl terminate "$SIM_ID" app.realwuhan.offline || true
 
+      - name: UI screenshot walkthrough (XCTest attachments)
+        run: |
+          DEVICE=$(xcrun simctl list devices available | grep -m1 -oE 'iPhone [0-9]+' || echo "iPhone 16")
+          SIM_ID=$(xcrun simctl list devices available | grep -m1 -oE '[0-9A-F-]{36}')
+          xcrun simctl boot "$SIM_ID" || true
+          xcodebuild test \
+            -project RealWuhan.xcodeproj \
+            -scheme RealWuhan \
+            -destination "platform=iOS Simulator,name=$DEVICE" \
+            -configuration Debug \
+            -only-testing:RealWuhanUITests \
+            -resultBundlePath ./Screenshots.xcresult \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" DEVELOPMENT_TEAM="" | tail -80
+
+      - name: Upload screenshots
+        uses: actions/upload-artifact@v4
+        with:
+          name: RealWuhan-Screenshots
+          path: |
+            ./smoke-home.png
+            ./Screenshots.xcresult
+          retention-days: 30
+
       - name: Build (Release)
         run: |
           xcodebuild build \

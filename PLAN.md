@@ -2,7 +2,7 @@
 
 ## Goal
 
-Ship an offline-first iOS companion for travelers in Wuhan, using `https://realwuhan.com` as the primary content and package source.
+Ship a fully offline iOS companion for travelers in Wuhan. The website is the editorial source; all generated content is bundled into the app. There is no runtime download or content-switching capability.
 
 ## Phase 1: Project Foundation
 
@@ -12,17 +12,16 @@ Ship an offline-first iOS companion for travelers in Wuhan, using `https://realw
 
 ## Phase 2: Content Architecture
 
-- Fetch `content-manifest.json` and cache metadata in `CacheStore`.
-- Prefer remote articles, then fallback to cached articles.
-- Use package download and validation flow for offline bundles.
+- Load `content-manifest.json` and article metadata from the app bundle.
+- Read articles exclusively from bundled/cached content.
 - Render bundled article detail text offline with a lightweight markdown helper.
 - Preserve `canonicalURL` and website links for every article.
 
 ## Phase 3: User Experience
 
-- Show article list, article detail, offline survival tips, package management, and settings.
-- Show versions, refresh controls, and download progress.
-- Load Places and Survival from bundled/cached content first, then refresh online.
+- Show article list, article detail, offline survival tips, and settings.
+- Show bundled content versions; no refresh controls or download states.
+- Load Places and Survival from bundled/cached content only.
 
 ## Phase 4: CI Verification
 
@@ -39,10 +38,9 @@ Ship an offline-first iOS companion for travelers in Wuhan, using `https://realw
 
 ## Status
 
-- Completed: offline-first content seeding, article detail offline text rendering, content sync generator, README/SETUP/CONTENT_SYNC docs.
-- Completed: Places and Survival offline-first wiring with bundled fallback.
-- Completed: NetworkMonitor start on app launch.
-- Completed: SettingsView version persistence and bundled fallback on refresh.
+- Completed: bundled content seeding, article detail offline text rendering, content generator, README/SETUP/CONTENT_SYNC docs.
+- Completed: Places and Survival wired to bundled/cached content only.
+- Completed: SettingsView shows the bundled content version; no refresh or sync flow.
 - Completed: CI verification via GitHub Actions (build + test on push/PR/manual).
 - Completed (2026-11-14): content package regenerated from website (87 articles, contentVersion 20261111, appVersion 0.4.0); frontmatter parser bugs fixed (quoted strings, tag arrays, multiline values).
 - Completed (2026-11-14): trip planner (Plan tab: Trip/TripStore/TripViewModel, PlanTabView, NewTripSheet, TripDetailView, AddPlaceSheet) per docs/superpowers/plans/2026-08-27-trip-planner.md, plus TripPlannerTests covering CRUD, day generation, persistence round-trip, and corrupt-data fallback.

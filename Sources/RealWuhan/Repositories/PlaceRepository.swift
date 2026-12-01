@@ -5,7 +5,7 @@ protocol PlaceRepository {
     func offlineFirstPlaces() async throws -> [Place]
 }
 
-struct RemotePlaceRepository: PlaceRepository {
+struct BundledPlaceRepository: PlaceRepository {
     private let client: ContentClient
     private let cache: FileCacheStore
 
@@ -25,21 +25,5 @@ struct RemotePlaceRepository: PlaceRepository {
             return cached
         }
         return await client.bundledPlaces()
-    }
-}
-
-struct BundledPlaceRepository: PlaceRepository {
-    private let client: ContentClient
-
-    init(client: ContentClient) {
-        self.client = client
-    }
-
-    func fetchPlaces() async throws -> [Place] {
-        await client.bundledPlaces()
-    }
-
-    func offlineFirstPlaces() async throws -> [Place] {
-        await client.bundledPlaces()
     }
 }

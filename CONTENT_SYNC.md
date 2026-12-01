@@ -1,14 +1,14 @@
-# Content Sync
+# Content Generation
 
-This app ships with an offline-first content package under `content/v2026.08.08/`.
-Use the bundled data first, then treat `https://realwuhan.com` as the canonical source for refreshed text and links.
+This app ships with a fully offline content package under `content/v2026.08.08/`.
+The website is the editorial source; generated text is bundled into the app binary.
 
 > The sync generator now parses post frontmatter more carefully, so quoted descriptions, tag arrays,
 > and multiline fields no longer truncate the article list. Regenerate after changing website copy.
 
 ## Regenerate Bundled Content
 
-This project includes one self-contained sync script.
+This project includes one self-contained content generator.
 
 ### Node.js
 
@@ -36,12 +36,11 @@ The generator pulls article markdown from the local website repo at `/Users/dang
 It preserves `canonicalURL`, description text, tags, and dates from post frontmatter when present; otherwise it falls back to `https://realwuhan.com/posts/<slug>.html`.
 Article body text is stored in a single offline-ready text block so the app can read it without downloading the website page.
 
-## Refresh Content in App
+## Rebuild the App
 
-1. Run a sync script above after changing website copy.
+1. Run the generator above after changing website copy.
 2. Open `RealWuhan.xcodeproj` in Xcode.
-3. Build and run.
-4. Use `Refresh now` in Settings when you are online to verify remote endpoints later.
+3. Build and run. All content comes from the bundle.
 
 ## Content Contracts
 

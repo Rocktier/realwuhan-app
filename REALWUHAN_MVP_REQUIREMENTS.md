@@ -2,16 +2,18 @@
 
 ## Must Have
 
-- Offline readable articles and details.
+- All articles and details bundled and readable offline.
 - Survival tips for transit, payment, connectivity, and emergencies.
-- Manifest refresh with cached fallback.
+- Bundled content version shown in Settings; no runtime refresh.
 
-## Should Have
+## Explicitly Out of Scope
 
-- Downloadable offline city package with checksum validation.
-- Package management UI with install, update, and remove actions.
+- Runtime download, install, update, or removal of content packages.
+- Checksum-based package validation or any post-install content switching.
+- Communication architecture that could suggest optional online content modes.
+- Downloadable map packages; the offline map is bundled with the app.
 
 ## Nice To Have
 
 - English-friendly place cards and local payment notes.
-- Offline map hints and downloadable map packages.
+- Bundled offline map with place annotations.

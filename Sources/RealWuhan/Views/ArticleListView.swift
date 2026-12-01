@@ -5,60 +5,22 @@ final class ArticleListViewModel: ObservableObject {
     @Published var articles: [ArticleSummary] = []
     @Published var isLoading = false
     @Published var errorMessage: String?
-    @Published var isOnline = false
     @Published var searchQuery = ""
-    private var loadTask: Task<Void, Never>?
     private let repository: ArticleRepository
 
-    init(repository: ArticleRepository = RemoteArticleRepository(
-        client: ContentClient.shared,
-        cache: FileCacheStore.shared
+    init(repository: ArticleRepository = BundledArticleRepository(
+        client: .shared,
+        cache: .shared
     )) {
         self.repository = repository
     }
 
-    deinit { loadTask?.cancel() }
-
     func loadBundled() async {
-        if let cached = try? await repository.offlineFirstArticles() {
-            articles = cached
-        } else {
-            articles = []
-        }
-        isOnline = false
+        articles = (try? await repository.offlineFirstArticles()) ?? []
         errorMessage = nil
     }
 
-    func load() async {
-        await cancelScheduledLoad()
-        loadTask = Task { [weak self] in
-            guard let self else { return }
-            await MainActor.run { self.isLoading = true }
-            do {
-                let remote = try await repository.fetchLatestArticles()
-                await MainActor.run {
-                    self.articles = remote
-                    self.isOnline = true
-                    self.errorMessage = nil
-                }
-            } catch is CancellationError {
-            } catch {
-                let cached = try? await repository.offlineFirstArticles()
-                await MainActor.run {
-                    self.articles = cached ?? []
-                    self.isOnline = false
-                    self.errorMessage = cached?.isEmpty ?? true ? error.localizedDescription : "Offline — showing cached stories."
-                }
-            }
-            await MainActor.run { self.isLoading = false }
-        }
-    }
-
-    @MainActor
-    func cancelScheduledLoad() async {
-        loadTask?.cancel()
-        loadTask = nil
-    }
+    func load() async { await loadBundled() }
 
     var filteredArticles: [ArticleSummary] {
         let query = searchQuery.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
@@ -110,13 +72,11 @@ struct ArticleListView: View {
             }
             .navigationTitle("Stories")
             .modernListBackground()
-            .dsOfflineBanner(isOnline: viewModel.isOnline, message: viewModel.isOnline ? "" : "Offline: showing cached stories")
             #if os(iOS)
             .searchable(text: $viewModel.searchQuery, placement: .navigationBarDrawer, prompt: "Search stories")
             #else
             .searchable(text: $viewModel.searchQuery, prompt: "Search stories")
             #endif
-            .refreshable { await viewModel.load() }
             .task { await viewModel.load() }
         }
     }
@@ -213,7 +173,7 @@ struct ArticleListView: View {
             Text("No stories yet")
                 .font(DesignSystem.Typeface.headline)
                 .foregroundStyle(DesignSystem.textPrimary)
-            Text("Pull to refresh when online.")
+            Text("Stories are bundled in this app.")
                 .font(DesignSystem.Typeface.body)
                 .foregroundStyle(DesignSystem.textSecondary)
         }

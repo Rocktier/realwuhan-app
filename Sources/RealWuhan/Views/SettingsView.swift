@@ -16,13 +16,8 @@ struct SettingsView: View {
             }
             .navigationTitle("Settings")
             .modernListBackground()
-            .dsOfflineBanner(isOnline: viewModel.isOnline, message: offlineStatusMessage)
             .task { await viewModel.loadInitialVersions() }
         }
-    }
-
-    private var offlineStatusMessage: String {
-        viewModel.isOnline ? "" : "Offline: changes will sync when connected"
     }
 
     // MARK: - Content section
@@ -30,7 +25,7 @@ struct SettingsView: View {
     @ViewBuilder
     private var contentSection: some View {
         VStack(alignment: .leading, spacing: 0) {
-            DesignSystem.sectionLabel("Content freshness")
+            DesignSystem.sectionLabel("Bundled content")
 
             VStack(alignment: .leading, spacing: DesignSystem.Space.md) {
                 Text("All articles, maps and audio are bundled in the app for offline use.")
@@ -67,10 +62,10 @@ struct SettingsView: View {
             DesignSystem.sectionLabel("About")
 
             VStack(alignment: .leading, spacing: DesignSystem.Space.sm) {
-                Text("Pocket Wuhan")
+                Text("RealWuhan")
                     .font(DesignSystem.Typeface.headline)
                     .foregroundStyle(DesignSystem.textPrimary)
-                Text("An offline city companion for travelers in Wuhan. Content is refreshed from realwuhan.com when available, then cached for offline use.")
+                Text("An offline city companion for travelers in Wuhan. All articles, places and guides are bundled in the app; no connection is required.")
                     .font(DesignSystem.Typeface.body)
                     .foregroundStyle(DesignSystem.textSecondary)
             }

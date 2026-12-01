@@ -13,10 +13,7 @@ struct CityPackageSummary: Codable, Identifiable, Equatable {
     let id: String
     let cityName: String
     let version: String
-    let sizeMB: Int
     let required: Bool
-    let downloadURL: URL
-    let checksum: String?
     let changelog: [String]
 }
 
@@ -29,7 +26,6 @@ struct ArticleSummary: Codable, Identifiable, Equatable {
     let updatedAt: Date
     let tags: [String]
     let offlineCapable: Bool
-    let contentURL: URL?
     let canonicalURL: String?
     let website: String?
     let cityIds: [String]
@@ -46,7 +42,6 @@ struct ArticleSummary: Codable, Identifiable, Equatable {
         self.updatedAt = try container.decode(Date.self, forKey: .updatedAt)
         self.tags = try container.decodeIfPresent([String].self, forKey: .tags) ?? []
         self.offlineCapable = try container.decodeIfPresent(Bool.self, forKey: .offlineCapable) ?? true
-        self.contentURL = try container.decodeIfPresent(URL.self, forKey: .contentURL)
         self.canonicalURL = try container.decodeIfPresent(String.self, forKey: .canonicalURL)
         self.website = try container.decodeIfPresent(String.self, forKey: .website)
         self.cityIds = try container.decodeIfPresent([String].self, forKey: .cityIds) ?? []
@@ -148,7 +143,8 @@ struct PlaceMedia: Codable, Identifiable, Equatable, Hashable {
     let coverImage: String?
 }
 
-/// A photograph from the website article, bundled for offline reading.
+/// A photograph caption from the bundled article metadata. Image bytes are
+/// not downloaded by the app.
 struct ArticleImage: Codable, Equatable {
     let src: String
     let alt: String

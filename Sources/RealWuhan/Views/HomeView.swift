@@ -6,7 +6,6 @@ final class HomeViewModel: ObservableObject {
     @Published var bundledContentVersion = "?"
     @Published var isLoading = false
     @Published var errorMessage: String?
-    @Published var remoteRefreshDate: Date?
 
     @Published var appVersion: String = {
         Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "?"
@@ -16,22 +15,10 @@ final class HomeViewModel: ObservableObject {
         manifest?.latestArticles.first ?? (try? FileCacheStore.shared.loadArticles())?.first
     }
 
-    var isOnline: Bool {
-        NetworkMonitor.shared.isOnline
-    }
-
-    private let articleRepo: ArticleRepository
     private let client: ContentClient
 
-    init(
-        client: ContentClient = ContentClient.shared,
-        articleRepo: ArticleRepository = RemoteArticleRepository(
-            client: ContentClient.shared,
-            cache: FileCacheStore.shared
-        ),
-    ) {
+    init(client: ContentClient = ContentClient.shared) {
         self.client = client
-        self.articleRepo = articleRepo
     }
 
     func load() async {
@@ -49,7 +36,6 @@ final class HomeViewModel: ObservableObject {
 }
 
 struct HomeView: View {
-    @StateObject private var networkMonitor = NetworkMonitor.shared
     @StateObject private var viewModel = HomeViewModel()
     @StateObject private var searchVM = SearchViewModel()
     @StateObject private var favStore = FavoritesStore.shared
@@ -154,22 +140,20 @@ struct HomeView: View {
                 .padding(.top, DesignSystem.Space.sm)
                 .padding(.bottom, DesignSystem.Space.xxl)
             }
-            .navigationTitle("Pocket Wuhan")
+            .navigationTitle("RealWuhan")
             .modernListBackground()
-            .dsOfflineBanner(isOnline: networkMonitor.isOnline, message: "Offline — showing bundled city data")
-            .refreshable { await viewModel.load() }
             .toolbar {
                 #if os(iOS)
                 ToolbarItem(placement: .topBarTrailing) {
-                    Button {
-                        Task { await viewModel.load() }
+                    NavigationLink {
+                        SettingsView()
                     } label: {
-                        Image(systemName: "arrow.clockwise")
+                        Image(systemName: "gearshape")
                             .font(.system(size: 16, weight: .medium))
+                            .frame(minWidth: 44, minHeight: 44)
                     }
                     .tint(DesignSystem.accent)
-                    .dsDisabledOpacity(viewModel.isLoading)
-                    .accessibilityLabel("Refresh content")
+                    .accessibilityLabel("Settings")
                 }
                 #endif
             }
@@ -304,11 +288,7 @@ struct HomeView: View {
             VStack(alignment: .leading, spacing: DesignSystem.Space.md) {
                 statusRow(title: "App version", value: viewModel.appVersion)
                 statusRow(title: "Content version", value: viewModel.bundledContentVersion)
-                statusRow(
-                    title: "Sync status",
-                    value: viewModel.isOnline ? "Synced" : "Offline",
-                    tint: viewModel.isOnline ? DesignSystem.warmGreen : DesignSystem.textTertiary
-                )
+                statusRow(title: "Content", value: "Bundled in app", tint: DesignSystem.warmGreen)
             }
             .padding(DesignSystem.Space.lg)
             .nothingCard()

@@ -1,8 +1,8 @@
 import XCTest
 
 /// Launch smoke test for CI: boots the app on an iOS simulator, verifies the
-/// six tabs exist and render, taps through them, and attaches a screenshot of
-/// each so failures are visible in the CI run artifacts.
+/// five top-level tabs render, walks through them, and opens Settings from the
+/// Home toolbar. Screenshots are attached with `.keepAlways` so CI uploads them.
 final class SmokeTests: XCTestCase {
 
     @MainActor
@@ -13,19 +13,27 @@ final class SmokeTests: XCTestCase {
         XCTAssertTrue(app.tabBars.firstMatch.waitForExistence(timeout: 15),
                       "tab bar did not appear after launch")
 
-        let tabs = ["Home", "Stories", "Places", "Survival", "Plan", "Settings"]
+        let tabs = ["Home", "Stories", "Places", "Survival", "Plan"]
         for label in tabs {
             XCTAssertTrue(app.tabBars.buttons[label].exists, "missing tab: \(label)")
         }
 
         attachScreenshot("tab-home")
 
-        for label in ["Stories", "Places", "Survival", "Plan", "Settings"] {
+        for label in ["Stories", "Places", "Survival", "Plan"] {
             app.tabBars.buttons[label].tap()
             // Let the tab settle; content loads from the bundled offline package.
             _ = app.tabBars.buttons[label].waitForExistence(timeout: 3)
             attachScreenshot("tab-\(label.lowercased())")
         }
+
+        app.tabBars.buttons["Home"].tap()
+        let settingsButton = app.navigationBars.buttons["Settings"]
+        XCTAssertTrue(settingsButton.waitForExistence(timeout: 5), "missing Settings toolbar button")
+        settingsButton.tap()
+        attachScreenshot("settings")
+        XCTAssertTrue(app.navigationBars.staticTexts["Settings"].waitForExistence(timeout: 5),
+                      "Settings screen did not render")
 
         app.tabBars.buttons["Home"].tap()
         XCTAssertEqual(app.state, .runningForeground, "app left the foreground during tab walkthrough")

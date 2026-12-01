@@ -1,7 +1,7 @@
 import XCTest
 @testable import RealWuhan
 
-/// Unit tests for RemoteArticleRepository's offline-first behaviour.
+/// Unit tests for BundledArticleRepository's offline-first behaviour.
 ///
 /// These must NOT depend on bundled content resources being present:
 /// `swift test` (SPM) on CI does not package the `content/` folder into
@@ -45,9 +45,9 @@ final class ArticleRepositoryTests: XCTestCase {
 
     /// When the cache already holds articles, offline-first must return them
     /// without touching the network or the bundle.
-    func test_remoteArticleRepository_offlineFirst_prefersSeededCache() async throws {
+    func test_bundledArticleRepository_offlineFirst_prefersSeededCache() async throws {
         let cache = FileCacheStore.shared
-        let repo = RemoteArticleRepository(client: .shared, cache: cache)
+        let repo = BundledArticleRepository(client: .shared, cache: cache)
 
         let fixture = try makeArticle(slug: "fixture-article", title: "Fixture Article")
         try await cache.saveArticles([fixture])
@@ -59,8 +59,8 @@ final class ArticleRepositoryTests: XCTestCase {
 
     /// With an empty cache the repository falls back to bundled content and
     /// returns a (possibly empty) array instead of throwing.
-    func test_remoteArticleRepository_offlineFirst_emptyCacheFallsBackToBundled() async throws {
-        let repo = RemoteArticleRepository(client: .shared, cache: .shared)
+    func test_bundledArticleRepository_offlineFirst_emptyCacheFallsBackToBundled() async throws {
+        let repo = BundledArticleRepository(client: .shared, cache: .shared)
 
         let articles = try await repo.offlineFirstArticles()
         XCTAssertTrue(type(of: articles) == [ArticleSummary].self)

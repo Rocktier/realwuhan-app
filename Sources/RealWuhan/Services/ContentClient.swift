@@ -79,7 +79,7 @@ actor ContentClient {
     }
 
     nonisolated func canonicalURL(for article: ArticleSummary) -> URL? {
-        let urlString = article.canonicalURL ?? article.website ?? article.contentURL?.absoluteString ?? "https://realwuhan.com/posts/\(article.slug).html"
+        let urlString = article.canonicalURL ?? article.website ?? "https://realwuhan.com/posts/\(article.slug).html"
         return URL(string: urlString)
     }
 

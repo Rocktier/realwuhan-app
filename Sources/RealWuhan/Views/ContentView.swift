@@ -2,10 +2,9 @@ import SwiftUI
 
 struct ContentView: View {
     @State private var selection: Tab = .home
-    @StateObject private var networkMonitor = NetworkMonitor.shared
 
     enum Tab: Hashable {
-        case home, stories, places, survival, plan, settings
+        case home, stories, places, survival, plan
     }
 
     var body: some View {
@@ -33,11 +32,6 @@ struct ContentView: View {
             PlanTabView()
                 .tabItem { Label("Plan", systemImage: "map") }
                 .tag(Tab.plan)
-                .toolbarBackground(.ultraThinMaterial, for: .tabBar)
-
-            SettingsView()
-                .tabItem { Label("Settings", systemImage: "gearshape") }
-                .tag(Tab.settings)
                 .toolbarBackground(.ultraThinMaterial, for: .tabBar)
         }
         .tint(DesignSystem.accent)

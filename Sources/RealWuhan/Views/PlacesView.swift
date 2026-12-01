@@ -5,21 +5,17 @@ import MapKit
 final class PlacesViewModel: ObservableObject {
     @Published var places: [Place] = []
     @Published var isLoading = false
-    @Published var isOnline = false
     @Published var errorMessage: String?
     @Published var searchQuery = ""
     @Published var selectedCategory: String?
-    private var loadTask: Task<Void, Never>?
     private let repository: PlaceRepository
 
-    init(repository: PlaceRepository = RemotePlaceRepository(
-        client: ContentClient.shared,
-        cache: FileCacheStore.shared
+    init(repository: PlaceRepository = BundledPlaceRepository(
+        client: .shared,
+        cache: .shared
     )) {
         self.repository = repository
     }
-
-    deinit { loadTask?.cancel() }
 
     var categories: [String] {
         let unique = Set(places.map { $0.category.capitalized })
@@ -47,44 +43,11 @@ final class PlacesViewModel: ObservableObject {
     }
 
     func loadBundled() async {
-        if let cached = try? await repository.offlineFirstPlaces() {
-            places = cached
-        } else {
-            places = []
-        }
-        isOnline = false
+        places = (try? await repository.offlineFirstPlaces()) ?? []
         errorMessage = nil
     }
 
-    func load() async {
-        await cancelScheduledLoad()
-        loadTask = Task { [weak self] in
-            guard let self else { return }
-            await MainActor.run { self.isLoading = true }
-            do {
-                let remote = try await repository.fetchPlaces()
-                await MainActor.run {
-                    self.places = remote
-                    self.isOnline = true
-                    self.errorMessage = nil
-                }
-            } catch {
-                let cached = try? await repository.offlineFirstPlaces()
-                await MainActor.run {
-                    self.places = cached ?? []
-                    self.isOnline = false
-                    self.errorMessage = cached?.isEmpty ?? true ? error.localizedDescription : "Offline — showing cached places."
-                }
-            }
-            await MainActor.run { self.isLoading = false }
-        }
-    }
-
-    @MainActor
-    func cancelScheduledLoad() async {
-        loadTask?.cancel()
-        loadTask = nil
-    }
+    func load() async { await loadBundled() }
 }
 
 struct PlacesView: View {
@@ -118,13 +81,11 @@ struct PlacesView: View {
             }
             .navigationTitle("Places")
             .modernListBackground()
-            .dsOfflineBanner(isOnline: viewModel.isOnline, message: viewModel.isOnline ? "" : "Offline: showing cached places")
             #if os(iOS)
             .searchable(text: $viewModel.searchQuery, placement: .navigationBarDrawer, prompt: "Search places")
             #else
             .searchable(text: $viewModel.searchQuery, prompt: "Search places")
             #endif
-            .refreshable { await viewModel.load() }
             .task { await viewModel.load() }
             .onAppear { locationService.requestPermission() }
             .toolbar {
@@ -526,7 +487,7 @@ struct PlacesView: View {
             Text("No places available")
                 .font(DesignSystem.Typeface.headline)
                 .foregroundStyle(DesignSystem.textPrimary)
-            Text("Pull to refresh when online.")
+            Text("Places are bundled in this app.")
                 .font(DesignSystem.Typeface.body)
                 .foregroundStyle(DesignSystem.textSecondary)
         }

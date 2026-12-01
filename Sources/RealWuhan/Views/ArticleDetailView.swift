@@ -5,23 +5,12 @@ final class ArticleDetailViewModel: ObservableObject {
     @Published var article: Article?
     @Published var isLoading = false
     @Published var errorMessage: String?
-    @Published var source: ContentSource = .unknown
-
-    enum ContentSource { case unknown, bundled, remote }
-
-    private let client: ContentClient
-
-    init(client: ContentClient = ContentClient.shared) {
-        self.client = client
-    }
 
     func load(article summary: ArticleSummary) async {
         isLoading = true
         defer { isLoading = false }
-
-        let bundled = summary
-        self.article = bundled
-        self.source = .bundled
+        article = summary
+        errorMessage = nil
     }
 }
 
@@ -139,21 +128,19 @@ struct ArticleDetailView: View {
         return combined.isEmpty ? nil : combined
     }
 
-    /// Website photography, bundled for offline reading. Horizontal strip of
-    /// the article's images with alt-text captions.
+    /// Caption strip backed entirely by bundled article metadata. No image
+    /// bytes are fetched at runtime; photography lives on the public website.
     private func articleImageStrip(_ images: [ArticleImage]) -> some View {
         VStack(alignment: .leading, spacing: DesignSystem.Space.sm) {
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: DesignSystem.Space.sm) {
                     ForEach(Array(images.enumerated()), id: \.offset) { _, image in
                         VStack(alignment: .leading, spacing: DesignSystem.Space.xs) {
-                            AsyncImage(url: URL(string: "https://realwuhan.com" + image.src)) { phase in
-                                switch phase {
-                                case .success(let image):
-                                    image.resizable().scaledToFill()
-                                default:
-                                    Rectangle().fill(DesignSystem.card)
-                                }
+                            ZStack {
+                                Rectangle().fill(DesignSystem.card)
+                                Image(systemName: "photo")
+                                    .font(.title3)
+                                    .foregroundStyle(DesignSystem.textTertiary)
                             }
                             .frame(width: 220, height: 150)
                             .clipShape(RoundedRectangle(cornerRadius: DesignSystem.Radius.sm, style: .continuous))

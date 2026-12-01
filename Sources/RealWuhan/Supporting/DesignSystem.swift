@@ -89,10 +89,6 @@ public struct DesignSystem {
 // MARK: - View Modifiers
 
 extension View {
-    public func dsOfflineBanner(isOnline: Bool, message: String) -> some View {
-        modifier(FloatingOfflineBanner(isOnline: isOnline, message: message))
-    }
-
     public func modernListBackground() -> some View {
         modifier(ModernListBackground())
     }
@@ -161,33 +157,6 @@ struct CardListCell: ViewModifier {
                     .fill(DesignSystem.card)
                     .shadow(color: .black.opacity(0.12), radius: 12, x: 0, y: 6)
             )
-    }
-}
-
-struct FloatingOfflineBanner: ViewModifier {
-    let isOnline: Bool
-    let message: String
-
-    func body(content: Content) -> some View {
-        content
-            .overlay(alignment: .top) {
-                if !isOnline {
-                    HStack(spacing: DesignSystem.Space.sm) {
-                        Image(systemName: "wifi.slash")
-                            .font(.caption)
-                            .foregroundStyle(DesignSystem.warmRed)
-                        Text(message)
-                            .font(DesignSystem.Typeface.caption.weight(.medium))
-                            .foregroundStyle(DesignSystem.textPrimary)
-                        Spacer()
-                    }
-                    .padding(.horizontal, DesignSystem.Space.md)
-                    .padding(.vertical, 12)
-                    .background(.thinMaterial, in: RoundedRectangle(cornerRadius: DesignSystem.Radius.md, style: .continuous))
-                    .padding(.horizontal, DesignSystem.Space.md)
-                    .padding(.top, DesignSystem.Space.xs)
-                }
-            }
     }
 }
 

@@ -5,19 +5,15 @@ final class SurvivalViewModel: ObservableObject {
     @Published var tips: [Tip] = []
     @Published var isLoading = false
     @Published var errorMessage: String?
-    @Published var isOnline = false
     @Published var searchQuery = ""
-    private var loadTask: Task<Void, Never>?
     private let repository: TipRepository
 
-    init(repository: TipRepository = RemoteTipRepository(
-        client: ContentClient.shared,
-        cache: FileCacheStore.shared
+    init(repository: TipRepository = BundledTipRepository(
+        client: .shared,
+        cache: .shared
     )) {
         self.repository = repository
     }
-
-    deinit { loadTask?.cancel() }
 
     var filteredTips: [Tip] {
         let query = searchQuery.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
@@ -39,44 +35,11 @@ final class SurvivalViewModel: ObservableObject {
     }
 
     func loadBundled() async {
-        if let cached = try? await repository.offlineFirstTips() {
-            tips = cached
-        } else {
-            tips = []
-        }
-        isOnline = false
+        tips = (try? await repository.offlineFirstTips()) ?? []
         errorMessage = nil
     }
 
-    func load() async {
-        await cancelScheduledLoad()
-        loadTask = Task { [weak self] in
-            guard let self else { return }
-            await MainActor.run { self.isLoading = true }
-            do {
-                let remote = try await repository.fetchTips()
-                await MainActor.run {
-                    self.tips = remote
-                    self.isOnline = true
-                    self.errorMessage = nil
-                }
-            } catch {
-                let cached = try? await repository.offlineFirstTips()
-                await MainActor.run {
-                    self.tips = cached ?? []
-                    self.isOnline = false
-                    self.errorMessage = cached?.isEmpty ?? true ? error.localizedDescription : nil
-                }
-            }
-            await MainActor.run { self.isLoading = false }
-        }
-    }
-
-    @MainActor
-    func cancelScheduledLoad() async {
-        loadTask?.cancel()
-        loadTask = nil
-    }
+    func load() async { await loadBundled() }
 }
 
 struct SurvivalView: View {
@@ -112,13 +75,11 @@ struct SurvivalView: View {
             }
             .navigationTitle("Survival")
             .modernListBackground()
-            .dsOfflineBanner(isOnline: viewModel.isOnline, message: viewModel.isOnline ? "" : "Offline: showing cached tips")
             #if os(iOS)
             .searchable(text: $viewModel.searchQuery, placement: .navigationBarDrawer, prompt: "Search tips")
             #else
             .searchable(text: $viewModel.searchQuery, prompt: "Search tips")
             #endif
-            .refreshable { await viewModel.load() }
             .task { await viewModel.load() }
             .task { metroVM.load() }
             .task { phraseVM.load() }
@@ -771,7 +732,7 @@ struct SurvivalView: View {
             Text("No survival tips yet")
                 .font(DesignSystem.Typeface.headline)
                 .foregroundStyle(DesignSystem.textPrimary)
-            Text("Pull to refresh when online.")
+            Text("Guides are bundled in this app.")
                 .font(DesignSystem.Typeface.body)
                 .foregroundStyle(DesignSystem.textSecondary)
         }

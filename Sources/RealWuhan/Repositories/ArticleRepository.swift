@@ -6,7 +6,7 @@ protocol ArticleRepository {
     func offlineFirstArticles() async throws -> [ArticleSummary]
 }
 
-struct RemoteArticleRepository: ArticleRepository {
+struct BundledArticleRepository: ArticleRepository {
     private let client: ContentClient
     private let cache: FileCacheStore
 
@@ -35,27 +35,5 @@ struct RemoteArticleRepository: ArticleRepository {
             try? await cache.saveArticles(articles)
         }
         return articles
-    }
-}
-
-struct BundledArticleRepository: ArticleRepository {
-    private let client: ContentClient
-
-    init(client: ContentClient) {
-        self.client = client
-    }
-
-    func fetchLatestArticles() async throws -> [ArticleSummary] {
-        await client.bundledArticles()
-    }
-
-    func fetchArticleDetail(slug: String) async throws -> Article? {
-        guard let url = client.latestBundledContentURL(for: "articles/\(slug)") else { return nil }
-        let data = try Data(contentsOf: url)
-        return try client.decoder.decode(Article.self, from: data)
-    }
-
-    func offlineFirstArticles() async throws -> [ArticleSummary] {
-        await client.bundledArticles()
     }
 }
