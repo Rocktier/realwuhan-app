@@ -160,7 +160,7 @@ struct PlacesView: View {
             }
             .padding(.horizontal, DesignSystem.Space.lg)
             .padding(.top, DesignSystem.Space.sm)
-            .padding(.bottom, DesignSystem.Space.xxl)
+            .padding(.bottom, DesignSystem.Space.xxl + 56)
         }
     }
 
