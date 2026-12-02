@@ -16,7 +16,7 @@ final class ArticleDetailViewModel: ObservableObject {
 
 struct ArticleDetailView: View {
     let article: ArticleSummary
-    @State private var viewModel = ArticleDetailViewModel()
+    @StateObject private var viewModel = ArticleDetailViewModel()
     @StateObject private var favStore = FavoritesStore.shared
     @Environment(\.openURL) private var openURL
 

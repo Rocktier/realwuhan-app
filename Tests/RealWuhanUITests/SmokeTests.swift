@@ -45,6 +45,19 @@ final class SmokeTests: XCTestCase {
             attachScreenshot("tab-\(label.lowercased())")
         }
 
+        // The bundle ships 101 stories and 40 places. An empty list means the
+        // content package failed to decode or the view never observed its model,
+        // so fail loudly instead of shipping a blank app.
+        app.tabBars.buttons["Stories"].tap()
+        XCTAssertTrue(app.buttons["articleCard"].firstMatch.waitForExistence(timeout: 15),
+                      "Stories tab rendered no bundled articles")
+        attachScreenshot("stories-content")
+
+        app.tabBars.buttons["Places"].tap()
+        XCTAssertTrue(app.buttons["placeCard"].firstMatch.waitForExistence(timeout: 15),
+                      "Places tab rendered no bundled places")
+        attachScreenshot("places-content")
+
         app.tabBars.buttons["Home"].tap()
         let settingsButton = app.navigationBars.buttons["Settings"]
         XCTAssertTrue(settingsButton.waitForExistence(timeout: 5), "missing Settings toolbar button")

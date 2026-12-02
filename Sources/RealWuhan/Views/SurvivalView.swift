@@ -43,7 +43,7 @@ final class SurvivalViewModel: ObservableObject {
 }
 
 struct SurvivalView: View {
-    @State private var viewModel = SurvivalViewModel()
+    @StateObject private var viewModel = SurvivalViewModel()
     @StateObject private var metroVM = MetroViewModel()
     @StateObject private var phraseVM = PhrasebookViewModel()
     @StateObject private var favStore = FavoritesStore.shared

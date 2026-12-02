@@ -38,7 +38,7 @@ final class ArticleListViewModel: ObservableObject {
 }
 
 struct ArticleListView: View {
-    @State private var viewModel = ArticleListViewModel()
+    @StateObject private var viewModel = ArticleListViewModel()
     @StateObject private var favStore = FavoritesStore.shared
 
     var body: some View {
@@ -63,6 +63,7 @@ struct ArticleListView: View {
                                 articleCard(article)
                             }
                             .buttonStyle(.plain)
+                            .accessibilityIdentifier("articleCard")
                         }
                     }
                 }

@@ -51,7 +51,7 @@ final class PlacesViewModel: ObservableObject {
 }
 
 struct PlacesView: View {
-    @State private var viewModel = PlacesViewModel()
+    @StateObject private var viewModel = PlacesViewModel()
     @State private var selectedPlace: Place?
     @State private var showMap = false
     @State private var sortByNearest = false
@@ -292,6 +292,7 @@ struct PlacesView: View {
             .glassCard()
         }
         .buttonStyle(.plain)
+        .accessibilityIdentifier("placeCard")
         #if os(iOS)
         .navigationDestination(item: $selectedPlace) { placeDetail($0) }
         #endif
