@@ -31,7 +31,8 @@ targets:
       - RealWuhan/PrivacyInfo.xcprivacy
       - RealWuhan/Assets.xcassets
       - content
-      - path: scripts/wuhan-map-style.json
+      - path: scripts/map
+        type: folder
         buildPhase: resources
     dependencies:
       - framework: Frameworks/MapLibre.xcframework
