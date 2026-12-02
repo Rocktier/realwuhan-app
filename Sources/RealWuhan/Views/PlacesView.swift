@@ -251,7 +251,7 @@ struct PlacesView: View {
                         .padding(.top, -DesignSystem.Space.xs)
                 }
 
-                HStack(spacing: DesignSystem.Space.xs) {
+                HStack(alignment: .firstTextBaseline, spacing: DesignSystem.Space.xs) {
                     Image(systemName: "mappin.circle.fill")
                         .font(.caption)
                         .foregroundStyle(DesignSystem.textTertiary)
@@ -259,7 +259,8 @@ struct PlacesView: View {
                         .font(DesignSystem.Typeface.body)
                         .foregroundStyle(DesignSystem.textSecondary)
                         .lineLimit(2)
-                    Spacer()
+                        .fixedSize(horizontal: false, vertical: true)
+                    Spacer(minLength: 0)
                     if let dist = distanceString(for: place) {
                         Text(dist)
                             .font(DesignSystem.Typeface.caption2.weight(.medium))

@@ -555,6 +555,9 @@ function placesFromData(): any[] {
   return loadWebsitePlaces().map((p: any) => ({
     id: p.id,
     name: p.name,
+    // The Chinese name is what a traveller shows a driver or types into a map
+    // app; dropping it here silently removed the field from all 40 places.
+    nameZh: p.nameZh ?? null,
     category: p.category,
     district: p.district,
     tags: Array.isArray(p.tags) ? p.tags : [],

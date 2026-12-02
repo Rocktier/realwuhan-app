@@ -4,6 +4,7 @@
     {
       "id": "place-yellow-crane-tower",
       "name": "Yellow Crane Tower",
+      "nameZh": "黄鹤楼",
       "category": "landmark",
       "district": "Wuchang",
       "tags": [
@@ -11,7 +12,7 @@
         "viewpoint"
       ],
       "coordinate": {
-        "id": "83b2c974-ecb3-4183-911c-0654aa6a5716",
+        "id": "2ea796b2-253e-4140-b831-3a65cde68b62",
         "latitude": 30.5495,
         "longitude": 114.3025
       },
@@ -28,16 +29,17 @@
       "englishFriendly": true,
       "localTips": "Buy tickets early and go at sunset for skyline views.",
       "post": "yellow-crane-tower-beyond-the-poem",
-      "updatedAt": "2026-12-02T08:29:03.787Z",
+      "updatedAt": "2026-12-02T08:47:46.803Z",
       "cityId": "wuhan",
       "media": {
-        "id": "e347bbaf-8962-4e24-bb82-30d15a8f9153",
+        "id": "dbe39a3b-51ca-449a-a21a-3fdcd86f8eed",
         "coverImage": null
       }
     },
     {
       "id": "place-hubei-museum",
       "name": "Hubei Provincial Museum",
+      "nameZh": "湖北省博物馆",
       "category": "museum",
       "district": "Wuchang",
       "tags": [
@@ -45,7 +47,7 @@
         "culture"
       ],
       "coordinate": {
-        "id": "8d68f867-33f9-4d8c-89e3-fd746316e696",
+        "id": "8630ce49-ad7c-4ad1-a699-d4c03a2c3c21",
         "latitude": 30.5613,
         "longitude": 114.4122
       },
@@ -62,16 +64,17 @@
       "englishFriendly": true,
       "localTips": "Book 5 days ahead on official channels; bring passport/ID; arrive early for the bell exhibit.",
       "post": "hubei-provincial-museum-ancient-bells",
-      "updatedAt": "2026-12-02T08:29:03.787Z",
+      "updatedAt": "2026-12-02T08:47:46.803Z",
       "cityId": "wuhan",
       "media": {
-        "id": "a33e30ed-814f-4601-8ca7-bad3cb002175",
+        "id": "4048419c-2861-4511-9b6f-061a22c21fe3",
         "coverImage": null
       }
     },
     {
       "id": "place-east-lake",
       "name": "East Lake",
+      "nameZh": "东湖",
       "category": "park",
       "district": "Hongshan",
       "tags": [
@@ -79,7 +82,7 @@
         "cycling"
       ],
       "coordinate": {
-        "id": "3421391b-b4a1-482f-91bb-8ec99ec7dfa8",
+        "id": "a0356eaa-b0d3-4e1b-8273-b14e882b842c",
         "latitude": 30.5488,
         "longitude": 114.4121
       },
@@ -96,16 +99,17 @@
       "englishFriendly": true,
       "localTips": "Use the cycling path near Luojiashan entrance; shared bikes about ¥1.5 per 30 min.",
       "post": "east-lake-wuhan-green-heart",
-      "updatedAt": "2026-12-02T08:29:03.787Z",
+      "updatedAt": "2026-12-02T08:47:46.803Z",
       "cityId": "wuhan",
       "media": {
-        "id": "f14327ab-0309-405e-b134-4ca5d6e98d0b",
+        "id": "582eae18-0907-4ce8-badc-2c5fdd5e0f1c",
         "coverImage": null
       }
     },
     {
       "id": "place-jianghan-road",
       "name": "Jianghan Road Pedestrian Street",
+      "nameZh": "江汉路步行街",
       "category": "neighborhood",
       "district": "Jianghan",
       "tags": [
@@ -114,7 +118,7 @@
         "walking"
       ],
       "coordinate": {
-        "id": "0a2114d8-3698-480e-aa06-78303aadc09b",
+        "id": "26dda616-1955-45b5-9229-1fcab8122f89",
         "latitude": 30.5807,
         "longitude": 114.2829
       },
@@ -131,16 +135,17 @@
       "englishFriendly": true,
       "localTips": "Morning and evenings are quieter than midday; walk south to the Customs House at dusk.",
       "post": "jianghan-road-pedestrian-street",
-      "updatedAt": "2026-12-02T08:29:03.787Z",
+      "updatedAt": "2026-12-02T08:47:46.803Z",
       "cityId": "wuhan",
       "media": {
-        "id": "0aecdb84-74be-4773-8553-da396f120e92",
+        "id": "05976193-a998-4cf8-b5f7-1325a4225742",
         "coverImage": null
       }
     },
     {
       "id": "place-wuhan-museum",
       "name": "Wuhan Museum",
+      "nameZh": "武汉博物馆",
       "category": "museum",
       "district": "Qiaokou",
       "tags": [
@@ -148,7 +153,7 @@
         "culture"
       ],
       "coordinate": {
-        "id": "6d655db2-3ce0-48aa-ac8e-aca64083f2a8",
+        "id": "c05b8a32-9360-4750-989f-fb9e6b0acbaa",
         "latitude": 30.5818,
         "longitude": 114.2673
       },
@@ -165,16 +170,17 @@
       "englishFriendly": true,
       "localTips": "Use this as a quick overview of Hubei history before the provincial museum.",
       "post": "wuhan-transportation-guide",
-      "updatedAt": "2026-12-02T08:29:03.787Z",
+      "updatedAt": "2026-12-02T08:47:46.803Z",
       "cityId": "wuhan",
       "media": {
-        "id": "e3a389bc-27f9-495a-bdb4-ca23b0040b35",
+        "id": "c9501f77-2e2c-4635-b5dd-a0253819f46c",
         "coverImage": null
       }
     },
     {
       "id": "place-wuhan-marco-polo-hotel",
       "name": "Wuhan Marco Polo",
+      "nameZh": "武汉马哥孛罗酒店",
       "category": "hotel",
       "district": "Jianghan",
       "tags": [
@@ -183,7 +189,7 @@
         "bund"
       ],
       "coordinate": {
-        "id": "980d78cf-584f-4648-b6ac-8035dc14ced0",
+        "id": "78aa44d2-38eb-4a86-9280-0f781658337b",
         "latitude": 30.5914,
         "longitude": 114.2891
       },
@@ -200,16 +206,17 @@
       "englishFriendly": true,
       "localTips": "Ask for a Yangtze-facing room for the Bund skyline view at dusk.",
       "post": "where-to-stay-in-wuhan",
-      "updatedAt": "2026-12-02T08:29:03.787Z",
+      "updatedAt": "2026-12-02T08:47:46.803Z",
       "cityId": "wuhan",
       "media": {
-        "id": "c35e5c5d-6fb4-428a-bd8d-43affe7d253e",
+        "id": "adce9715-dd0a-4133-8aca-52bb64cd523f",
         "coverImage": null
       }
     },
     {
       "id": "place-guiyuan-temple",
       "name": "Guiyuan Temple",
+      "nameZh": "归元寺",
       "category": "temple",
       "district": "Hanyang",
       "tags": [
@@ -217,7 +224,7 @@
         "history"
       ],
       "coordinate": {
-        "id": "3147bdbd-5e32-49c4-a88b-a30a2a7c44bb",
+        "id": "f7b0a61f-f8c8-41ae-a769-4813d9a29f2f",
         "latitude": 30.5451,
         "longitude": 114.2451
       },
@@ -233,16 +240,17 @@
       "englishFriendly": true,
       "localTips": "The Arhat Hall has 500-plus statues; the temple dining room serves Buddhist vegetarian food.",
       "post": "wuhan-temples-guide",
-      "updatedAt": "2026-12-02T08:29:03.787Z",
+      "updatedAt": "2026-12-02T08:47:46.803Z",
       "cityId": "wuhan",
       "media": {
-        "id": "3787abf2-046e-49ec-847f-5fd3bd98f044",
+        "id": "d506431b-11fc-43ce-8a2e-16ca11917c60",
         "coverImage": null
       }
     },
     {
       "id": "place-hankou-bund",
       "name": "Hankou Bund",
+      "nameZh": "汉口江滩",
       "category": "neighborhood",
       "district": "Jianghan",
       "tags": [
@@ -251,7 +259,7 @@
         "night"
       ],
       "coordinate": {
-        "id": "02fdf983-1dcd-4540-b503-80327e58db12",
+        "id": "adb0add4-5276-4234-be8b-c10de1694ecf",
         "latitude": 30.5927,
         "longitude": 114.3031
       },
@@ -264,16 +272,17 @@
       "englishFriendly": true,
       "localTips": "Best at dusk: river view on one side, concession-era buildings on the other.",
       "post": "hankou-bund-european-quarter",
-      "updatedAt": "2026-12-02T08:29:03.787Z",
+      "updatedAt": "2026-12-02T08:47:46.803Z",
       "cityId": "wuhan",
       "media": {
-        "id": "a9e3992c-a007-487f-a65e-f07644105a3c",
+        "id": "823767f9-40dc-46ce-96a5-87077f2f994f",
         "coverImage": null
       }
     },
     {
       "id": "place-chuhe-hanjie",
       "name": "Chu River Han Street",
+      "nameZh": "楚河汉街",
       "category": "shopping",
       "district": "Wuchang",
       "tags": [
@@ -282,7 +291,7 @@
         "night"
       ],
       "coordinate": {
-        "id": "fe9fe320-3728-497a-a03e-71e0a3bafe5c",
+        "id": "06492296-907c-4a61-b6ee-88cead46353e",
         "latitude": 30.5482,
         "longitude": 114.3406
       },
@@ -298,16 +307,17 @@
       "englishFriendly": true,
       "localTips": "Good evening walk with the Han Show theatre nearby; chains plus local snacks.",
       "post": "wuhan-shopping-guide",
-      "updatedAt": "2026-12-02T08:29:03.787Z",
+      "updatedAt": "2026-12-02T08:47:46.803Z",
       "cityId": "wuhan",
       "media": {
-        "id": "54355065-42ff-4001-96d9-ea3568d28cf2",
+        "id": "6b6dfc8e-243f-4472-bcfc-e57ec021f68a",
         "coverImage": null
       }
     },
     {
       "id": "place-optics-valley",
       "name": "Optics Valley Square",
+      "nameZh": "光谷广场",
       "category": "district",
       "district": "Hongshan",
       "tags": [
@@ -316,7 +326,7 @@
         "night"
       ],
       "coordinate": {
-        "id": "a8b8162c-6983-48b0-9742-6da16f416a9e",
+        "id": "204becdd-6986-4953-b193-bf10f8312da3",
         "latitude": 30.507,
         "longitude": 114.406
       },
@@ -332,16 +342,17 @@
       "englishFriendly": true,
       "localTips": "Tech-company district with malls and street food; busiest on weekends.",
       "post": "wuhan-optics-valley-tech",
-      "updatedAt": "2026-12-02T08:29:03.787Z",
+      "updatedAt": "2026-12-02T08:47:46.803Z",
       "cityId": "wuhan",
       "media": {
-        "id": "455698fb-ffeb-4a51-ad5d-8d9cddd22d7b",
+        "id": "063c102d-50e2-4d1e-9371-cea7e897dc0a",
         "coverImage": null
       }
     },
     {
       "id": "place-hubu-alley",
       "name": "Hubu Alley",
+      "nameZh": "户部巷",
       "category": "food-street",
       "district": "Wuchang",
       "tags": [
@@ -349,7 +360,7 @@
         "breakfast"
       ],
       "coordinate": {
-        "id": "df3088aa-540d-480c-b7c8-4cc1b32db8c3",
+        "id": "455fdaa2-fdb4-463e-955a-c9117225f5d3",
         "latitude": 30.5451,
         "longitude": 114.3071
       },
@@ -365,16 +376,17 @@
       "englishFriendly": true,
       "localTips": "Classic breakfast alley: hot dry noodles, doupi, soup dumplings. Go early for shorter queues.",
       "post": "wuhan-breakfast-culture-guo-zao-guide",
-      "updatedAt": "2026-12-02T08:29:03.787Z",
+      "updatedAt": "2026-12-02T08:47:46.803Z",
       "cityId": "wuhan",
       "media": {
-        "id": "a626286e-3ed9-4c80-8439-19d5e533decd",
+        "id": "e7ad797e-49c5-46a9-a178-b404e92ffc4b",
         "coverImage": null
       }
     },
     {
       "id": "place-jiqing-street",
       "name": "Jiqing Street",
+      "nameZh": "吉庆街",
       "category": "food-street",
       "district": "Jiang'an",
       "tags": [
@@ -382,7 +394,7 @@
         "night"
       ],
       "coordinate": {
-        "id": "98e34386-3a64-49fc-ab29-19e8fb1faa1e",
+        "id": "6846b4bf-c8c0-4c6f-9080-235c662485b7",
         "latitude": 30.5882,
         "longitude": 114.2988
       },
@@ -398,16 +410,17 @@
       "englishFriendly": true,
       "localTips": "Night counterpart to Hubu Alley: 老通城, 四季美, 蔡林记 and street performers. Noisy by design.",
       "post": "wuhan-night-markets-after-dark",
-      "updatedAt": "2026-12-02T08:29:03.787Z",
+      "updatedAt": "2026-12-02T08:47:46.803Z",
       "cityId": "wuhan",
       "media": {
-        "id": "cb1be4ea-1040-419f-aee5-e2caf03f75b9",
+        "id": "285e8c25-00b6-4da8-863a-ceb82fbf6902",
         "coverImage": null
       }
     },
     {
       "id": "place-jieling-street",
       "name": "Jiling Street Night Market",
+      "nameZh": "吉灵街夜市",
       "category": "food-street",
       "district": "Jiang'an",
       "tags": [
@@ -416,7 +429,7 @@
         "local"
       ],
       "coordinate": {
-        "id": "79996011-457d-42bd-aadb-44c1d120e665",
+        "id": "5d8c5270-2c0a-4dc5-b60b-71fdbda195d1",
         "latitude": 30.6055,
         "longitude": 114.2906
       },
@@ -432,16 +445,17 @@
       "englishFriendly": true,
       "localTips": "Where Hankou locals actually go for late barbecue; far fewer tourists than Jiqing.",
       "post": "wuhan-night-markets-after-dark",
-      "updatedAt": "2026-12-02T08:29:03.787Z",
+      "updatedAt": "2026-12-02T08:47:46.803Z",
       "cityId": "wuhan",
       "media": {
-        "id": "dd707cec-a848-4d5d-ae2d-26350aeb3b0d",
+        "id": "49a8a488-9223-498d-b8d7-faf0d48934c5",
         "coverImage": null
       }
     },
     {
       "id": "place-guanggu-times-square-night-market",
       "name": "Guanggu Times Square Night Market",
+      "nameZh": "光谷时代广场夜市",
       "category": "food-street",
       "district": "Hongshan",
       "tags": [
@@ -450,7 +464,7 @@
         "student"
       ],
       "coordinate": {
-        "id": "6edc6d3d-3afd-4ba4-8be6-b425d9fef032",
+        "id": "7dec8f41-29c9-4fd4-8ab9-c298590c4a39",
         "latitude": 30.5077,
         "longitude": 114.4057
       },
@@ -465,16 +479,17 @@
       "englishFriendly": true,
       "localTips": "80-plus stalls per the city management bureau in 2025: malatang, stinky tofu, grilled cold noodles.",
       "post": "wuhan-night-markets-after-dark",
-      "updatedAt": "2026-12-02T08:29:03.787Z",
+      "updatedAt": "2026-12-02T08:47:46.803Z",
       "cityId": "wuhan",
       "media": {
-        "id": "f6135fef-642f-4d97-bcbc-b4e803c7e855",
+        "id": "84fec8a4-45fa-48fb-a42d-5568f9443720",
         "coverImage": null
       }
     },
     {
       "id": "place-liangdao-street",
       "name": "Liangdao Street Breakfast Strip",
+      "nameZh": "粮道街",
       "category": "food-street",
       "district": "Wuchang",
       "tags": [
@@ -483,7 +498,7 @@
         "local"
       ],
       "coordinate": {
-        "id": "d7ae2b71-b6d0-4b36-a62d-50bf6ebf0921",
+        "id": "12313a5c-996b-4406-928d-ee00de060fe2",
         "latitude": 30.5425,
         "longitude": 114.3165
       },
@@ -499,16 +514,17 @@
       "englishFriendly": true,
       "localTips": "The hot-dry-noodle street locals argue about; several shops have traded here for decades.",
       "post": "wuhan-breakfast-under-10-yuan",
-      "updatedAt": "2026-12-02T08:29:03.787Z",
+      "updatedAt": "2026-12-02T08:47:46.803Z",
       "cityId": "wuhan",
       "media": {
-        "id": "2f7bf6ec-b140-4533-86cc-741253422d38",
+        "id": "9b872756-e73c-458a-aa01-6fc649193cae",
         "coverImage": null
       }
     },
     {
       "id": "place-tanhualin",
       "name": "Tanhualin",
+      "nameZh": "昙华林",
       "category": "historic-street",
       "district": "Wuchang",
       "tags": [
@@ -517,7 +533,7 @@
         "art"
       ],
       "coordinate": {
-        "id": "93634baf-3d92-4438-bdbb-454aaed94a0b",
+        "id": "dc7f1448-035c-4211-b914-338d12d36159",
         "latitude": 30.544,
         "longitude": 114.3095
       },
@@ -533,16 +549,17 @@
       "englishFriendly": true,
       "localTips": "Restored mission-era lane with cafes, small galleries and young crowds; pairs well with Hongshan Park.",
       "post": "wuhan-transportation-guide",
-      "updatedAt": "2026-12-02T08:29:03.787Z",
+      "updatedAt": "2026-12-02T08:47:46.803Z",
       "cityId": "wuhan",
       "media": {
-        "id": "4582209e-3e01-49d0-a6c6-8c732930bd87",
+        "id": "68b43bcc-b045-4cf8-9b08-f1f4b6a1ce31",
         "coverImage": null
       }
     },
     {
       "id": "place-lihuangpi-road",
       "name": "Lihuangpi Road",
+      "nameZh": "黎黄陂路",
       "category": "historic-street",
       "district": "Jiang'an",
       "tags": [
@@ -551,7 +568,7 @@
         "architecture"
       ],
       "coordinate": {
-        "id": "7551d5b1-f780-4e3b-a98a-34835133dc18",
+        "id": "20e1cd22-acc0-429e-874f-642edc6428fe",
         "latitude": 30.5868,
         "longitude": 114.2975
       },
@@ -567,16 +584,17 @@
       "englishFriendly": true,
       "localTips": "The most polished part of the old concession: restored 1920s houses now housing cafes and galleries.",
       "post": "hankou-bund-european-quarter",
-      "updatedAt": "2026-12-02T08:29:03.787Z",
+      "updatedAt": "2026-12-02T08:47:46.803Z",
       "cityId": "wuhan",
       "media": {
-        "id": "6cc6367b-4443-42aa-96f5-f338a974eb2c",
+        "id": "0b7c5dba-4b71-4166-81f4-1bb855b9ed43",
         "coverImage": null
       }
     },
     {
       "id": "place-old-hankou-station",
       "name": "Old Hankou Station",
+      "nameZh": "大智门火车站",
       "category": "landmark",
       "district": "Jiang'an",
       "tags": [
@@ -584,7 +602,7 @@
         "architecture"
       ],
       "coordinate": {
-        "id": "023c56da-fca7-49c8-a502-8ff90dd1109e",
+        "id": "6c9c2c4c-360c-4e46-8978-200be80f34de",
         "latitude": 30.5917,
         "longitude": 114.2933
       },
@@ -597,16 +615,17 @@
       "englishFriendly": true,
       "localTips": "Built 1903 as the southern terminus of the Beijing-Hankou railway; protected building since 2001.",
       "post": "hankou-bund-european-quarter",
-      "updatedAt": "2026-12-02T08:29:03.787Z",
+      "updatedAt": "2026-12-02T08:47:46.803Z",
       "cityId": "wuhan",
       "media": {
-        "id": "0e756b40-ff98-4e97-a0bb-b1d852383b75",
+        "id": "f31237ea-f243-4420-aec4-9053c6b01214",
         "coverImage": null
       }
     },
     {
       "id": "place-qingchuan-pavilion",
       "name": "Qingchuan Pavilion",
+      "nameZh": "晴川阁",
       "category": "landmark",
       "district": "Hanyang",
       "tags": [
@@ -615,7 +634,7 @@
         "viewpoint"
       ],
       "coordinate": {
-        "id": "5fbc3b37-560c-46d5-8d32-f1e8cac2f52c",
+        "id": "31add4fc-6df9-4492-8e50-76e31af1e250",
         "latitude": 30.5507,
         "longitude": 114.2785
       },
@@ -628,16 +647,17 @@
       "englishFriendly": true,
       "localTips": "Ming-dynasty tower rebuilt in the 1540s, facing the Yellow Crane Tower across the Yangtze for 400 years. Quieter than its famous neighbour.",
       "post": "hanyang-history-iron-works",
-      "updatedAt": "2026-12-02T08:29:03.787Z",
+      "updatedAt": "2026-12-02T08:47:46.803Z",
       "cityId": "wuhan",
       "media": {
-        "id": "3391c2dc-42f3-42fa-9b96-1ad912c62378",
+        "id": "dcbcd11f-96ae-40a7-a51a-1be699a8d893",
         "coverImage": null
       }
     },
     {
       "id": "place-hanyang-iron-works-park",
       "name": "Hanyang Iron Works Heritage Park",
+      "nameZh": "汉阳铁厂遗址公园",
       "category": "museum",
       "district": "Hanyang",
       "tags": [
@@ -645,7 +665,7 @@
         "industry"
       ],
       "coordinate": {
-        "id": "e6661230-7640-4c67-90c1-2602d1e4f86f",
+        "id": "751f55df-6402-43d2-b40c-14c85bca0c68",
         "latitude": 30.5601,
         "longitude": 114.2493
       },
@@ -660,16 +680,17 @@
       "englishFriendly": true,
       "localTips": "China's first steel mill (1890-1938), now a museum inside surviving industrial structures.",
       "post": "hanyang-history-iron-works",
-      "updatedAt": "2026-12-02T08:29:03.787Z",
+      "updatedAt": "2026-12-02T08:47:46.803Z",
       "cityId": "wuhan",
       "media": {
-        "id": "dd2b2b01-0cff-480a-9aa0-5623467d5d2a",
+        "id": "d3c0b3e9-7c58-46b3-be2e-972d75d6cb86",
         "coverImage": null
       }
     },
     {
       "id": "place-zhang-zhidong-museum",
       "name": "Museum of Zhang Zhidong and Wuhan",
+      "nameZh": "张之洞与武汉博物馆",
       "category": "museum",
       "district": "Hanyang",
       "tags": [
@@ -677,7 +698,7 @@
         "architecture"
       ],
       "coordinate": {
-        "id": "6bc85b9c-c880-4b18-b2e4-229c863c5e58",
+        "id": "5d097c1b-0789-4d3c-b642-c38f942df28a",
         "latitude": 30.5544,
         "longitude": 114.2467
       },
@@ -690,16 +711,17 @@
       "englishFriendly": true,
       "localTips": "Libeskind-attributed weathered-steel building by Moon Lake; do not plan your day around getting in.",
       "post": "wuhan-museums-and-art-galleries",
-      "updatedAt": "2026-12-02T08:29:03.787Z",
+      "updatedAt": "2026-12-02T08:47:46.803Z",
       "cityId": "wuhan",
       "media": {
-        "id": "ff8cc1f4-930f-4bb2-bff6-0f65f1e5d4c8",
+        "id": "1d28cc7d-9fae-480c-a1d2-69c825b33bf8",
         "coverImage": null
       }
     },
     {
       "id": "place-he-art-museum",
       "name": "He Art Museum",
+      "nameZh": "合美术馆",
       "category": "museum",
       "district": "Hongshan",
       "tags": [
@@ -707,7 +729,7 @@
         "contemporary"
       ],
       "coordinate": {
-        "id": "759c64e5-00de-459e-a879-55da45570737",
+        "id": "b3c21632-00cd-4877-893f-9245d10ab44a",
         "latitude": 30.4936,
         "longitude": 114.3832
       },
@@ -720,23 +742,24 @@
       "englishFriendly": true,
       "localTips": "Private contemporary museum funded by a tech-park developer; known for artists' manuscripts.",
       "post": "wuhan-museums-and-art-galleries",
-      "updatedAt": "2026-12-02T08:29:03.787Z",
+      "updatedAt": "2026-12-02T08:47:46.803Z",
       "cityId": "wuhan",
       "media": {
-        "id": "b9372794-7b20-47c9-973f-dcaf08ba7d13",
+        "id": "ee6fde89-f934-45cc-af81-235eeb47bc0a",
         "coverImage": null
       }
     },
     {
       "id": "place-hubei-museum-of-art",
       "name": "Hubei Museum of Art",
+      "nameZh": "湖北美术馆",
       "category": "museum",
       "district": "Wuchang",
       "tags": [
         "art"
       ],
       "coordinate": {
-        "id": "c6f83c0d-a85e-4184-99fd-1db4c0e5df1b",
+        "id": "f1173f20-6da7-4ede-9628-525db7b6599a",
         "latitude": 30.5596,
         "longitude": 114.4174
       },
@@ -749,16 +772,17 @@
       "englishFriendly": true,
       "localTips": "A short walk from the provincial museum; go for temporary shows and quiet.",
       "post": "wuhan-museums-and-art-galleries",
-      "updatedAt": "2026-12-02T08:29:03.787Z",
+      "updatedAt": "2026-12-02T08:47:46.803Z",
       "cityId": "wuhan",
       "media": {
-        "id": "cffd99c3-bc4b-4707-be3d-b1d957ed2b73",
+        "id": "a47d3bd3-15d4-49fe-bd62-9c01a1c01299",
         "coverImage": null
       }
     },
     {
       "id": "place-wuhan-art-museum-hankou",
       "name": "Wuhan Art Museum (Hankou)",
+      "nameZh": "武汉美术馆汉口馆",
       "category": "museum",
       "district": "Jiang'an",
       "tags": [
@@ -766,7 +790,7 @@
         "architecture"
       ],
       "coordinate": {
-        "id": "9836f598-bfda-4b92-8d55-8cabd879c4b7",
+        "id": "b316c486-8355-4d66-81b1-21fd7b8cd78e",
         "latitude": 30.5858,
         "longitude": 114.294
       },
@@ -779,16 +803,17 @@
       "englishFriendly": true,
       "localTips": "A 1930 bank interior (former Kincheng Bank) that now hosts art; the building is half the draw.",
       "post": "wuhan-museums-and-art-galleries",
-      "updatedAt": "2026-12-02T08:29:03.787Z",
+      "updatedAt": "2026-12-02T08:47:46.803Z",
       "cityId": "wuhan",
       "media": {
-        "id": "095636e1-395f-40a2-b6b2-dba1c5a8647c",
+        "id": "d770b945-6816-4180-b395-0e839e3297cc",
         "coverImage": null
       }
     },
     {
       "id": "place-wuhan-art-museum-qintai",
       "name": "Wuhan Art Museum (Qintai)",
+      "nameZh": "武汉美术馆琴台馆",
       "category": "museum",
       "district": "Hanyang",
       "tags": [
@@ -796,7 +821,7 @@
         "contemporary"
       ],
       "coordinate": {
-        "id": "27a88131-01eb-405b-95fe-c2e5f6cc7502",
+        "id": "ca876a59-3991-4fa9-a92c-18bf0f604b3c",
         "latitude": 30.5565,
         "longitude": 114.2648
       },
@@ -809,16 +834,17 @@
       "englishFriendly": true,
       "localTips": "Purpose-built ribbon-roofed space by Moon Lake; hosts the larger exhibitions.",
       "post": "wuhan-museums-and-art-galleries",
-      "updatedAt": "2026-12-02T08:29:03.787Z",
+      "updatedAt": "2026-12-02T08:47:46.803Z",
       "cityId": "wuhan",
       "media": {
-        "id": "f7e6f6bb-03c7-49ed-8ec7-b3dd85927ed5",
+        "id": "77751de7-0cf1-43db-9b2b-cde9fab26804",
         "coverImage": null
       }
     },
     {
       "id": "place-baotong-temple",
       "name": "Baotong Temple",
+      "nameZh": "宝通寺",
       "category": "temple",
       "district": "Wuchang",
       "tags": [
@@ -826,7 +852,7 @@
         "history"
       ],
       "coordinate": {
-        "id": "3d930f6b-9c46-49ec-8aec-3fb4e514c493",
+        "id": "28d9cee4-8619-4871-b7e8-9ebdfa20b8c3",
         "latitude": 30.535,
         "longitude": 114.3257
       },
@@ -842,16 +868,17 @@
       "englishFriendly": true,
       "localTips": "1,600-year hillside monastery with a Song bell and Yuan pagoda; expect stairs.",
       "post": "wuhan-temples-guide",
-      "updatedAt": "2026-12-02T08:29:03.787Z",
+      "updatedAt": "2026-12-02T08:47:46.803Z",
       "cityId": "wuhan",
       "media": {
-        "id": "1db676dc-4db7-4685-a887-3d6b349fee67",
+        "id": "27c77d0d-0549-43fb-a2b5-69ea4297d88a",
         "coverImage": null
       }
     },
     {
       "id": "place-hongshan-park",
       "name": "Hongshan Park",
+      "nameZh": "洪山公园",
       "category": "park",
       "district": "Wuchang",
       "tags": [
@@ -859,7 +886,7 @@
         "autumn"
       ],
       "coordinate": {
-        "id": "3642f79c-938e-4bbd-9456-56238e61b92b",
+        "id": "d403b309-aba2-4fd3-b02f-e3b18d4ebcae",
         "latitude": 30.5361,
         "longitude": 114.3223
       },
@@ -872,16 +899,17 @@
       "englishFriendly": true,
       "localTips": "Small steep hill next to Baotong Temple; late-November ginkgo with a rooftop view of Wuchang.",
       "post": "wuhan-parks-green-spaces",
-      "updatedAt": "2026-12-02T08:29:03.787Z",
+      "updatedAt": "2026-12-02T08:47:46.803Z",
       "cityId": "wuhan",
       "media": {
-        "id": "fd11e07a-6c3c-4a32-bead-5318a6af6a7f",
+        "id": "0fd5f381-6aaa-4969-9b94-a2c4c2274d8a",
         "coverImage": null
       }
     },
     {
       "id": "place-jiefang-park",
       "name": "Jiefang Park",
+      "nameZh": "解放公园",
       "category": "park",
       "district": "Jiang'an",
       "tags": [
@@ -889,7 +917,7 @@
         "local-life"
       ],
       "coordinate": {
-        "id": "b3cdee5b-4b56-4a0b-a17e-39473e7faa5d",
+        "id": "1c9f9341-c25a-4cff-a1cd-7e0ad3359f46",
         "latitude": 30.6046,
         "longitude": 114.2999
       },
@@ -902,16 +930,17 @@
       "englishFriendly": true,
       "localTips": "Former 1902 racecourse turned park; ballroom dancers, caged birds and a Soviet-pilots memorial.",
       "post": "wuhan-parks-green-spaces",
-      "updatedAt": "2026-12-02T08:29:03.787Z",
+      "updatedAt": "2026-12-02T08:47:46.803Z",
       "cityId": "wuhan",
       "media": {
-        "id": "b0b2e9b9-1786-4872-82ae-819404181a85",
+        "id": "307d06ae-c538-4ef8-9ce2-c8aab0ea5db6",
         "coverImage": null
       }
     },
     {
       "id": "place-shahu-park",
       "name": "Shahu Park",
+      "nameZh": "沙湖公园",
       "category": "park",
       "district": "Wuchang",
       "tags": [
@@ -919,7 +948,7 @@
         "quiet"
       ],
       "coordinate": {
-        "id": "72d5152e-f1c9-4842-8aa0-44a5804d126d",
+        "id": "0184e1cd-96e1-4ce5-b1e4-b8db702ee8de",
         "latitude": 30.562,
         "longitude": 114.3435
       },
@@ -932,16 +961,17 @@
       "englishFriendly": true,
       "localTips": "Quiet lake park between East Lake and the Yangtze; come on a weekday morning to read.",
       "post": "wuhan-parks-green-spaces",
-      "updatedAt": "2026-12-02T08:29:03.787Z",
+      "updatedAt": "2026-12-02T08:47:46.803Z",
       "cityId": "wuhan",
       "media": {
-        "id": "9ce83ecf-3d88-4a36-9f40-737a4cecb5fa",
+        "id": "ee756ed2-061a-48e4-9c0d-3f845f398f79",
         "coverImage": null
       }
     },
     {
       "id": "place-wuhan-university",
       "name": "Wuhan University",
+      "nameZh": "武汉大学",
       "category": "campus",
       "district": "Wuchang",
       "tags": [
@@ -950,7 +980,7 @@
         "architecture"
       ],
       "coordinate": {
-        "id": "99fd2bd0-2221-4a81-a332-5129ba5a791a",
+        "id": "34e55b24-dddb-4954-ab6f-5e3812fcd0a3",
         "latitude": 30.5385,
         "longitude": 114.3647
       },
@@ -963,16 +993,17 @@
       "englishFriendly": true,
       "localTips": "Cherry Blossom Avenue peaks mid-to-late March; November brings ginkgo and fewer people. Drones not allowed.",
       "post": "wuhan-university-cherry-blossoms-campus",
-      "updatedAt": "2026-12-02T08:29:03.787Z",
+      "updatedAt": "2026-12-02T08:47:46.803Z",
       "cityId": "wuhan",
       "media": {
-        "id": "72fa812f-1913-4c10-8aa6-2c6049872ef4",
+        "id": "724bb749-732f-401a-8af2-ce1dcc04e428",
         "coverImage": null
       }
     },
     {
       "id": "place-eagle-altar",
       "name": "Xinhua Road Seafood Market",
+      "nameZh": "新华路水产市场",
       "category": "market",
       "district": "Jiang'an",
       "tags": [
@@ -980,7 +1011,7 @@
         "market"
       ],
       "coordinate": {
-        "id": "bf5dacbd-2631-415c-ae22-a00f6bb85ae1",
+        "id": "61214786-d5a8-495a-a46f-38ecfb39cf01",
         "latitude": 30.5969,
         "longitude": 114.2871
       },
@@ -996,16 +1027,17 @@
       "englishFriendly": true,
       "localTips": "Wholesale crayfish source; operation and prices could not be verified, so confirm on the day.",
       "post": "wuhan-crayfish-summer-social-ritual",
-      "updatedAt": "2026-12-02T08:29:03.787Z",
+      "updatedAt": "2026-12-02T08:47:46.803Z",
       "cityId": "wuhan",
       "media": {
-        "id": "349d83bb-0577-44ca-a74d-8d7850b6635e",
+        "id": "e1016a13-ea18-4ef5-b940-4bcf968993d1",
         "coverImage": null
       }
     },
     {
       "id": "place-hanzheng-street",
       "name": "Hanzheng Street",
+      "nameZh": "汉正街",
       "category": "market",
       "district": "Qiaokou",
       "tags": [
@@ -1013,7 +1045,7 @@
         "market"
       ],
       "coordinate": {
-        "id": "3068d246-3be7-4bab-a917-fe58ba18d90a",
+        "id": "3f5bcf06-1513-41d2-a9de-f33ff8ec04e6",
         "latitude": 30.5752,
         "longitude": 114.2652
       },
@@ -1029,16 +1061,17 @@
       "englishFriendly": true,
       "localTips": "One of Wuhan's oldest market areas, now mostly wholesale: fabric, bulk clothing, small goods. Chaotic by design.",
       "post": "wuhan-shopping-guide",
-      "updatedAt": "2026-12-02T08:29:03.787Z",
+      "updatedAt": "2026-12-02T08:47:46.803Z",
       "cityId": "wuhan",
       "media": {
-        "id": "899be73a-6920-4785-b676-467af64efe15",
+        "id": "db1b94b5-9773-4e36-a697-238725d6eaff",
         "coverImage": null
       }
     },
     {
       "id": "place-wusheng-road",
       "name": "Wusheng Road Shopping Area",
+      "nameZh": "武胜路",
       "category": "shopping",
       "district": "Qiaokou",
       "tags": [
@@ -1046,7 +1079,7 @@
         "local"
       ],
       "coordinate": {
-        "id": "fce3d8e1-f728-4634-9f8b-54c4ed3011ff",
+        "id": "4aa05ba3-c4c9-468d-a52a-dabe83499497",
         "latitude": 30.5701,
         "longitude": 114.2721
       },
@@ -1062,16 +1095,17 @@
       "englishFriendly": true,
       "localTips": "More local than the visitor streets: practical goods, older department stores, stationery.",
       "post": "wuhan-shopping-guide",
-      "updatedAt": "2026-12-02T08:29:03.787Z",
+      "updatedAt": "2026-12-02T08:47:46.803Z",
       "cityId": "wuhan",
       "media": {
-        "id": "4435008e-635b-4196-b893-40868397d41d",
+        "id": "38c67437-b98d-4339-b3bf-4192fe0caa99",
         "coverImage": null
       }
     },
     {
       "id": "place-vox-livehouse",
       "name": "Vox Livehouse area",
+      "nameZh": "VOX Livehouse",
       "category": "music-venue",
       "district": "Wuchang",
       "tags": [
@@ -1079,7 +1113,7 @@
         "night"
       ],
       "coordinate": {
-        "id": "343b1cd4-4dfa-412e-a2b7-7edbb99f1145",
+        "id": "c9458103-02b6-4d3a-ba8b-b95c632bb8b0",
         "latitude": 30.5308,
         "longitude": 114.3353
       },
@@ -1094,16 +1128,17 @@
       "englishFriendly": true,
       "localTips": "Key venue of the Wuhan punk scene; the surrounding streets fill with small bars on show nights.",
       "post": "wuhan-punk-rock-capital",
-      "updatedAt": "2026-12-02T08:29:03.787Z",
+      "updatedAt": "2026-12-02T08:47:46.803Z",
       "cityId": "wuhan",
       "media": {
-        "id": "f0ebe56d-b6c4-41fe-9e6e-88d5a5fc1229",
+        "id": "259487bb-09e1-41c4-aea2-6039fe9054eb",
         "coverImage": null
       }
     },
     {
       "id": "place-tongji-hospital-international",
       "name": "Tongji Hospital International Medical Department",
+      "nameZh": "同济医院国际医疗部",
       "category": "hospital",
       "district": "Qiaokou",
       "tags": [
@@ -1111,7 +1146,7 @@
         "practical"
       ],
       "coordinate": {
-        "id": "d4864b61-35cf-40c0-afe7-ba853ccae57e",
+        "id": "59a1e90e-4bd1-4169-9a05-a3cda7d468b6",
         "latitude": 30.5836,
         "longitude": 114.2557
       },
@@ -1128,16 +1163,17 @@
       "englishFriendly": true,
       "localTips": "Email ims@tjh.tjmu.edu.cn (Hankou) or ggims@tjh.tjmu.edu.cn (Guanggu). Email beats phone for English.",
       "post": "wuhan-healthcare-foreigner-guide",
-      "updatedAt": "2026-12-02T08:29:03.787Z",
+      "updatedAt": "2026-12-02T08:47:46.803Z",
       "cityId": "wuhan",
       "media": {
-        "id": "49a404ad-9612-40e5-917e-60f2007db2a1",
+        "id": "4312fa66-a661-4621-8b8a-d995dc76bf34",
         "coverImage": null
       }
     },
     {
       "id": "place-union-hospital-international",
       "name": "Union Hospital International Clinic",
+      "nameZh": "协和医院国际门诊",
       "category": "hospital",
       "district": "Jiang'an",
       "tags": [
@@ -1145,7 +1181,7 @@
         "practical"
       ],
       "coordinate": {
-        "id": "88aaee89-68f0-40dd-bf4b-666ade7e796b",
+        "id": "6647a570-a7a0-4edf-8671-8e2f10019f95",
         "latitude": 30.5902,
         "longitude": 114.2817
       },
@@ -1162,16 +1198,17 @@
       "englishFriendly": true,
       "localTips": "Appointment line 027-85726646; 24h emergency 18302702030. English-speaking nurses, separate waiting area.",
       "post": "wuhan-healthcare-foreigner-guide",
-      "updatedAt": "2026-12-02T08:29:03.787Z",
+      "updatedAt": "2026-12-02T08:47:46.803Z",
       "cityId": "wuhan",
       "media": {
-        "id": "aed4f57a-c841-4d17-812e-bb6e7a327210",
+        "id": "aeac7cda-5fdb-41fd-9ca4-c6fddba0b5b2",
         "coverImage": null
       }
     },
     {
       "id": "place-tortoise-hill",
       "name": "Tortoise Hill",
+      "nameZh": "龟山",
       "category": "park",
       "district": "Hanyang",
       "tags": [
@@ -1179,7 +1216,7 @@
         "viewpoint"
       ],
       "coordinate": {
-        "id": "371d788a-c1fa-406e-ae34-945c72279ef6",
+        "id": "c79ec275-d653-44fa-bf0d-816d24c11315",
         "latitude": 30.5554,
         "longitude": 114.2762
       },
@@ -1192,16 +1229,17 @@
       "englishFriendly": true,
       "localTips": "Forested hill between the two rivers with a view of the confluence; pairs with Qingchuan Pavilion below.",
       "post": "two-rivers-three-towns-wuhan",
-      "updatedAt": "2026-12-02T08:29:03.787Z",
+      "updatedAt": "2026-12-02T08:47:46.803Z",
       "cityId": "wuhan",
       "media": {
-        "id": "a2002cf8-4769-448e-abaa-b566b1d38058",
+        "id": "9cd28a17-a427-4af0-a61a-b13f5466c414",
         "coverImage": null
       }
     },
     {
       "id": "place-wuhan-greenland-center",
       "name": "Wuhan Greenland Center",
+      "nameZh": "武汉绿地中心",
       "category": "landmark",
       "district": "Wuchang",
       "tags": [
@@ -1209,7 +1247,7 @@
         "viewpoint"
       ],
       "coordinate": {
-        "id": "8b07cfe2-01ef-4074-81d3-104a19aaa3fe",
+        "id": "a22680b0-213f-440a-9d2c-e1aa7c7f9ef7",
         "latitude": 30.5653,
         "longitude": 114.3378
       },
@@ -1224,16 +1262,17 @@
       "englishFriendly": true,
       "localTips": "Tallest completed building in Wuhan and central China at about 475 m; bring ID if going up.",
       "post": "wuhan-skyscrapers-and-skyline",
-      "updatedAt": "2026-12-02T08:29:03.787Z",
+      "updatedAt": "2026-12-02T08:47:46.803Z",
       "cityId": "wuhan",
       "media": {
-        "id": "4d6c7a68-2d2b-4b68-b7f3-a4207741ac18",
+        "id": "6c308c42-79ee-41a8-b952-2a7e3c7ee4be",
         "coverImage": null
       }
     },
     {
       "id": "place-east-lake-plum-garden",
       "name": "East Lake Plum Garden",
+      "nameZh": "东湖梅园",
       "category": "park",
       "district": "Wuchang",
       "tags": [
@@ -1241,7 +1280,7 @@
         "season"
       ],
       "coordinate": {
-        "id": "18196ce9-a306-4b89-882b-e6ec6fc5c8d0",
+        "id": "f1ce63ca-7980-4940-9f0a-51aefa40dfbd",
         "latitude": 30.5518,
         "longitude": 114.4285
       },
@@ -1256,23 +1295,24 @@
       "englishFriendly": true,
       "localTips": "Plum blossoms can appear while the city still feels cold; calmer than the spring cherry rush.",
       "post": "wuhan-flowers-calendar",
-      "updatedAt": "2026-12-02T08:29:03.787Z",
+      "updatedAt": "2026-12-02T08:47:46.803Z",
       "cityId": "wuhan",
       "media": {
-        "id": "1b94048d-838a-40df-8df5-61ddca704b6e",
+        "id": "c0f9b5bf-2f49-4864-aad4-89654ad4b8be",
         "coverImage": null
       }
     },
     {
       "id": "place-wuhan-botanical-garden",
       "name": "Wuhan Botanical Garden (CAS)",
+      "nameZh": "武汉植物园",
       "category": "park",
       "district": "Wuchang",
       "tags": [
         "nature"
       ],
       "coordinate": {
-        "id": "de214cbf-3123-4cc7-bfd0-02dc822910e6",
+        "id": "ce17ef0f-5c5b-4485-8890-12cf4f6240c9",
         "latitude": 30.5383,
         "longitude": 114.4165
       },
@@ -1287,10 +1327,10 @@
       "englishFriendly": true,
       "localTips": "CAS garden by East Lake; azalea and seasonal displays in spring.",
       "post": "wuhan-flowers-calendar",
-      "updatedAt": "2026-12-02T08:29:03.787Z",
+      "updatedAt": "2026-12-02T08:47:46.803Z",
       "cityId": "wuhan",
       "media": {
-        "id": "5f81f51e-fb83-4876-944f-f5491573c7c3",
+        "id": "d6c5c58f-33e6-43b0-959b-19e5814bca4b",
         "coverImage": null
       }
     }

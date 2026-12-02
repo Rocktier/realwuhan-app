@@ -141,7 +141,7 @@ struct HomeView: View {
     private var homeContent: some View {
             ScrollView {
                 VStack(spacing: DesignSystem.Space.xl) {
-                    heroHeader
+                    brandLine
 
                     if let article = viewModel.featuredArticle {
                         featuredCard(article)
@@ -240,39 +240,25 @@ struct HomeView: View {
         .nothingCard()
     }
 
-    // MARK: - Hero header
+    // MARK: - Brand line
 
-    private var heroHeader: some View {
-        ZStack(alignment: .bottomLeading) {
-            Image("HeroBridge")
-                .resizable()
-                .scaledToFill()
-                .frame(maxWidth: .infinity)
-                .frame(height: 210)
-                .clipped()
-                .overlay(
-                    LinearGradient(
-                        stops: [
-                            .init(color: .black.opacity(0.0), location: 0.30),
-                            .init(color: .black.opacity(0.72), location: 1.0)
-                        ],
-                        startPoint: .top,
-                        endPoint: .bottom
-                    )
-                )
-            VStack(alignment: .leading, spacing: 4) {
-                Text("WUHAN · CHINA")
-                    .font(.caption2.weight(.bold))
-                    .tracking(2)
-                    .foregroundStyle(.white.opacity(0.88))
-                Text("The city between two rivers")
-                    .font(.title3.weight(.bold))
-                    .foregroundStyle(.white)
-            }
-            .padding(18)
+    /// The photo hero used to sit directly above the featured card, so the first
+    /// screen was two stacked skyline shots and no actual content. The slogan
+    /// survives as a single quiet line.
+    private var brandLine: some View {
+        HStack(spacing: DesignSystem.Space.xs) {
+            Text("WUHAN · CHINA")
+                .font(DesignSystem.Typeface.overline)
+                .tracking(1.8)
+                .foregroundStyle(DesignSystem.accent)
+            Rectangle()
+                .fill(DesignSystem.divider)
+                .frame(width: 14, height: 1)
+            Text("The city between two rivers")
+                .font(DesignSystem.Typeface.caption)
+                .foregroundStyle(DesignSystem.textSecondary)
         }
-        .clipShape(RoundedRectangle(cornerRadius: DesignSystem.Radius.lg, style: .continuous))
-        .accessibilityHidden(true)
+        .accessibilityElement(children: .combine)
     }
 
     // MARK: - Quick access

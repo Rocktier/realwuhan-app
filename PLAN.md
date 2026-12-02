@@ -51,4 +51,10 @@ Ship a fully offline iOS companion for travelers in Wuhan. The website is the ed
 - Completed (2026-11-14): full dark vector basemap style (scripts/wuhan-map-style.json, shipped as bundle resource; water/landuse/buildings/roads/zh labels from PMTiles).
 - Completed (2026-11-14): nearest-first sorting toggle on Places (LocationService + coordinates; disabled when permission denied).
 - Completed (2026-11-14): preview/index.html static screen mirrors (Home, Places list/detail with offline map, Plan, Article) for design review without a device.
-- Next: real-device testing on iPhone SE (sign, install, walk the 6 tabs offline, verify PMTiles basemap renders), then MVP requirement check against REALWUHAN_MVP_REQUIREMENTS.md.
+- Completed (2026-12-02): upload blockers cleared. `CFBundleVersion` now references `$(CURRENT_PROJECT_VERSION)` (build 7) instead of a literal 5 that XcodeGen kept restoring; `PrivacyInfo.xcprivacy` added for UserDefaults CA92.1 and file-timestamp C617.1 (ITMS-91053); orientation pinned to portrait.
+- Completed (2026-12-02): article bodies split from one 20k-character `text` block into typed blocks (1167 headings, 1582 list rows, 59 tables preserved); all 345 photos compressed into the bundle as WebP with covers on list and featured cards; `lastChecked` extracted from the editor's opener.
+- Completed (2026-12-02): `content-manifest.json` no longer inlines article bodies (996KB -> 149KB); contentVersion 20261202, appVersion 1.0.
+- Completed (2026-12-02): itinerary ShareLink, body search with excerpts, extracted PlaceDetailView for search results, one-shot location, Dynamic Type instead of fixed font sizes, four new test suites.
+- Next: upload build 7 to App Store Connect with `docs/app-review-notes.md` pasted into the review notes, then confirm light/dark screenshots from CI.
+- Next: real-device check on iPhone SE (walk the 5 tabs offline, verify the PMTiles basemap renders from the flattened bundle path), then MVP requirement check against REALWUHAN_MVP_REQUIREMENTS.md.
+- Open: the basemap still uses the dark style in light mode; a light map style is the remaining visual inconsistency.
