@@ -85,17 +85,17 @@ struct CurrencyConverterView: View {
                             VStack(spacing: 2) {
                                 Text(currency.code)
                                     .font(DesignSystem.Typeface.caption.weight(.semibold))
-                                    .foregroundStyle(vm.selectedCurrency?.id == currency.id ? .white : DesignSystem.textPrimary)
+                                    .foregroundStyle(vm.selectedCurrency?.id == currency.id ? DesignSystem.textOnAccent : DesignSystem.textPrimary)
                                 Text(currency.name.components(separatedBy: " ").first!)
                                     .font(DesignSystem.Typeface.caption2)
-                                    .foregroundStyle(vm.selectedCurrency?.id == currency.id ? .white.opacity(0.9) : DesignSystem.textTertiary)
+                                    .foregroundStyle(vm.selectedCurrency?.id == currency.id ? DesignSystem.textOnAccent.opacity(0.75) : DesignSystem.textTertiary)
                             }
                             .padding(.horizontal, 10)
                             .padding(.vertical, 6)
                             .background(
                                 vm.selectedCurrency?.id == currency.id
                                     ? DesignSystem.accent
-                                    : DesignSystem.card
+                                    : DesignSystem.surfaceMuted
                             )
                             .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
                         }
@@ -114,7 +114,7 @@ struct CurrencyConverterView: View {
                     TextField("Enter CNY amount", text: $vm.cnyAmount)
                         .keyboardType(.decimalPad)
                         .padding()
-                        .background(DesignSystem.card)
+                        .background(DesignSystem.surfaceMuted)
                         .clipShape(RoundedRectangle(cornerRadius: DesignSystem.Radius.md, style: .continuous))
                         .onChange(of: vm.cnyAmount) { _, _ in
                             vm.convert()

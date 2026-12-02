@@ -685,7 +685,7 @@ struct SurvivalView: View {
                 .padding(.vertical, 5)
                 .background(
                     Capsule()
-                        .fill(DesignSystem.card)
+                        .fill(DesignSystem.surfaceMuted)
                 )
                 .foregroundStyle(DesignSystem.textTertiary)
         }

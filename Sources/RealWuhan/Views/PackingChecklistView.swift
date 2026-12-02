@@ -220,7 +220,7 @@ struct PackingChecklistView: View {
             .tint(DesignSystem.warmRed)
             .background(
                 RoundedRectangle(cornerRadius: DesignSystem.Radius.md, style: .continuous)
-                    .fill(DesignSystem.card)
+                    .fill(DesignSystem.surfaceMuted)
             )
             .confirmationDialog("Reset to default?", isPresented: $showResetConfirmation) {
                 Button("Reset", role: .destructive) {
@@ -298,7 +298,7 @@ struct PackingChecklistView: View {
             }
         }
         .padding()
-        .background(DesignSystem.card)
+        .background(DesignSystem.surfaceMuted)
         .clipShape(RoundedRectangle(cornerRadius: DesignSystem.Radius.md, style: .continuous))
     }
 }

@@ -137,7 +137,7 @@ struct ArticleDetailView: View {
                     ForEach(Array(images.enumerated()), id: \.offset) { _, image in
                         VStack(alignment: .leading, spacing: DesignSystem.Space.xs) {
                             ZStack {
-                                Rectangle().fill(DesignSystem.card)
+                                Rectangle().fill(DesignSystem.surfaceMuted)
                                 Image(systemName: "photo")
                                     .font(.title3)
                                     .foregroundStyle(DesignSystem.textTertiary)

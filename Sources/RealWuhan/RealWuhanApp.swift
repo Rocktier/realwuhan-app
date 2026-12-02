@@ -3,6 +3,10 @@ import SwiftUI
 #if os(iOS)
 @main
 struct RealWuhanApp: App {
+    init() {
+        AppAppearance.configure()
+    }
+
     var body: some Scene {
         WindowGroup {
             ContentView()

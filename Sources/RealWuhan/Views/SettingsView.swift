@@ -68,6 +68,17 @@ struct SettingsView: View {
                 Text("An offline city companion for travelers in Wuhan. All articles, places and guides are bundled in the app; no connection is required.")
                     .font(DesignSystem.Typeface.body)
                     .foregroundStyle(DesignSystem.textSecondary)
+
+                HStack {
+                    Text("Version")
+                        .font(DesignSystem.Typeface.subheadline)
+                        .foregroundStyle(DesignSystem.textSecondary)
+                    Spacer()
+                    Text(Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.0")
+                        .font(DesignSystem.Typeface.subheadline.weight(.medium))
+                        .foregroundStyle(DesignSystem.textSecondary)
+                }
+                .padding(.top, DesignSystem.Space.xs)
             }
             .padding(DesignSystem.Space.lg)
             .nothingCard()

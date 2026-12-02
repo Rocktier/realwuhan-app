@@ -193,14 +193,8 @@ struct PlacesView: View {
     private func categoryChip(title: String, isSelected: Bool, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             Text(title)
-                .font(DesignSystem.Typeface.caption.weight(.medium))
-                .padding(.horizontal, 14)
-                .padding(.vertical, 8)
-                .background(
-                    Capsule()
-                        .fill(isSelected ? DesignSystem.accent : DesignSystem.card)
-                )
-                .foregroundStyle(isSelected ? DesignSystem.textOnAccent : DesignSystem.textSecondary)
+                .font(DesignSystem.Typeface.caption.weight(.semibold))
+                .dsChip(selected: isSelected)
         }
         .buttonStyle(.plain)
     }
@@ -243,8 +237,11 @@ struct PlacesView: View {
                     .buttonStyle(.plain)
                     if place.englishFriendly == true {
                         Label("English OK", systemImage: "checkmark.seal.fill")
-                            .font(DesignSystem.Typeface.caption2.weight(.medium))
-                            .foregroundStyle(DesignSystem.textTertiary)
+                            .font(DesignSystem.Typeface.caption2.weight(.semibold))
+                            .foregroundStyle(DesignSystem.river)
+                            .padding(.horizontal, 8)
+                            .padding(.vertical, 4)
+                            .background(Capsule().fill(DesignSystem.riverSoft))
                     }
                 }
 
@@ -263,7 +260,7 @@ struct PlacesView: View {
                             .foregroundStyle(DesignSystem.textTertiary)
                             .padding(.horizontal, 8)
                             .padding(.vertical, 3)
-                            .background(Capsule().fill(DesignSystem.card))
+                            .background(Capsule().fill(DesignSystem.surfaceMuted))
                     }
                 }
 
@@ -289,7 +286,7 @@ struct PlacesView: View {
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(DesignSystem.Space.lg)
-            .glassCard()
+            .nothingCard()
         }
         .buttonStyle(.plain)
         .accessibilityIdentifier("placeCard")
@@ -311,9 +308,9 @@ struct PlacesView: View {
                     .padding(.vertical, 6)
                     .background(
                         Capsule()
-                            .fill(DesignSystem.card)
+                            .fill(DesignSystem.surfaceMuted)
                     )
-                    .foregroundStyle(DesignSystem.textTertiary)
+                    .foregroundStyle(DesignSystem.textSecondary)
             }
         }
         #else
@@ -325,9 +322,9 @@ struct PlacesView: View {
                     .padding(.vertical, 6)
                     .background(
                         Capsule()
-                            .fill(DesignSystem.card)
+                            .fill(DesignSystem.surfaceMuted)
                     )
-                    .foregroundStyle(DesignSystem.textTertiary)
+                    .foregroundStyle(DesignSystem.textSecondary)
             }
         }
         #endif
@@ -421,7 +418,7 @@ struct PlacesView: View {
                 .tint(DesignSystem.textTertiary)
                 .background(
                     RoundedRectangle(cornerRadius: DesignSystem.Radius.md, style: .continuous)
-                        .fill(DesignSystem.card)
+                        .fill(DesignSystem.surfaceMuted)
                 )
             }
             .padding(.horizontal, DesignSystem.Space.lg)

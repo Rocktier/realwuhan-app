@@ -74,7 +74,7 @@ struct EventsCalendarView: View {
                 }
                 .padding(.vertical, 6)
                 .padding(.horizontal, DesignSystem.Space.sm)
-                .background(DesignSystem.card)
+                .background(DesignSystem.surfaceMuted)
                 .clipShape(RoundedRectangle(cornerRadius: DesignSystem.Radius.sm, style: .continuous))
             }
         }

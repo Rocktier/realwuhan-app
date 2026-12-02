@@ -132,9 +132,9 @@ struct HomeView: View {
 
                     quickAccessSection
 
-                    statusSection
-
                     bookmarksSection
+
+                    footerNote
                 }
                 .padding(.horizontal, DesignSystem.Space.lg)
                 .padding(.top, DesignSystem.Space.sm)
@@ -165,10 +165,15 @@ struct HomeView: View {
     @ViewBuilder
     private func featuredCard(_ article: ArticleSummary) -> some View {
         VStack(alignment: .leading, spacing: DesignSystem.Space.md) {
-            Text("FEATURED")
-                .font(DesignSystem.Typeface.overline)
-                .tracking(1.6)
-                .foregroundStyle(DesignSystem.textTertiary)
+            HStack(spacing: DesignSystem.Space.xs) {
+                Rectangle()
+                    .fill(DesignSystem.accent)
+                    .frame(width: 18, height: 2)
+                Text("FEATURED")
+                    .font(DesignSystem.Typeface.overline)
+                    .tracking(1.6)
+                    .foregroundStyle(DesignSystem.accent)
+            }
 
             Text(article.title)
                 .font(DesignSystem.Typeface.title2)
@@ -180,23 +185,29 @@ struct HomeView: View {
                 .foregroundStyle(DesignSystem.textSecondary)
                 .lineLimit(3)
 
+            Rectangle()
+                .fill(DesignSystem.divider)
+                .frame(height: 0.5)
+                .padding(.top, DesignSystem.Space.xs)
+
             HStack(spacing: DesignSystem.Space.sm) {
                 Text(FormattingHelpers.shortDateString(from: article.publishedAt))
                     .font(DesignSystem.Typeface.caption)
                     .foregroundStyle(DesignSystem.textTertiary)
 
+                Spacer()
+
                 if let url = ContentClient.shared.canonicalURL(for: article) {
                     Link(destination: url) {
                         HStack(spacing: 4) {
-                            Text("Read on realwuhan.com")
+                            Text("Read the guide")
                             Image(systemName: "arrow.up.right")
                         }
-                        .font(DesignSystem.Typeface.caption.weight(.medium))
-                        .foregroundStyle(DesignSystem.textTertiary)
+                        .font(DesignSystem.Typeface.caption.weight(.semibold))
+                        .foregroundStyle(DesignSystem.accent)
                     }
                 }
             }
-            .padding(.top, DesignSystem.Space.xs)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(DesignSystem.Space.lg)
@@ -211,12 +222,15 @@ struct HomeView: View {
                 .resizable()
                 .scaledToFill()
                 .frame(maxWidth: .infinity)
-                .frame(height: 200)
+                .frame(height: 210)
                 .clipped()
                 .overlay(
                     LinearGradient(
-                        colors: [.clear, .black.opacity(0.55)],
-                        startPoint: .center,
+                        stops: [
+                            .init(color: .black.opacity(0.0), location: 0.30),
+                            .init(color: .black.opacity(0.72), location: 1.0)
+                        ],
+                        startPoint: .top,
                         endPoint: .bottom
                     )
                 )
@@ -224,7 +238,7 @@ struct HomeView: View {
                 Text("WUHAN · CHINA")
                     .font(.caption2.weight(.bold))
                     .tracking(2)
-                    .foregroundStyle(.white.opacity(0.85))
+                    .foregroundStyle(.white.opacity(0.88))
                 Text("The city between two rivers")
                     .font(.title3.weight(.bold))
                     .foregroundStyle(.white)
@@ -242,10 +256,10 @@ struct HomeView: View {
         VStack(alignment: .leading, spacing: DesignSystem.Space.sm) {
             DesignSystem.sectionLabel("Explore")
 
-            HStack(spacing: DesignSystem.Space.md) {
+            HStack(spacing: DesignSystem.Space.sm) {
                 quickTile(icon: "book", title: "Stories", subtitle: "City guides", tab: .stories)
                 quickTile(icon: "mappin.and.ellipse", title: "Places", subtitle: "Landmarks", tab: .places)
-                quickTile(icon: "backpack", title: "Survival", subtitle: "Arrival tips", tab: .survival)
+                quickTile(icon: "cross.case", title: "Survival", subtitle: "Arrival tips", tab: .survival)
             }
         }
     }
@@ -257,15 +271,12 @@ struct HomeView: View {
         } label: {
             VStack(spacing: DesignSystem.Space.sm) {
                 Image(systemName: icon)
-                    .font(.title2)
+                    .font(.system(size: 18, weight: .semibold))
                     .foregroundStyle(DesignSystem.accent)
-                    .frame(width: 44, height: 44)
-                    .background(
-                        Circle()
-                            .fill(DesignSystem.accentLight)
-                    )
+                    .frame(width: 42, height: 42)
+                    .background(Circle().fill(DesignSystem.accentLight))
                 Text(title)
-                    .font(DesignSystem.Typeface.subheadline.weight(.medium))
+                    .font(DesignSystem.Typeface.subheadline.weight(.semibold))
                     .foregroundStyle(DesignSystem.textPrimary)
                 Text(subtitle)
                     .font(DesignSystem.Typeface.caption2)
@@ -280,32 +291,20 @@ struct HomeView: View {
         .buttonStyle(.plain)
     }
 
-    @ViewBuilder
-    private var statusSection: some View {
-        VStack(alignment: .leading, spacing: DesignSystem.Space.sm) {
-            DesignSystem.sectionLabel("App status")
-
-            VStack(alignment: .leading, spacing: DesignSystem.Space.md) {
-                statusRow(title: "App version", value: viewModel.appVersion)
-                statusRow(title: "Content version", value: viewModel.bundledContentVersion)
-                statusRow(title: "Content", value: "Bundled in app", tint: DesignSystem.warmGreen)
-            }
-            .padding(DesignSystem.Space.lg)
-            .nothingCard()
-        }
-    }
+    // MARK: - Footer
 
     @ViewBuilder
-    private func statusRow(title: String, value: String, tint: Color = DesignSystem.textSecondary) -> some View {
-        HStack {
-            Text(title)
-                .font(DesignSystem.Typeface.subheadline)
-                .foregroundStyle(DesignSystem.textSecondary)
-            Spacer()
-            Text(value)
-                .font(DesignSystem.Typeface.subheadline.weight(.medium))
-                .foregroundStyle(tint)
+    private var footerNote: some View {
+        VStack(spacing: 6) {
+            Text("Curated by locals · Works completely offline")
+                .font(DesignSystem.Typeface.caption)
+                .foregroundStyle(DesignSystem.textTertiary)
+            Text("Wuhan, Hubei · v\(viewModel.appVersion) · content \(viewModel.bundledContentVersion)")
+                .font(DesignSystem.Typeface.caption2)
+                .foregroundStyle(DesignSystem.textTertiary.opacity(0.8))
         }
+        .frame(maxWidth: .infinity)
+        .padding(.top, DesignSystem.Space.sm)
     }
 
     // MARK: - Bookmarks section

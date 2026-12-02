@@ -192,6 +192,24 @@ jobs:
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO \
             CODE_SIGN_IDENTITY="" DEVELOPMENT_TEAM="" 2>&1 | tee screenshots.log | tail -40
 
+      - name: Capture light and dark screens
+        shell: bash
+        run: |
+          set -o pipefail
+          mkdir -p docs/screenshots
+          for appearance in light dark; do
+            xcrun simctl ui "$SIM_ID" appearance "$appearance"
+            sleep 2
+            for tab in home places; do
+              xcrun simctl terminate "$SIM_ID" app.realwuhan.offline >/dev/null 2>&1 || true
+              xcrun simctl launch "$SIM_ID" app.realwuhan.offline -UITestTab "$tab" -UITestSkipLocationPrompt >/dev/null
+              sleep 5
+              xcrun simctl io "$SIM_ID" screenshot "./docs/screenshots/${tab}-${appearance}.png"
+            done
+          done
+          xcrun simctl ui "$SIM_ID" appearance light
+          ls -la docs/screenshots
+
       - name: Upload screenshots
         if: always()
         uses: actions/upload-artifact@v4
@@ -200,4 +218,5 @@ jobs:
           path: |
             ./Screenshots.xcresult
             ./screenshots.log
+            ./docs/screenshots/*.png
           retention-days: 30

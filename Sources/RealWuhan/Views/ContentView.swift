@@ -1,10 +1,26 @@
 import SwiftUI
 
 struct ContentView: View {
-    @State private var selection: Tab = .home
+    @State private var selection: Tab = ContentView.launchTab
 
     enum Tab: Hashable {
         case home, stories, places, survival, plan
+    }
+
+    /// Screenshot runs pass `-UITestTab <name>` so CI can capture every tab
+    /// without driving the UI. Ignored in normal launches.
+    private static var launchTab: Tab {
+        let args = ProcessInfo.processInfo.arguments
+        guard let index = args.firstIndex(of: "-UITestTab"), index + 1 < args.count else {
+            return .home
+        }
+        switch args[index + 1].lowercased() {
+        case "stories": return .stories
+        case "places": return .places
+        case "survival": return .survival
+        case "plan": return .plan
+        default: return .home
+        }
     }
 
     var body: some View {
@@ -12,30 +28,27 @@ struct ContentView: View {
             HomeView(tabSelection: $selection)
                 .tabItem { Label("Home", systemImage: "house") }
                 .tag(Tab.home)
-                .toolbarBackground(.ultraThinMaterial, for: .tabBar)
 
             ArticleListView()
                 .tabItem { Label("Stories", systemImage: "book") }
                 .tag(Tab.stories)
-                .toolbarBackground(.ultraThinMaterial, for: .tabBar)
 
             PlacesView()
-                .tabItem { Label("Places", systemImage: "map") }
+                .tabItem { Label("Places", systemImage: "mappin.and.ellipse") }
                 .tag(Tab.places)
-                .toolbarBackground(.ultraThinMaterial, for: .tabBar)
 
             SurvivalView()
-                .tabItem { Label("Survival", systemImage: "shield") }
+                .tabItem { Label("Survival", systemImage: "cross.case") }
                 .tag(Tab.survival)
-                .toolbarBackground(.ultraThinMaterial, for: .tabBar)
 
             PlanTabView()
-                .tabItem { Label("Plan", systemImage: "map") }
+                .tabItem { Label("Plan", systemImage: "suitcase") }
                 .tag(Tab.plan)
-                .toolbarBackground(.ultraThinMaterial, for: .tabBar)
         }
         .tint(DesignSystem.accent)
         #if os(iOS)
+        .toolbarBackground(.visible, for: .tabBar)
+        .toolbarBackground(DesignSystem.surface, for: .tabBar)
         .onChange(of: selection) { _, _ in
             haptics(.light)
         }

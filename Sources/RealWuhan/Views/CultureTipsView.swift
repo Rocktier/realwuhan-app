@@ -136,7 +136,7 @@ struct CultureTipsView: View {
                 .tint(DesignSystem.accent)
                 .padding(.vertical, 4)
                 .padding(.horizontal, DesignSystem.Space.sm)
-                .background(DesignSystem.card)
+                .background(DesignSystem.surfaceMuted)
                 .clipShape(RoundedRectangle(cornerRadius: DesignSystem.Radius.sm, style: .continuous))
             }
         }

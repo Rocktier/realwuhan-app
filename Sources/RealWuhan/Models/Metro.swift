@@ -8,7 +8,7 @@ struct MetroLine: Codable, Identifiable, Equatable {
     let stations: [MetroStation]
 
     var color: Color {
-        Color(hex: colorHex) ?? .gray
+        Color(hex: colorHex)
     }
 }
 

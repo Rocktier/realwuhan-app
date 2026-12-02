@@ -59,7 +59,7 @@ struct EmergencyContactsView: View {
                         }
                         .padding(.vertical, 8)
                         .padding(.horizontal, DesignSystem.Space.md)
-                        .background(DesignSystem.card)
+                        .background(DesignSystem.surfaceMuted)
                         .clipShape(RoundedRectangle(cornerRadius: DesignSystem.Radius.md, style: .continuous))
                     }
                     .buttonStyle(.plain)
