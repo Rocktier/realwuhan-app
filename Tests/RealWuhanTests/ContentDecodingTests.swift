@@ -59,7 +59,7 @@ final class ContentDecodingTests: XCTestCase {
         }
         let detail = await ContentClient.shared.bundledArticleDetail(slug: first.slug)
         XCTAssertNotNil(detail, "article detail for \(first.slug) was not found in the bundle")
-        XCTAssertFalse(detail?.bodyBlocks.isEmpty ?? true, "article detail decoded without body blocks")
+        XCTAssertFalse(detail?.bodyBlocks?.isEmpty ?? true, "article detail decoded without body blocks")
     }
 
     func testManifestDecodesISO8601Dates() throws {
