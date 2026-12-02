@@ -68,6 +68,20 @@ actor ContentClient {
         return data.flatMap { try? decoder.decode(Article.self, from: $0) }
     }
 
+    /// Flattened, lower-cased text for in-app search. Body blocks dominate the
+    /// result because that is where the practical detail lives.
+    func searchText(for slug: String) async -> String? {
+        guard let article = await bundledArticleDetail(slug: slug) else { return nil }
+        var parts: [String] = [article.title, article.summary]
+        parts.append(contentsOf: article.tags)
+        for block in article.bodyBlocks ?? [] {
+            if let value = block.value { parts.append(value) }
+            if let items = block.items { parts.append(contentsOf: items) }
+            if let caption = block.caption { parts.append(caption) }
+        }
+        return parts.joined(separator: " ").lowercased()
+    }
+
     func bundledTips() -> [Tip] {
         fetchLocalWrapperList("tips.json") ?? []
     }

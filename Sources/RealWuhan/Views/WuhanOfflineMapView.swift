@@ -33,9 +33,24 @@ struct WuhanOfflineMapView: UIViewRepresentable {
 
     func makeCoordinator() -> Coordinator { Coordinator(places: places, onTapPlace: onTapPlace) }
 
-    /// Bundled PMTiles archive; keep the URL in one place.
+    /// Bundled PMTiles archive. The content folder may be flattened into the
+    /// bundle root or kept under a versioned directory depending on how the
+    /// project is generated, so both layouts are checked.
     static func bundledPMTilesURL() -> URL? {
-        Bundle.main.url(forResource: "wuhan-core", withExtension: "pmtiles", subdirectory: "content/v2026.08.08")
+        if let direct = Bundle.main.url(forResource: "wuhan-core", withExtension: "pmtiles") {
+            return direct
+        }
+        guard let root = Bundle.main.resourceURL,
+              let entries = try? FileManager.default.contentsOfDirectory(at: root, includingPropertiesForKeys: nil)
+        else { return nil }
+
+        for entry in entries where entry.hasDirectoryPath && entry.lastPathComponent.hasPrefix("v") {
+            let candidate = entry.appendingPathComponent("wuhan-core.pmtiles")
+            if FileManager.default.fileExists(atPath: candidate.path) {
+                return candidate
+            }
+        }
+        return nil
     }
 
     /// Full dark style for the bundled PMTiles archive (roads, water, land,

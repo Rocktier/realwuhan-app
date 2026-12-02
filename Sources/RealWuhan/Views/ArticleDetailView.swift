@@ -57,6 +57,7 @@ struct ArticleDetailView: View {
                             .frame(minWidth: 44, minHeight: 44)
                             .contentShape(Rectangle())
                     }
+                    .accessibilityLabel(favStore.isSaved(article.id) ? "Remove bookmark" : "Bookmark story")
                     if let url = ContentClient.shared.canonicalURL(for: article) {
                         ShareLink(item: url)
                             .tint(DesignSystem.accent)
@@ -83,26 +84,33 @@ struct ArticleDetailView: View {
     @ViewBuilder
     private func articleContent(_ article: Article) -> some View {
         VStack(alignment: .leading, spacing: DesignSystem.Space.lg) {
+            if let cover = article.images?.first {
+                BundledArticleImage(path: cover.src, alt: cover.alt)
+                    .frame(maxWidth: .infinity)
+                    .frame(height: 210)
+                    .clipped()
+                    .clipShape(RoundedRectangle(cornerRadius: DesignSystem.Radius.md, style: .continuous))
+                    .accessibilityLabel(cover.alt)
+            }
+
             VStack(alignment: .leading, spacing: DesignSystem.Space.xs) {
                 Text(article.title)
                     .font(DesignSystem.Typeface.title2)
                     .foregroundStyle(DesignSystem.textPrimary)
 
-                Text("Updated \(FormattingHelpers.shortDateString(from: article.updatedAt))")
-                    .font(DesignSystem.Typeface.caption)
-                    .foregroundStyle(DesignSystem.textTertiary)
+                if let checked = article.lastChecked,
+                   let formatted = FormattingHelpers.shortDateString(fromISODate: checked) {
+                    Label("Last checked \(formatted)", systemImage: "checkmark.seal")
+                        .font(DesignSystem.Typeface.caption)
+                        .foregroundStyle(DesignSystem.river)
+                } else {
+                    Text("Updated \(FormattingHelpers.shortDateString(from: article.updatedAt))")
+                        .font(DesignSystem.Typeface.caption)
+                        .foregroundStyle(DesignSystem.textTertiary)
+                }
             }
 
-            if let combined = combinedBodyText(for: article), !combined.isEmpty {
-                FormattingHelpers.renderedBodyText(combined)
-                    .font(DesignSystem.Typeface.body)
-                    .foregroundStyle(DesignSystem.textPrimary)
-                    .textSelection(.enabled)
-            }
-
-            if let images = article.images, !images.isEmpty {
-                articleImageStrip(images)
-            }
+            bodyView(article)
 
             if let url = ContentClient.shared.canonicalURL(for: article) {
                 Button {
@@ -121,39 +129,158 @@ struct ArticleDetailView: View {
         .nothingCard()
     }
 
-    private func combinedBodyText(for article: Article) -> String? {
-        let blocks = article.bodyBlocks ?? []
-        guard !blocks.isEmpty else { return nil }
-        let combined = blocks.compactMap { $0.value }.joined(separator: "\n\n")
-        return combined.isEmpty ? nil : combined
-    }
+    // MARK: - Body
 
-    /// Caption strip backed entirely by bundled article metadata. No image
-    /// bytes are fetched at runtime; photography lives on the public website.
-    private func articleImageStrip(_ images: [ArticleImage]) -> some View {
-        VStack(alignment: .leading, spacing: DesignSystem.Space.sm) {
-            ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: DesignSystem.Space.sm) {
-                    ForEach(Array(images.enumerated()), id: \.offset) { _, image in
-                        VStack(alignment: .leading, spacing: DesignSystem.Space.xs) {
-                            ZStack {
-                                Rectangle().fill(DesignSystem.surfaceMuted)
-                                Image(systemName: "photo")
-                                    .font(.title3)
-                                    .foregroundStyle(DesignSystem.textTertiary)
-                            }
-                            .frame(width: 220, height: 150)
-                            .clipShape(RoundedRectangle(cornerRadius: DesignSystem.Radius.sm, style: .continuous))
-                            Text(image.alt)
-                                .font(DesignSystem.Typeface.caption2)
-                                .foregroundStyle(DesignSystem.textTertiary)
-                                .lineLimit(2)
-                                .frame(width: 220, alignment: .leading)
-                        }
-                    }
+    /// Renders typed blocks one at a time. Typesetting a 20k-character article
+    /// as a single `Text` cost a full layout pass and flattened every heading,
+    /// list and table into one undifferentiated column.
+    @ViewBuilder
+    private func bodyView(_ article: Article) -> some View {
+        let blocks = article.bodyBlocks ?? []
+        if blocks.isEmpty {
+            Text("This story has no offline text yet.")
+                .font(DesignSystem.Typeface.subheadline)
+                .foregroundStyle(DesignSystem.textTertiary)
+        } else {
+            VStack(alignment: .leading, spacing: 0) {
+                ForEach(blocks) { block in
+                    blockView(block)
                 }
             }
         }
+    }
+
+    @ViewBuilder
+    private func blockView(_ block: BodyBlock) -> some View {
+        switch block.type {
+        case "heading":
+            let depth = block.level ?? 2
+            FormattingHelpers.renderedBodyText(block.value ?? "")
+                .font(depth <= 2 ? DesignSystem.Typeface.title3 : DesignSystem.Typeface.headline)
+                .foregroundStyle(DesignSystem.textPrimary)
+                .padding(.top, depth <= 2 ? DesignSystem.Space.lg : DesignSystem.Space.md)
+                .padding(.bottom, DesignSystem.Space.sm)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .accessibilityAddTraits(.isHeader)
+
+        case "list", "listOrdered":
+            let ordered = block.type == "listOrdered"
+            VStack(alignment: .leading, spacing: 7) {
+                ForEach(Array((block.items ?? []).enumerated()), id: \.offset) { index, item in
+                    HStack(alignment: .firstTextBaseline, spacing: DesignSystem.Space.sm) {
+                        Text(ordered ? "\(index + 1)." : "•")
+                            .font(DesignSystem.Typeface.body)
+                            .foregroundStyle(DesignSystem.textTertiary)
+                            .frame(minWidth: 16, alignment: .trailing)
+                        FormattingHelpers.renderedBodyText(item)
+                            .font(DesignSystem.Typeface.body)
+                            .foregroundStyle(DesignSystem.textPrimary)
+                            .lineSpacing(3)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                    }
+                }
+            }
+            .padding(.bottom, DesignSystem.Space.md)
+
+        case "quote":
+            HStack(alignment: .top, spacing: DesignSystem.Space.sm) {
+                RoundedRectangle(cornerRadius: 2, style: .continuous)
+                    .fill(DesignSystem.accent.opacity(0.45))
+                    .frame(width: 3)
+                FormattingHelpers.renderedBodyText(block.value ?? "")
+                    .font(DesignSystem.Typeface.body)
+                    .italic()
+                    .foregroundStyle(DesignSystem.textSecondary)
+                    .lineSpacing(4)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+            }
+            .fixedSize(horizontal: false, vertical: true)
+            .padding(.bottom, DesignSystem.Space.md)
+
+        case "table":
+            tableBlock(block)
+
+        case "image":
+            VStack(alignment: .leading, spacing: 6) {
+                BundledArticleImage(path: block.value, alt: block.caption)
+                    .frame(maxWidth: .infinity)
+                    .frame(height: 235)
+                    .clipped()
+                    .clipShape(RoundedRectangle(cornerRadius: DesignSystem.Radius.md, style: .continuous))
+                    .accessibilityLabel(block.caption ?? "")
+                if let caption = block.caption, !caption.isEmpty {
+                    Text(caption)
+                        .font(DesignSystem.Typeface.caption2)
+                        .foregroundStyle(DesignSystem.textTertiary)
+                }
+            }
+            .padding(.vertical, DesignSystem.Space.sm)
+
+        case "code":
+            Text(block.value ?? "")
+                .font(.system(.footnote, design: .monospaced))
+                .foregroundStyle(DesignSystem.textPrimary)
+                .padding(DesignSystem.Space.md)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .background(
+                    RoundedRectangle(cornerRadius: DesignSystem.Radius.sm, style: .continuous)
+                        .fill(DesignSystem.surfaceMuted)
+                )
+                .padding(.bottom, DesignSystem.Space.md)
+
+        case "divider":
+            Rectangle()
+                .fill(DesignSystem.hairline)
+                .frame(height: 0.5)
+                .padding(.vertical, DesignSystem.Space.md)
+
+        default:
+            if let value = block.value, !value.isEmpty {
+                FormattingHelpers.renderedBodyText(value)
+                    .font(DesignSystem.Typeface.body)
+                    .foregroundStyle(DesignSystem.textPrimary)
+                    .lineSpacing(4)
+                    .padding(.bottom, DesignSystem.Space.md)
+                    .textSelection(.enabled)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+            }
+        }
+    }
+
+    private func tableBlock(_ block: BodyBlock) -> some View {
+        let rows = block.items ?? []
+        return ScrollView(.horizontal, showsIndicators: false) {
+            VStack(alignment: .leading, spacing: 0) {
+                ForEach(Array(rows.enumerated()), id: \.offset) { index, row in
+                    HStack(spacing: DesignSystem.Space.md) {
+                        ForEach(Array(tableCells(row).enumerated()), id: \.offset) { _, cell in
+                            Text(cell)
+                                .font(DesignSystem.Typeface.caption)
+                                .foregroundStyle(index == 0 ? DesignSystem.textPrimary : DesignSystem.textSecondary)
+                                .frame(minWidth: 104, alignment: .leading)
+                        }
+                    }
+                    .padding(.vertical, 7)
+                    if index == 0 {
+                        Rectangle().fill(DesignSystem.hairline).frame(height: 0.5)
+                    }
+                }
+            }
+            .padding(.horizontal, DesignSystem.Space.md)
+            .padding(.vertical, DesignSystem.Space.xs)
+        }
+        .background(
+            RoundedRectangle(cornerRadius: DesignSystem.Radius.sm, style: .continuous)
+                .fill(DesignSystem.surfaceMuted)
+        )
+        .padding(.bottom, DesignSystem.Space.md)
+    }
+
+    private func tableCells(_ row: String) -> [String] {
+        row
+            .trimmingCharacters(in: CharacterSet(charactersIn: "|"))
+            .components(separatedBy: "|")
+            .map { $0.trimmingCharacters(in: .whitespaces) }
     }
 
     // MARK: - States

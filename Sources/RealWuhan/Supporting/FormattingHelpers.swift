@@ -10,6 +10,16 @@ enum FormattingHelpers {
         return formatter.string(from: date)
     }
 
+    /// "2026-11-04" → "Nov 4, 2026". Returns nil for anything unparseable so the
+    /// caller can fall back to the article's updated date.
+    static func shortDateString(fromISODate raw: String) -> String? {
+        let parser = DateFormatter()
+        parser.locale = Locale(identifier: "en_US_POSIX")
+        parser.dateFormat = "yyyy-MM-dd"
+        guard let date = parser.date(from: raw) else { return nil }
+        return shortDateString(from: date)
+    }
+
     static func shortenedIfNeeded(_ string: String, maxLength: Int = 160) -> String {
         guard string.count > maxLength else { return string }
         let trimmed = string.prefix(maxLength - 1).trimmingCharacters(in: .whitespacesAndNewlines)

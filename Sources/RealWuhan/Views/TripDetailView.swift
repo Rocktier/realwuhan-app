@@ -18,7 +18,7 @@ struct TripDetailView: View {
             } else {
                 VStack(spacing: DesignSystem.Space.sm) {
                     Image(systemName: "exclamationmark.triangle")
-                        .font(.system(size: 36))
+                        .font(.largeTitle)
                         .foregroundStyle(DesignSystem.textTertiary)
                     Text("Trip not found")
                         .foregroundStyle(DesignSystem.textSecondary)
@@ -33,6 +33,19 @@ struct TripDetailView: View {
                 Button("Edit") {
                     editedName = trip?.name ?? ""
                     editingName = true
+                }
+            }
+            if let trip {
+                ToolbarItem(placement: .topBarTrailing) {
+                    ShareLink(
+                        item: TripExporter.markdown(for: trip),
+                        subject: Text(trip.name),
+                        message: Text("Itinerary from RealWuhan")
+                    ) {
+                        Image(systemName: "square.and.arrow.up")
+                    }
+                    .tint(DesignSystem.accent)
+                    .accessibilityLabel("Share itinerary")
                 }
             }
         }

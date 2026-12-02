@@ -727,7 +727,7 @@ struct SurvivalView: View {
     private var emptyState: some View {
         VStack(spacing: DesignSystem.Space.sm) {
             Image(systemName: "shield")
-                .font(.system(size: 36))
+                .font(.largeTitle)
                 .foregroundStyle(DesignSystem.textTertiary)
             Text("No survival tips yet")
                 .font(DesignSystem.Typeface.headline)
@@ -743,7 +743,7 @@ struct SurvivalView: View {
     private var searchEmptyState: some View {
         VStack(spacing: DesignSystem.Space.sm) {
             Image(systemName: "magnifyingglass")
-                .font(.system(size: 36))
+                .font(.largeTitle)
                 .foregroundStyle(DesignSystem.textTertiary)
             Text("No results")
                 .font(DesignSystem.Typeface.headline)

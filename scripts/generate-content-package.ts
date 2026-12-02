@@ -1,5 +1,6 @@
 import fs from "fs";
 import path from "path";
+import { execFileSync } from "child_process";
 import { fileURLToPath } from "url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -7,6 +8,16 @@ const websiteDir = path.resolve(__dirname, "..", "..", "武汉对外");
 const appDir = path.resolve(__dirname, "..");
 const outDir = path.join(appDir, "content", "v2026.08.08");
 const outArticles = path.join(outDir, "articles");
+const outImages = path.join(outDir, "images");
+const siteImages = path.join(websiteDir, "public");
+
+// Cover art is served at up to 3x on a 390pt-wide phone; 720px covers the
+// detail hero without bloating the offline bundle.
+const COVER_WIDTH = 720;
+const COVER_QUALITY = 68;
+// Inline shots sit in the same column but can be slightly softer.
+const INLINE_WIDTH = 620;
+const INLINE_QUALITY = 58;
 
 // Clear only generated files; preserve manually-maintained guide files
 const guideFiles = new Set([
@@ -22,7 +33,7 @@ for (const entry of fs.readdirSync(outDir)) {
   const entryPath = path.join(outDir, entry);
   const stat = fs.statSync(entryPath);
   if (stat.isDirectory()) {
-    if (entry === "articles") {
+    if (entry === "articles" || entry === "images") {
       fs.rmSync(entryPath, { recursive: true, force: true });
     }
   } else if (!guideFiles.has(entry)) {
@@ -30,6 +41,7 @@ for (const entry of fs.readdirSync(outDir)) {
   }
 }
 fs.mkdirSync(outArticles, { recursive: true });
+fs.mkdirSync(outImages, { recursive: true });
 
 const postsDir = path.join(websiteDir, "src", "content", "posts");
 const files = fs.readdirSync(postsDir).filter((file) => file.endsWith(".md"));
@@ -46,11 +58,33 @@ for (const file of files) {
   const summary = frontmatter.description?.trim() ?? compactText(body, 180);
 
   const images = extractImages(body);
-  const cleanBody = stripHtmlAndFences(body)
-    .split("\n")
-    .map((line) => line.trimEnd())
-    .join("\n")
-    .trim();
+  const imageMap = bundleImages(slug, images);
+
+  // Nearly every post opens with an editor's "_Last checked: YYYY-MM-DD_" note.
+  // It belongs in the header as a field, not as the first paragraph, but the
+  // disclaimer that follows it is worth keeping.
+  const checkedMatch = body.match(/^_Last checked:\s*(\d{4}-\d{2}-\d{2})([^_]*)_/m);
+  const lastChecked = checkedMatch?.[1] ?? null;
+  let bodyForBlocks = body;
+  if (checkedMatch) {
+    const disclaimer = (checkedMatch[2] ?? "").replace(/^\.\s*/, "").trim();
+    bodyForBlocks = body.replace(
+      checkedMatch[0],
+      disclaimer.length > 0 ? `_${disclaimer}_` : ""
+    );
+  }
+
+  const bodyBlocks = parseBodyBlocks(bodyForBlocks, imageMap);
+
+  // `images` now points at bundle-relative paths so the app never needs the
+  // network to show the cover. Entries that failed to compress are dropped
+  // rather than shipped as broken references.
+  const bundledImages = images
+    .map((image) => {
+      const local = imageMap.get(image.src);
+      return local ? { src: local, alt: image.alt } : null;
+    })
+    .filter((image): image is { src: string; alt: string } => image !== null);
 
   const article: Article = {
     id: slug,
@@ -64,8 +98,9 @@ for (const file of files) {
     cityIds: ["wuhan"],
     canonicalURL,
     website: "https://realwuhan.com",
-    images,
-    bodyBlocks: [{ type: "text", value: cleanBody }],
+    images: bundledImages,
+    lastChecked,
+    bodyBlocks,
   };
 
   fs.writeFileSync(path.join(outArticles, `${slug}.json`), JSON.stringify(article, null, 2));
@@ -81,15 +116,14 @@ for (const file of files) {
     cityIds: ["wuhan"],
     canonicalURL,
     website: "https://realwuhan.com",
-    images: article.images,
-    bodyBlocks: article.bodyBlocks,
+    images: bundledImages,
   });
 }
 
-const contentVersion = "20261115";
+const contentVersion = "20261202";
 const manifest = {
   id: generateId(),
-  appVersion: "0.4.0",
+  appVersion: "1.0",
   contentVersion,
   generatedAt: now,
   cities: [
@@ -240,20 +274,196 @@ function extractImages(body: string): { src: string; alt: string }[] {
   return images;
 }
 
-function stripHtmlAndFences(markdown: string): string {
-  let text = markdown
-    .replace(/<figure[\s\S]*?<\/figure>/gi, "")
-    .replace(/<script[\s\S]*?<\/script>/gi, "")
-    .replace(/<style[\s\S]*?<\/style>/gi, "")
-    .replace(/<\/?[^>]+(>|$)/g, "");
+/// Compresses the post's photography into the bundle and returns a map from
+/// the website path to the bundled relative path. Compression is best-effort:
+/// when `cwebp` is missing the image is skipped rather than referenced.
+function bundleImages(slug: string, images: { src: string; alt: string }[]): Map<string, string> {
+  const map = new Map<string, string>();
+  if (!images.length) return map;
 
-  const fences: string[] = [];
-  text = text.replace(/```[\s\S]*?```/g, (block) => {
-    fences.push(block);
-    return `[Code block ${fences.length}]`;
+  const dir = path.join(outImages, slug);
+  fs.mkdirSync(dir, { recursive: true });
+
+  images.forEach((image, index) => {
+    const sourcePath = path.join(siteImages, image.src.replace(/^\//, ""));
+    if (!fs.existsSync(sourcePath)) return;
+
+    const isCover = index === 0;
+    // XcodeGen flattens the content folder into individual bundle resources,
+    // so image names must be unique across every post.
+    const fileName = `${slug}-img-${index + 1}.webp`;
+    const outPath = path.join(dir, fileName);
+
+    try {
+      execFileSync("cwebp", [
+        "-quiet",
+        "-q", String(isCover ? COVER_QUALITY : INLINE_QUALITY),
+        "-resize", String(isCover ? COVER_WIDTH : INLINE_WIDTH), "0",
+        sourcePath,
+        "-o", outPath,
+      ]);
+      map.set(image.src, path.posix.join("images", fileName));
+    } catch (error) {
+      console.warn(`cwebp skipped ${image.src}`);
+    }
   });
 
-  return text.replace(/\n{3,}/g, "\n\n").trim();
+  return map;
+}
+
+/// Turns one markdown post body into typed blocks. A single 20k-character
+/// `text` block forced SwiftUI to typeset the whole article at once and lost
+/// every heading, list and table in the process.
+function parseBodyBlocks(markdown: string, imageMap: Map<string, string>): Block[] {
+  const blocks: Block[] = [];
+  const lines = markdown.replace(/\r\n/g, "\n").split("\n");
+
+  let paragraph: string[] = [];
+  let list: string[] = [];
+  let listOrdered = false;
+  let quote: string[] = [];
+  let table: string[] = [];
+  let code: string[] | null = null;
+
+  const flushParagraph = () => {
+    const value = paragraph.join(" ").replace(/\s+/g, " ").trim();
+    if (value) blocks.push({ type: "paragraph", value: delink(value) });
+    paragraph = [];
+  };
+  const flushList = () => {
+    if (list.length) {
+      blocks.push({ type: listOrdered ? "listOrdered" : "list", items: list.map(delink) });
+    }
+    list = [];
+  };
+  const flushQuote = () => {
+    const value = quote.join(" ").replace(/\s+/g, " ").trim();
+    if (value) blocks.push({ type: "quote", value: delink(value) });
+    quote = [];
+  };
+  const flushTable = () => {
+    if (table.length) blocks.push({ type: "table", items: table.map(delink) });
+    table = [];
+  };
+  const flushAll = () => {
+    flushParagraph();
+    flushList();
+    flushQuote();
+    flushTable();
+  };
+
+  for (const rawLine of lines) {
+    const line = rawLine.trim();
+
+    if (line.startsWith("```")) {
+      if (code === null) {
+        flushAll();
+        code = [];
+      } else {
+        blocks.push({ type: "code", value: code.join("\n") });
+        code = null;
+      }
+      continue;
+    }
+    if (code !== null) {
+      code.push(rawLine);
+      continue;
+    }
+
+    if (!line) {
+      flushAll();
+      continue;
+    }
+
+    // A <figure> wrapper is dropped; its <img> is emitted on its own line below.
+    if (/^<figure\b/i.test(line)) {
+      flushAll();
+      continue;
+    }
+
+    const imgTag = line.match(/^<img\b[^>]*>/i);
+    if (imgTag) {
+      flushAll();
+      const src = imgTag[0].match(/src="([^"]+)"/)?.[1] ?? "";
+      const alt = imgTag[0].match(/alt="([^"]*)"/)?.[1] ?? "";
+      const local = imageMap.get(src);
+      if (local) blocks.push({ type: "image", value: local, caption: alt });
+      continue;
+    }
+
+    if (/^<\/?(?:div|figure|figcaption|p|br|hr|section)\b[^>]*>$/i.test(line)) {
+      flushAll();
+      continue;
+    }
+
+    const heading = line.match(/^(#{1,6})\s+(.*)$/);
+    if (heading) {
+      flushAll();
+      blocks.push({
+        type: "heading",
+        value: delink(heading[2].trim()),
+        level: heading[1].length,
+      });
+      continue;
+    }
+
+    if (/^(?:-{3,}|\*{3,}|_{3,})$/.test(line)) {
+      flushAll();
+      blocks.push({ type: "divider" });
+      continue;
+    }
+
+    const bullet = line.match(/^[-*+]\s+(.*)$/);
+    if (bullet) {
+      if (list.length && listOrdered) flushList();
+      listOrdered = false;
+      list.push(bullet[1].trim());
+      continue;
+    }
+
+    const numbered = line.match(/^\d+[.)]\s+(.*)$/);
+    if (numbered) {
+      if (list.length && !listOrdered) flushList();
+      listOrdered = true;
+      list.push(numbered[1].trim());
+      continue;
+    }
+
+    if (line.startsWith(">")) {
+      quote.push(line.replace(/^>\s?/, ""));
+      continue;
+    }
+
+    if (line.startsWith("|")) {
+      if (/^\|[\s:|-]+\|?$/.test(line)) continue;
+      table.push(line);
+      continue;
+    }
+
+    if (table.length) flushTable();
+    paragraph.push(stripInlineTags(line));
+  }
+
+  if (code !== null) blocks.push({ type: "code", value: code.join("\n") });
+  flushAll();
+  return blocks;
+}
+
+/// Internal links point at realwuhan.com pages the app cannot open offline, so
+/// they collapse to their label. External links keep their markdown intact.
+function delink(text: string): string {
+  return text
+    .replace(/\[([^\]]+)\]\((\/|https?:\/\/(?:www\.)?realwuhan\.com)[^)]*\)/g, "$1")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function stripInlineTags(text: string): string {
+  return text
+    .replace(/<br\s*\/?>/gi, " ")
+    .replace(/<\/?(?:a|strong|em|b|i|span|small|sup|sub|abbr)\b[^>]*>/gi, "")
+    .replace(/<[^>]+>/g, "")
+    .trim();
 }
 
 function compactText(text: string, maxLength: number): string {
@@ -494,6 +704,14 @@ function generateId() {
   });
 }
 
+type Block = {
+  type: string;
+  value?: string;
+  level?: number;
+  items?: string[];
+  caption?: string;
+};
+
 type Article = {
   id: string;
   slug: string;
@@ -506,7 +724,9 @@ type Article = {
   cityIds: string[];
   canonicalURL: string;
   website: string;
-  bodyBlocks: { type: string; value: string }[];
+  images: { src: string; alt: string }[];
+  lastChecked?: string | null;
+  bodyBlocks: Block[];
 };
 
 type Record<T> = { [key: string]: T };

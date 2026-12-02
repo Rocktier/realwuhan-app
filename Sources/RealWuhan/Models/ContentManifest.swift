@@ -31,6 +31,8 @@ struct ArticleSummary: Codable, Identifiable, Equatable {
     let cityIds: [String]
     let bodyBlocks: [BodyBlock]?
     let images: [ArticleImage]?
+    /// ISO date the editor last verified prices, hours and policies in person.
+    let lastChecked: String?
 
     init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
@@ -47,6 +49,7 @@ struct ArticleSummary: Codable, Identifiable, Equatable {
         self.cityIds = try container.decodeIfPresent([String].self, forKey: .cityIds) ?? []
         self.bodyBlocks = try container.decodeIfPresent([BodyBlock].self, forKey: .bodyBlocks)
         self.images = try container.decodeIfPresent([ArticleImage].self, forKey: .images)
+        self.lastChecked = try container.decodeIfPresent(String.self, forKey: .lastChecked)
     }
 
     /// Removes description text that was accidentally merged into the title by the frontmatter parser.
@@ -83,17 +86,33 @@ struct ArticleSummary: Codable, Identifiable, Equatable {
 typealias Article = ArticleSummary
 
 struct BodyBlock: Codable, Identifiable, Equatable {
-    var id: String { _id ?? UUID().uuidString }
+    var id: String { _id ?? "\(type)-\(stableHash)" }
     private let _id: String?
     let type: String
     let value: String?
     let imageID: String?
     let caption: String?
     let annotationSetID: String?
+    /// Heading depth for `heading` blocks (2 = section, 3 = subsection).
+    let level: Int?
+    /// List rows for `list`, `listOrdered` and `table` blocks.
+    let items: [String]?
+
+    /// SwiftUI needs a stable identity per block. Hashing the payload keeps
+    /// rows from being re-created (and re-typed) on every layout pass.
+    private var stableHash: Int {
+        var hasher = Hasher()
+        hasher.combine(type)
+        hasher.combine(value)
+        hasher.combine(caption)
+        hasher.combine(level)
+        hasher.combine(items)
+        return hasher.finalize()
+    }
 
     enum CodingKeys: String, CodingKey {
         case _id = "id"
-        case type, value, imageID, caption, annotationSetID
+        case type, value, imageID, caption, annotationSetID, level, items
     }
 
     init(from decoder: Decoder) throws {
@@ -104,15 +123,28 @@ struct BodyBlock: Codable, Identifiable, Equatable {
         self.imageID = try container.decodeIfPresent(String.self, forKey: .imageID)
         self.caption = try container.decodeIfPresent(String.self, forKey: .caption)
         self.annotationSetID = try container.decodeIfPresent(String.self, forKey: .annotationSetID)
+        self.level = try container.decodeIfPresent(Int.self, forKey: .level)
+        self.items = try container.decodeIfPresent([String].self, forKey: .items)
     }
 
-    init(id: String? = nil, type: String, value: String?, imageID: String? = nil, caption: String? = nil, annotationSetID: String? = nil) {
+    init(
+        id: String? = nil,
+        type: String,
+        value: String?,
+        imageID: String? = nil,
+        caption: String? = nil,
+        annotationSetID: String? = nil,
+        level: Int? = nil,
+        items: [String]? = nil
+    ) {
         self._id = id
         self.type = type
         self.value = value
         self.imageID = imageID
         self.caption = caption
         self.annotationSetID = annotationSetID
+        self.level = level
+        self.items = items
     }
 }
 

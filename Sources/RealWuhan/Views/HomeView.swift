@@ -41,6 +41,7 @@ struct HomeView: View {
     @StateObject private var favStore = FavoritesStore.shared
     @StateObject private var favVM = FavoritesViewModel()
     @Binding var tabSelection: ContentView.Tab
+    @State private var results = SearchViewModel.SearchResults(articles: [], places: [], tips: [])
 
     var body: some View {
         NavigationStack {
@@ -51,12 +52,17 @@ struct HomeView: View {
             }
         }
         .searchable(text: $searchVM.searchText, prompt: "Search articles, places, tips…")
-        .task { await searchVM.load() }
+        .task {
+            await searchVM.load()
+            results = searchVM.search(searchVM.searchText)
+        }
+        .onChange(of: searchVM.searchText) { _, newValue in
+            results = searchVM.search(newValue)
+        }
     }
 
     @ViewBuilder
     private var searchResultsView: some View {
-        let results = searchVM.search(searchVM.searchText)
         List {
             if !results.articles.isEmpty {
                 Section("Articles") {
@@ -64,15 +70,22 @@ struct HomeView: View {
                         NavigationLink {
                             ArticleDetailView(article: article)
                         } label: {
-                            VStack(alignment: .leading, spacing: 2) {
+                            VStack(alignment: .leading, spacing: 3) {
                                 Text(article.title)
                                     .font(DesignSystem.Typeface.subheadline.weight(.medium))
                                     .foregroundStyle(DesignSystem.textPrimary)
-                                    .lineLimit(1)
-                                Text(article.summary)
-                                    .font(DesignSystem.Typeface.caption)
-                                    .foregroundStyle(DesignSystem.textTertiary)
-                                    .lineLimit(1)
+                                    .lineLimit(2)
+                                if let excerpt = searchVM.excerpt(for: article, matching: searchVM.searchText) {
+                                    Text(excerpt)
+                                        .font(DesignSystem.Typeface.caption)
+                                        .foregroundStyle(DesignSystem.textSecondary)
+                                        .lineLimit(2)
+                                } else {
+                                    Text(article.summary)
+                                        .font(DesignSystem.Typeface.caption)
+                                        .foregroundStyle(DesignSystem.textTertiary)
+                                        .lineLimit(1)
+                                }
                             }
                         }
                     }
@@ -81,13 +94,17 @@ struct HomeView: View {
             if !results.places.isEmpty {
                 Section("Places") {
                     ForEach(results.places) { place in
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text(place.name)
-                                .font(DesignSystem.Typeface.subheadline.weight(.medium))
-                                .foregroundStyle(DesignSystem.textPrimary)
-                            Text("\(place.category) · \(place.district)")
-                                .font(DesignSystem.Typeface.caption)
-                                .foregroundStyle(DesignSystem.textTertiary)
+                        NavigationLink {
+                            PlaceDetailView(place: place)
+                        } label: {
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(place.name)
+                                    .font(DesignSystem.Typeface.subheadline.weight(.medium))
+                                    .foregroundStyle(DesignSystem.textPrimary)
+                                Text("\(place.category) · \(place.district)")
+                                    .font(DesignSystem.Typeface.caption)
+                                    .foregroundStyle(DesignSystem.textTertiary)
+                            }
                         }
                     }
                 }
@@ -149,7 +166,7 @@ struct HomeView: View {
                         SettingsView()
                     } label: {
                         Image(systemName: "gearshape")
-                            .font(.system(size: 16, weight: .medium))
+                            .font(.body.weight(.medium))
                             .frame(minWidth: 44, minHeight: 44)
                     }
                     .tint(DesignSystem.accent)
@@ -165,6 +182,15 @@ struct HomeView: View {
     @ViewBuilder
     private func featuredCard(_ article: ArticleSummary) -> some View {
         VStack(alignment: .leading, spacing: DesignSystem.Space.md) {
+            if let cover = article.images?.first {
+                BundledArticleImage(path: cover.src, alt: cover.alt)
+                    .frame(maxWidth: .infinity)
+                    .frame(height: 168)
+                    .clipped()
+                    .clipShape(RoundedRectangle(cornerRadius: DesignSystem.Radius.sm, style: .continuous))
+                    .accessibilityHidden(true)
+            }
+
             HStack(spacing: DesignSystem.Space.xs) {
                 Rectangle()
                     .fill(DesignSystem.accent)
@@ -271,7 +297,7 @@ struct HomeView: View {
         } label: {
             VStack(spacing: DesignSystem.Space.sm) {
                 Image(systemName: icon)
-                    .font(.system(size: 18, weight: .semibold))
+                    .font(.headline)
                     .foregroundStyle(DesignSystem.accent)
                     .frame(width: 42, height: 42)
                     .background(Circle().fill(DesignSystem.accentLight))

@@ -81,7 +81,7 @@ struct PlanTabView: View {
     private var emptyState: some View {
         VStack(spacing: DesignSystem.Space.sm) {
             Image(systemName: "map")
-                .font(.system(size: 36))
+                .font(.largeTitle)
                 .foregroundStyle(DesignSystem.textTertiary)
             Text("No trips yet")
                 .font(DesignSystem.Typeface.headline)

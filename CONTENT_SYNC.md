@@ -31,10 +31,29 @@ The command rewrites:
 - `content/v2026.08.08/places.json`
 - `content/v2026.08.08/tips.json`
 - `content/v2026.08.08/content-manifest.json`
+- `content/v2026.08.08/images/` (compressed WebP per post)
+
+The generator shells out to `cwebp` (Homebrew: `brew install webp`). Covers are
+written at 720px/q68, inline shots at 620px/q58; a missing `cwebp` skips the
+image rather than shipping a broken reference.
 
 The generator pulls article markdown from the local website repo at `/Users/danglei/Documents/vibe coding/武汉对外/src/content/posts/`.
 It preserves `canonicalURL`, description text, tags, and dates from post frontmatter when present; otherwise it falls back to `https://realwuhan.com/posts/<slug>.html`.
-Article body text is stored in a single offline-ready text block so the app can read it without downloading the website page.
+Article bodies are split into typed blocks (`heading` with `level`, `paragraph`,
+`list` / `listOrdered` with `items`, `quote`, `table` with `items`, `image` with a
+bundled path plus `caption`, `code`, `divider`). Rendering a 20k-character post as
+one `text` block cost a full SwiftUI layout pass and dropped every heading, list
+and table, so do not collapse the blocks back.
+
+Internal links (`/posts/...`, `realwuhan.com/...`) are reduced to their label
+because they cannot be opened offline. External links keep their markdown.
+
+An editor's `_Last checked: YYYY-MM-DD_` opener becomes the `lastChecked` field
+and is shown in the article header; the disclaimer text that follows it stays in
+the body.
+
+`content-manifest.json` carries index metadata only. It must not inline article
+bodies: that duplicated ~1MB already present under `articles/`.
 
 ## Rebuild the App
 

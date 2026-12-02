@@ -101,6 +101,7 @@ struct PlacesView: View {
                         Image(systemName: showMap ? "list.bullet" : "map")
                     }
                     .tint(DesignSystem.accent)
+                    .accessibilityLabel(showMap ? "Show list" : "Show map")
                 }
                 ToolbarItem(placement: .topBarTrailing) {
                     Menu {
@@ -111,7 +112,7 @@ struct PlacesView: View {
                         }
                         Button {
                             sortByNearest = true
-                            locationService.startUpdating()
+                            locationService.requestOneShotFix()
                         } label: {
                             Label("Nearest first", systemImage: sortByNearest ? "checkmark.circle.fill" : "circle")
                         }
@@ -120,6 +121,7 @@ struct PlacesView: View {
                         Image(systemName: sortByNearest ? "location.circle.fill" : "location.circle")
                     }
                     .tint(DesignSystem.accent)
+                    .accessibilityLabel("Sort places")
                 }
                 #endif
             }
@@ -197,6 +199,7 @@ struct PlacesView: View {
                 .dsChip(selected: isSelected)
         }
         .buttonStyle(.plain)
+        .accessibilityAddTraits(isSelected ? [.isSelected] : [])
     }
 
     // MARK: - Place card
@@ -279,7 +282,6 @@ struct PlacesView: View {
                 if !place.paymentMethods.isEmpty {
                     paymentBadges(place.paymentMethods)
                 }
-
                 if let tip = place.localTips, !tip.isEmpty {
                     Text(tip)
                         .font(DesignSystem.Typeface.caption)
@@ -294,12 +296,12 @@ struct PlacesView: View {
         .buttonStyle(.plain)
         .accessibilityIdentifier("placeCard")
         #if os(iOS)
-        .navigationDestination(item: $selectedPlace) { placeDetail($0) }
+        .navigationDestination(item: $selectedPlace) { PlaceDetailView(place: $0) }
         #endif
     }
 
-    // MARK: - Payment badges
-
+    /// Compact badges for the list card. The full-size version lives in
+    /// PlaceDetailView.
     @ViewBuilder
     private func paymentBadges(_ methods: [String]) -> some View {
         #if os(iOS)
@@ -307,12 +309,9 @@ struct PlacesView: View {
             ForEach(methods, id: \.self) { method in
                 Text(method)
                     .font(DesignSystem.Typeface.caption2.weight(.medium))
-                    .padding(.horizontal, 10)
-                    .padding(.vertical, 6)
-                    .background(
-                        Capsule()
-                            .fill(DesignSystem.surfaceMuted)
-                    )
+                    .padding(.horizontal, 9)
+                    .padding(.vertical, 5)
+                    .background(Capsule().fill(DesignSystem.surfaceMuted))
                     .foregroundStyle(DesignSystem.textSecondary)
             }
         }
@@ -321,25 +320,13 @@ struct PlacesView: View {
             ForEach(methods, id: \.self) { method in
                 Text(method)
                     .font(DesignSystem.Typeface.caption2.weight(.medium))
-                    .padding(.horizontal, 10)
-                    .padding(.vertical, 6)
-                    .background(
-                        Capsule()
-                            .fill(DesignSystem.surfaceMuted)
-                    )
+                    .padding(.horizontal, 9)
+                    .padding(.vertical, 5)
+                    .background(Capsule().fill(DesignSystem.surfaceMuted))
                     .foregroundStyle(DesignSystem.textSecondary)
             }
         }
         #endif
-    }
-
-    private func paymentColor(for method: String) -> Color {
-        switch method.lowercased() {
-        case "cash": return DesignSystem.warmGreen
-        case "card": return DesignSystem.accent
-        case "mobile pay": return DesignSystem.warmAmber
-        default: return DesignSystem.textTertiary
-        }
     }
 
     private func distanceString(for place: Place) -> String? {
@@ -348,107 +335,6 @@ struct PlacesView: View {
             return "\(Int(distance)) m"
         }
         return String(format: "%.1f km", distance / 1000)
-    }
-
-    // MARK: - Place detail
-
-    @ViewBuilder
-    private func placeDetail(_ place: Place) -> some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: DesignSystem.Space.lg) {
-                Text(place.category.capitalized)
-                    .font(DesignSystem.Typeface.overline)
-                    .tracking(1.2)
-                    .foregroundStyle(DesignSystem.textTertiary)
-                    .padding(.top, DesignSystem.Space.xs)
-
-                Text(place.name)
-                    .font(DesignSystem.Typeface.title2)
-                    .foregroundStyle(DesignSystem.textPrimary)
-
-                VStack(alignment: .leading, spacing: DesignSystem.Space.sm) {
-                    Label(place.address, systemImage: "mappin.circle.fill")
-                        .foregroundStyle(DesignSystem.textSecondary)
-                    if let hours = place.hours, !hours.isEmpty {
-                        Label(hours, systemImage: "clock")
-                            .foregroundStyle(DesignSystem.textSecondary)
-                    }
-                    if let ticket = place.ticket, !ticket.isEmpty {
-                        Label(ticket, systemImage: "ticket")
-                            .foregroundStyle(DesignSystem.textSecondary)
-                    }
-                    if let metro = place.metro, !metro.isEmpty {
-                        Label(metro, systemImage: "tram.fill")
-                            .foregroundStyle(DesignSystem.textSecondary)
-                    }
-                    if let timeNeeded = place.timeNeeded, !timeNeeded.isEmpty {
-                        Label(timeNeeded, systemImage: "timer")
-                            .foregroundStyle(DesignSystem.textSecondary)
-                    }
-                }
-                .font(DesignSystem.Typeface.body)
-
-                if !place.paymentMethods.isEmpty {
-                    VStack(alignment: .leading, spacing: DesignSystem.Space.xs) {
-                        Text("Payment")
-                            .font(DesignSystem.Typeface.subheadline.weight(.semibold))
-                            .foregroundStyle(DesignSystem.textPrimary)
-                        paymentBadges(place.paymentMethods)
-                    }
-                }
-
-                if let tip = place.localTips, !tip.isEmpty {
-                    VStack(alignment: .leading, spacing: DesignSystem.Space.xs) {
-                        Label("Local tip", systemImage: "lightbulb.fill")
-                            .font(DesignSystem.Typeface.subheadline.weight(.semibold))
-                            .foregroundStyle(DesignSystem.textTertiary)
-                        Text(tip)
-                            .font(DesignSystem.Typeface.body)
-                            .foregroundStyle(DesignSystem.textSecondary)
-                    }
-                    .padding(DesignSystem.Space.lg)
-                    .nothingCard()
-                }
-
-                Button {
-                    openMapsFor(place)
-                } label: {
-                    Label("Open in Maps", systemImage: "map")
-                        .frame(maxWidth: .infinity)
-                        .padding(.vertical, 14)
-                }
-                .buttonStyle(.plain)
-                .tint(DesignSystem.textTertiary)
-                .background(
-                    RoundedRectangle(cornerRadius: DesignSystem.Radius.md, style: .continuous)
-                        .fill(DesignSystem.surfaceMuted)
-                )
-            }
-            .padding(.horizontal, DesignSystem.Space.lg)
-            .padding(.bottom, DesignSystem.Space.xxl)
-        }
-        .modernListBackground()
-        .navigationTitle(place.name)
-    }
-
-    /// Opens Apple Maps using coordinates when available (more reliable in China), falls back to name search.
-    private func openMapsFor(_ place: Place) {
-        var urlComponents = URLComponents()
-        urlComponents.scheme = "https"
-        urlComponents.host = "maps.apple.com"
-
-        var queryItems: [URLQueryItem] = []
-        if let coord = place.coordinate {
-            queryItems.append(URLQueryItem(name: "ll", value: "\(coord.latitude),\(coord.longitude)"))
-        }
-        if let encoded = place.name.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) {
-            queryItems.append(URLQueryItem(name: "q", value: encoded))
-        }
-        urlComponents.queryItems = queryItems
-
-        if let url = urlComponents.url {
-            openURL(url)
-        }
     }
 
     // MARK: - States
@@ -487,7 +373,7 @@ struct PlacesView: View {
     private var emptyState: some View {
         VStack(spacing: DesignSystem.Space.sm) {
             Image(systemName: "map")
-                .font(.system(size: 36))
+                .font(.largeTitle)
                 .foregroundStyle(DesignSystem.textTertiary)
             Text("No places available")
                 .font(DesignSystem.Typeface.headline)
@@ -503,7 +389,7 @@ struct PlacesView: View {
     private var searchEmptyState: some View {
         VStack(spacing: DesignSystem.Space.sm) {
             Image(systemName: "magnifyingglass")
-                .font(.system(size: 36))
+                .font(.largeTitle)
                 .foregroundStyle(DesignSystem.textTertiary)
             Text("No results")
                 .font(DesignSystem.Typeface.headline)

@@ -86,46 +86,57 @@ struct ArticleListView: View {
 
     @ViewBuilder
     private func articleCard(_ article: ArticleSummary) -> some View {
-        VStack(alignment: .leading, spacing: DesignSystem.Space.md) {
-            HStack(alignment: .firstTextBaseline) {
-                Text(article.title)
-                    .font(DesignSystem.Typeface.headline)
-                    .foregroundStyle(DesignSystem.textPrimary)
-                    .lineLimit(2)
-                Spacer()
-                Button {
-                    favStore.toggle(FavoriteItem(
-                        id: article.id,
-                        type: .article,
-                        title: article.title,
-                        summary: article.summary,
-                        dateSaved: Date()
-                    ))
-                } label: {
-                    Image(systemName: favStore.isSaved(article.id) ? "star.fill" : "star")
-                        .font(.body)
-                        .foregroundStyle(favStore.isSaved(article.id) ? DesignSystem.warmAmber : DesignSystem.textTertiary)
-                        .frame(minWidth: 44, minHeight: 44)
-                        .contentShape(Rectangle())
-                }
-                .buttonStyle(.plain)
+        HStack(alignment: .top, spacing: DesignSystem.Space.md) {
+            if let cover = article.images?.first {
+                BundledArticleImage(path: cover.src, alt: cover.alt)
+                    .frame(width: 92, height: 92)
+                    .clipped()
+                    .clipShape(RoundedRectangle(cornerRadius: DesignSystem.Radius.sm, style: .continuous))
+                    .accessibilityHidden(true)
             }
 
-            Text(article.summary)
-                .font(DesignSystem.Typeface.body)
-                .foregroundStyle(DesignSystem.textSecondary)
-                .lineLimit(2)
+            VStack(alignment: .leading, spacing: DesignSystem.Space.sm) {
+                HStack(alignment: .firstTextBaseline) {
+                    Text(article.title)
+                        .font(DesignSystem.Typeface.headline)
+                        .foregroundStyle(DesignSystem.textPrimary)
+                        .lineLimit(2)
+                    Spacer(minLength: 0)
+                    Button {
+                        favStore.toggle(FavoriteItem(
+                            id: article.id,
+                            type: .article,
+                            title: article.title,
+                            summary: article.summary,
+                            dateSaved: Date()
+                        ))
+                    } label: {
+                        Image(systemName: favStore.isSaved(article.id) ? "star.fill" : "star")
+                            .font(.body)
+                            .foregroundStyle(favStore.isSaved(article.id) ? DesignSystem.warmAmber : DesignSystem.textTertiary)
+                            .frame(minWidth: 44, minHeight: 44)
+                            .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel(favStore.isSaved(article.id) ? "Remove bookmark" : "Bookmark story")
+                }
 
-            HStack(spacing: DesignSystem.Space.sm) {
-                if let firstTag = article.tags.first {
-                    Text(firstTag)
-                        .font(DesignSystem.Typeface.caption2.weight(.medium))
+                Text(article.summary)
+                    .font(DesignSystem.Typeface.body)
+                    .foregroundStyle(DesignSystem.textSecondary)
+                    .lineLimit(2)
+
+                HStack(spacing: DesignSystem.Space.sm) {
+                    if let firstTag = article.tags.first {
+                        Text(firstTag)
+                            .font(DesignSystem.Typeface.caption2.weight(.medium))
+                            .foregroundStyle(DesignSystem.textTertiary)
+                    }
+                    Spacer()
+                    Text(FormattingHelpers.shortDateString(from: article.publishedAt))
+                        .font(DesignSystem.Typeface.caption)
                         .foregroundStyle(DesignSystem.textTertiary)
                 }
-                Spacer()
-                Text(FormattingHelpers.shortDateString(from: article.publishedAt))
-                    .font(DesignSystem.Typeface.caption)
-                    .foregroundStyle(DesignSystem.textTertiary)
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -169,7 +180,7 @@ struct ArticleListView: View {
     private var emptyState: some View {
         VStack(spacing: DesignSystem.Space.sm) {
             Image(systemName: "book")
-                .font(.system(size: 36))
+                .font(.largeTitle)
                 .foregroundStyle(DesignSystem.textTertiary)
             Text("No stories yet")
                 .font(DesignSystem.Typeface.headline)
@@ -185,7 +196,7 @@ struct ArticleListView: View {
     private var searchEmptyState: some View {
         VStack(spacing: DesignSystem.Space.sm) {
             Image(systemName: "magnifyingglass")
-                .font(.system(size: 36))
+                .font(.largeTitle)
                 .foregroundStyle(DesignSystem.textTertiary)
             Text("No results")
                 .font(DesignSystem.Typeface.headline)
