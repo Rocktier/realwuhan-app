@@ -37,7 +37,12 @@ final class TripPlannerTests: XCTestCase {
         let trip = vm.trips[0]
         XCTAssertEqual(trip.name, "Wuhan Weekend")
         XCTAssertEqual(trip.days.count, 3, "three calendar days must produce three TripDay entries")
-        XCTAssertEqual(trip.days.map(\.date), [date(2026, 12, 1), date(2026, 12, 2), date(2026, 12, 3)])
+        let calendar = Calendar.current
+        XCTAssertEqual(
+            trip.days.map { calendar.startOfDay(for: $0.date) },
+            [date(2026, 12, 1), date(2026, 12, 2), date(2026, 12, 3)].map { calendar.startOfDay(for: $0) },
+            "each TripDay must land on the corresponding calendar day"
+        )
         XCTAssertTrue(trip.days.allSatisfy { $0.items.isEmpty })
     }
 

@@ -15,10 +15,11 @@ final class TripViewModel: ObservableObject {
     }
 
     func createTrip(name: String, startDate: Date, endDate: Date) {
+        let trimmedName = name.trimmingCharacters(in: .whitespacesAndNewlines)
         let days = generateDays(from: startDate, to: endDate)
         let trip = Trip(
             id: UUID().uuidString,
-            name: name,
+            name: trimmedName,
             startDate: startDate,
             endDate: endDate,
             days: days

@@ -33,7 +33,7 @@ jobs:
       - name: Generate project
         shell: bash
         run: |
-          set -o pipefail
+          set -euo pipefail
           rm -rf RealWuhan.xcodeproj
           xcodegen generate
 
@@ -41,29 +41,36 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          DEVICE=$(xcrun simctl list devices available | grep -m1 -oE 'iPhone [0-9]+' || echo "iPhone 16")
+          SIM_ID=$(xcrun simctl list devices available -j | python3 -c "import sys,json;d=json.load(sys.stdin)['devices'];print(next(x['udid'] for v in d.values() for x in v if x['name'].startswith('iPhone')))")
+          echo "Simulator: $SIM_ID"
           xcodebuild test \
             -project RealWuhan.xcodeproj \
             -scheme RealWuhan \
-            -destination "platform=iOS Simulator,name=$DEVICE" \
+            -destination "platform=iOS Simulator,id=$SIM_ID" \
             -configuration Debug \
             -only-testing:RealWuhanTests \
+            -parallel-testing-enabled NO \
+            -test-timeouts-enabled YES \
+            -default-test-execution-time-allowance 120 \
+            -maximum-test-execution-time-allowance 300 \
             -resultBundlePath ./UnitTests.xcresult \
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO \
-            CODE_SIGN_IDENTITY="" DEVELOPMENT_TEAM="" | tail -80
+            CODE_SIGN_IDENTITY="" DEVELOPMENT_TEAM="" 2>&1 | tee unit-tests.log | tail -60
 
       - name: Upload unit test results
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: RealWuhan-UnitTests
-          path: ./UnitTests.xcresult
+          path: |
+            ./UnitTests.xcresult
+            ./unit-tests.log
           retention-days: 30
 
   build:
-    name: Build (xcodegen)
+    name: Build (Release + IPA)
     runs-on: macos-15
-    timeout-minutes: 15
+    timeout-minutes: 25
 
     steps:
       - uses: actions/checkout@v4
@@ -81,60 +88,31 @@ jobs:
       - name: Generate project
         shell: bash
         run: |
-          set -o pipefail
-          rm -rf Package.swift RealWuhan.xcodeproj
+          set -euo pipefail
+          rm -rf RealWuhan.xcodeproj
           xcodegen generate
 
       - name: Smoke test (launch app on simulator)
         shell: bash
         run: |
           set -euo pipefail
-          DEVICE=$(xcrun simctl list devices available | grep -m1 -oE 'iPhone [0-9]+' || echo "iPhone 16")
-          echo "Simulator: $DEVICE"
+          SIM_ID=$(xcrun simctl list devices available -j | python3 -c "import sys,json;d=json.load(sys.stdin)['devices'];print(next(x['udid'] for v in d.values() for x in v if x['name'].startswith('iPhone')))")
           xcodebuild build \
             -project RealWuhan.xcodeproj \
             -scheme RealWuhan \
-            -destination "platform=iOS Simulator,name=$DEVICE" \
+            -destination "platform=iOS Simulator,id=$SIM_ID" \
             -configuration Debug \
+            -derivedDataPath ./DerivedData \
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO \
-            CODE_SIGN_IDENTITY="" DEVELOPMENT_TEAM="" | tail -40
-          SIM_ID=$(xcrun simctl list devices available | grep -m1 -oE '[0-9A-F-]{36}')
-          echo "Simulator ID: $SIM_ID"
+            CODE_SIGN_IDENTITY="" DEVELOPMENT_TEAM="" | tail -20
           xcrun simctl boot "$SIM_ID" || true
-          APP_PATH=$(find ~/Library/Developer/Xcode/DerivedData/RealWuhan-*/Build/Products/Debug-iphonesimulator -maxdepth 1 -name "RealWuhan.app" | head -1)
-          echo "App: $APP_PATH"
-          xcrun simctl install "$SIM_ID" "$APP_PATH"
+          xcrun simctl bootstatus "$SIM_ID" -b
+          xcrun simctl install "$SIM_ID" ./DerivedData/Build/Products/Debug-iphonesimulator/RealWuhan.app
           xcrun simctl launch "$SIM_ID" app.realwuhan.offline
-          sleep 15
-          pgrep -fl "RealWuhan.app" || (echo "APP PROCESS DIED" && exit 1)
+          sleep 12
+          xcrun simctl spawn "$SIM_ID" launchctl list | grep -q app.realwuhan.offline || (echo "APP PROCESS DIED" && exit 1)
           xcrun simctl io "$SIM_ID" screenshot ./smoke-home.png
           xcrun simctl terminate "$SIM_ID" app.realwuhan.offline || true
-
-      - name: UI screenshot walkthrough (XCTest attachments)
-        shell: bash
-        run: |
-          set -euo pipefail
-          DEVICE=$(xcrun simctl list devices available | grep -m1 -oE 'iPhone [0-9]+' || echo "iPhone 16")
-          SIM_ID=$(xcrun simctl list devices available | grep -m1 -oE '[0-9A-F-]{36}')
-          xcrun simctl boot "$SIM_ID" || true
-          xcodebuild test \
-            -project RealWuhan.xcodeproj \
-            -scheme RealWuhan \
-            -destination "platform=iOS Simulator,name=$DEVICE" \
-            -configuration Debug \
-            -only-testing:RealWuhanUITests \
-            -resultBundlePath ./Screenshots.xcresult \
-            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO \
-            CODE_SIGN_IDENTITY="" DEVELOPMENT_TEAM="" | tail -80
-
-      - name: Upload screenshots
-        uses: actions/upload-artifact@v4
-        with:
-          name: RealWuhan-Screenshots
-          path: |
-            ./smoke-home.png
-            ./Screenshots.xcresult
-          retention-days: 30
 
       - name: Build (Release)
         run: |
@@ -152,8 +130,74 @@ jobs:
           cp -R DerivedData/Build/Products/Release-iphoneos/RealWuhan.app Payload/
           zip -qry RealWuhan-App.ipa Payload
 
-      - uses: actions/upload-artifact@v4
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
         with:
           name: RealWuhan-App
-          path: RealWuhan-App.ipa
-          retention-days: 30"
+          path: |
+            RealWuhan-App.ipa
+            smoke-home.png
+          retention-days: 30
+
+  screenshots:
+    name: UI Screenshots
+    runs-on: macos-15
+    timeout-minutes: 25
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Select latest Xcode
+        run: |
+          ls /Applications/ | grep -i xcode | sort -V | tail -1 | while read xcode; do
+            sudo xcode-select -s "/Applications/$xcode/Contents/Developer"
+          done
+          xcodebuild -version
+
+      - name: Install tools
+        run: brew install xcodegen
+
+      - name: Generate project
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf RealWuhan.xcodeproj
+          xcodegen generate
+
+      - name: Boot simulator
+        shell: bash
+        run: |
+          set -euo pipefail
+          SIM_ID=$(xcrun simctl list devices available -j | python3 -c "import sys,json;d=json.load(sys.stdin)['devices'];print(next(x['udid'] for v in d.values() for x in v if x['name'].startswith('iPhone')))")
+          echo "SIM_ID=$SIM_ID" >> "$GITHUB_ENV"
+          xcrun simctl boot "$SIM_ID" || true
+          xcrun simctl bootstatus "$SIM_ID" -b
+          xcrun simctl privacy "$SIM_ID" grant location app.realwuhan.offline || true
+
+      - name: UI screenshot walkthrough (XCTest attachments)
+        shell: bash
+        run: |
+          set -euo pipefail
+          xcodebuild test \
+            -project RealWuhan.xcodeproj \
+            -scheme RealWuhan \
+            -destination "platform=iOS Simulator,id=$SIM_ID" \
+            -configuration Debug \
+            -only-testing:RealWuhanUITests \
+            -parallel-testing-enabled NO \
+            -test-timeouts-enabled YES \
+            -default-test-execution-time-allowance 120 \
+            -maximum-test-execution-time-allowance 300 \
+            -resultBundlePath ./Screenshots.xcresult \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" DEVELOPMENT_TEAM="" 2>&1 | tee screenshots.log | tail -40
+
+      - name: Upload screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: RealWuhan-Screenshots
+          path: |
+            ./Screenshots.xcresult
+            ./screenshots.log
+          retention-days: 30

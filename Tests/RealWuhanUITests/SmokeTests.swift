@@ -7,8 +7,22 @@ final class SmokeTests: XCTestCase {
 
     @MainActor
     func testLaunchAndAllTabsRender() {
+        continueAfterFailure = false
         let app = XCUIApplication()
+        app.launchArguments += ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
         app.launch()
+
+        // Places asks for location on first appearance; dismiss the system alert
+        // so it cannot swallow tab-bar taps.
+        addUIInterruptionMonitor(withDescription: "Location permission") { alert in
+            for label in ["Allow While Using App", "Allow Once", "Don't Allow"] {
+                if alert.buttons[label].exists {
+                    alert.buttons[label].tap()
+                    return true
+                }
+            }
+            return false
+        }
 
         XCTAssertTrue(app.tabBars.firstMatch.waitForExistence(timeout: 15),
                       "tab bar did not appear after launch")
