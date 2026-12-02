@@ -53,7 +53,7 @@ final class PlacesViewModel: ObservableObject {
 struct PlacesView: View {
     @StateObject private var viewModel = PlacesViewModel()
     @State private var selectedPlace: Place?
-    @State private var showMap = false
+    @State private var showMap = ProcessInfo.processInfo.arguments.contains("-UITestMap")
     @State private var sortByNearest = false
     @StateObject private var favStore = FavoritesStore.shared
     @StateObject private var locationService = LocationService.shared

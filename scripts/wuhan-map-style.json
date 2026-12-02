@@ -10,57 +10,285 @@
   "sprite": [],
   "glyphs": "https://demotiles.maplibre.org/font/{fontstack}/{range}.pbf",
   "layers": [
-    { "id": "background", "type": "background", "paint": { "background-color": "#0E0F11" } },
-
-    { "id": "water", "type": "fill", "source": "wuhan", "source-layer": "water",
-      "filter": ["!=", ["get", "kind"], "ocean"],
-      "paint": { "fill-color": "#12222E", "fill-opacity": 0.95 } },
-
-    { "id": "landcover", "type": "fill", "source": "wuhan", "source-layer": "landcover",
-      "paint": { "fill-color": "#14201A", "fill-opacity": 0.8 } },
-
-    { "id": "landuse-green", "type": "fill", "source": "wuhan", "source-layer": "landuse",
-      "filter": ["in", ["get", "kind"], ["literal", ["park", "forest", "garden", "pitch", "cemetery"]]],
-      "paint": { "fill-color": "#16241C", "fill-opacity": 0.85 } },
-
-    { "id": "landuse-urban", "type": "fill", "source": "wuhan", "source-layer": "landuse",
-      "filter": ["!", ["in", ["get", "kind"], ["literal", ["park", "forest", "garden", "pitch", "cemetery"]]]],
-      "paint": { "fill-color": "#17181B", "fill-opacity": 0.6 } },
-
-    { "id": "buildings", "type": "fill", "source": "wuhan", "source-layer": "buildings",
+    {
+      "id": "background",
+      "type": "background",
+      "paint": {
+        "background-color": "__bg__"
+      }
+    },
+    {
+      "id": "water",
+      "type": "fill",
+      "source": "wuhan",
+      "source-layer": "water",
+      "filter": [
+        "!=",
+        [
+          "get",
+          "kind"
+        ],
+        "ocean"
+      ],
+      "paint": {
+        "fill-color": "__water__",
+        "fill-opacity": 0.95
+      }
+    },
+    {
+      "id": "landcover",
+      "type": "fill",
+      "source": "wuhan",
+      "source-layer": "landcover",
+      "paint": {
+        "fill-color": "__landcover__",
+        "fill-opacity": 0.8
+      }
+    },
+    {
+      "id": "landuse-green",
+      "type": "fill",
+      "source": "wuhan",
+      "source-layer": "landuse",
+      "filter": [
+        "in",
+        [
+          "get",
+          "kind"
+        ],
+        [
+          "literal",
+          [
+            "park",
+            "forest",
+            "garden",
+            "pitch",
+            "cemetery"
+          ]
+        ]
+      ],
+      "paint": {
+        "fill-color": "__park__",
+        "fill-opacity": 0.85
+      }
+    },
+    {
+      "id": "landuse-urban",
+      "type": "fill",
+      "source": "wuhan",
+      "source-layer": "landuse",
+      "filter": [
+        "!",
+        [
+          "in",
+          [
+            "get",
+            "kind"
+          ],
+          [
+            "literal",
+            [
+              "park",
+              "forest",
+              "garden",
+              "pitch",
+              "cemetery"
+            ]
+          ]
+        ]
+      ],
+      "paint": {
+        "fill-color": "__urban__",
+        "fill-opacity": 0.6
+      }
+    },
+    {
+      "id": "buildings",
+      "type": "fill",
+      "source": "wuhan",
+      "source-layer": "buildings",
       "minzoom": 12,
-      "paint": { "fill-color": "#1E2024", "fill-outline-color": "#26282E" } },
-
-    { "id": "road-minor", "type": "line", "source": "wuhan", "source-layer": "roads",
-      "filter": ["in", ["get", "kind"], ["literal", ["minor_road", "service", "path", "pedestrian"]]],
-      "paint": { "line-color": "#2A2D33", "line-width": ["interpolate", ["linear"], ["zoom"], 12, 0.6, 16, 2.4] } },
-
-    { "id": "road-secondary", "type": "line", "source": "wuhan", "source-layer": "roads",
-      "filter": ["==", ["get", "kind"], "major_road"],
-      "paint": { "line-color": "#3A3E46", "line-width": ["interpolate", ["linear"], ["zoom"], 10, 0.8, 16, 4] } },
-
-    { "id": "road-primary", "type": "line", "source": "wuhan", "source-layer": "roads",
-      "filter": ["in", ["get", "kind"], ["literal", ["highway", "trunk", "primary"]]],
-      "paint": { "line-color": "#4A505C", "line-width": ["interpolate", ["linear"], ["zoom"], 9, 1, 16, 6] } },
-
-    { "id": "place-labels", "type": "symbol", "source": "wuhan", "source-layer": "places",
+      "paint": {
+        "fill-color": "__building__",
+        "fill-outline-color": "__building_edge__"
+      }
+    },
+    {
+      "id": "road-minor",
+      "type": "line",
+      "source": "wuhan",
+      "source-layer": "roads",
+      "filter": [
+        "in",
+        [
+          "get",
+          "kind"
+        ],
+        [
+          "literal",
+          [
+            "minor_road",
+            "service",
+            "path",
+            "pedestrian"
+          ]
+        ]
+      ],
+      "paint": {
+        "line-color": "__road_minor__",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          12,
+          0.6,
+          16,
+          2.4
+        ]
+      }
+    },
+    {
+      "id": "road-secondary",
+      "type": "line",
+      "source": "wuhan",
+      "source-layer": "roads",
+      "filter": [
+        "==",
+        [
+          "get",
+          "kind"
+        ],
+        "major_road"
+      ],
+      "paint": {
+        "line-color": "__road_secondary__",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          10,
+          0.8,
+          16,
+          4
+        ]
+      }
+    },
+    {
+      "id": "road-primary",
+      "type": "line",
+      "source": "wuhan",
+      "source-layer": "roads",
+      "filter": [
+        "in",
+        [
+          "get",
+          "kind"
+        ],
+        [
+          "literal",
+          [
+            "highway",
+            "trunk",
+            "primary"
+          ]
+        ]
+      ],
+      "paint": {
+        "line-color": "__road_primary__",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          9,
+          1,
+          16,
+          6
+        ]
+      }
+    },
+    {
+      "id": "place-labels",
+      "type": "symbol",
+      "source": "wuhan",
+      "source-layer": "places",
       "minzoom": 9,
       "layout": {
-        "text-field": ["coalesce", ["get", "name:zh-Hans"], ["get", "name"]],
-        "text-font": ["Noto Sans Regular"],
-        "text-size": ["interpolate", ["linear"], ["zoom"], 9, 11, 14, 14],
+        "text-field": [
+          "coalesce",
+          [
+            "get",
+            "name:zh-Hans"
+          ],
+          [
+            "get",
+            "name"
+          ]
+        ],
+        "text-font": [
+          "Noto Sans Regular"
+        ],
+        "text-size": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          9,
+          11,
+          14,
+          14
+        ],
         "text-letter-spacing": 0.05
       },
-      "paint": { "text-color": "#9BA0A8", "text-halo-color": "#0E0F11", "text-halo-width": 1.2 } },
-
-    { "id": "poi-labels", "type": "symbol", "source": "wuhan", "source-layer": "pois",
+      "paint": {
+        "text-color": "__label__",
+        "text-halo-color": "__label_halo__",
+        "text-halo-width": 1.2
+      }
+    },
+    {
+      "id": "poi-labels",
+      "type": "symbol",
+      "source": "wuhan",
+      "source-layer": "pois",
       "minzoom": 13,
       "layout": {
-        "text-field": ["coalesce", ["get", "name:zh-Hans"], ["get", "name"]],
-        "text-font": ["Noto Sans Regular"],
+        "text-field": [
+          "coalesce",
+          [
+            "get",
+            "name:zh-Hans"
+          ],
+          [
+            "get",
+            "name"
+          ]
+        ],
+        "text-font": [
+          "Noto Sans Regular"
+        ],
         "text-size": 11,
         "text-letter-spacing": 0.03
       },
-      "paint": { "text-color": "#7E848D", "text-halo-color": "#0E0F11", "text-halo-width": 1 } }
+      "paint": {
+        "text-color": "__poi_label__",
+        "text-halo-color": "__label_halo__",
+        "text-halo-width": 1
+      }
+    }
   ]
 }
