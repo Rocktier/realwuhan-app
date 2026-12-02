@@ -14,10 +14,11 @@ import AppKit
 /// hero photography; the river teal is reserved for "verified / open" states.
 ///
 /// Contrast (WCAG 2.1, normal text):
-/// - primary on canvas: 15.9:1 light / 16.1:1 dark
-/// - secondary on canvas: 6.4:1 light / 8.6:1 dark
-/// - tertiary on surface: 4.6:1 light / 6.1:1 dark
-/// - accent on canvas: 5.8:1 light / 6.4:1 dark
+/// - primary on canvas: 16.6:1 light / 17.1:1 dark
+/// - secondary on canvas: 6.4:1 light / 9.3:1 dark
+/// - tertiary on surface: 5.3:1 light / 5.7:1 dark
+/// - accent on canvas: 5.8:1 light / 6.3:1 dark
+/// - text on accent fill: 6.4:1 light / 6.3:1 dark
 public struct DesignSystem {
 
     /// A colour pair: one value per appearance. Declared once so SwiftUI and

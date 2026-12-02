@@ -118,6 +118,7 @@ struct FoodGuideView: View {
             }
         }
         .listStyle(.insetGrouped)
+        .modernListBackground()
         .navigationTitle(section.title)
     }
 

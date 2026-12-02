@@ -184,6 +184,7 @@ struct WeatherGuideView: View {
             }
         }
         .listStyle(.insetGrouped)
+        .modernListBackground()
         .navigationTitle(season.name)
     }
 

@@ -100,6 +100,7 @@ struct BookmarksListView: View {
         }
         #if os(iOS)
         .listStyle(.insetGrouped)
+        .modernListBackground()
         #endif
         .navigationTitle("Bookmarks")
         .onAppear { favVM.load() }

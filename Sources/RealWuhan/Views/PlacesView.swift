@@ -207,18 +207,19 @@ struct PlacesView: View {
             selectedPlace = place
         } label: {
             VStack(alignment: .leading, spacing: DesignSystem.Space.md) {
-                HStack(alignment: .firstTextBaseline) {
+                HStack(alignment: .top) {
                     VStack(alignment: .leading, spacing: 2) {
                         Text(place.name)
                             .font(DesignSystem.Typeface.headline)
                             .foregroundStyle(DesignSystem.textPrimary)
+                            .fixedSize(horizontal: false, vertical: true)
                         if let nameZh = place.nameZh, !nameZh.isEmpty {
                             Text(nameZh)
                                 .font(DesignSystem.Typeface.caption)
                                 .foregroundStyle(DesignSystem.textTertiary)
                         }
                     }
-                    Spacer()
+                    Spacer(minLength: DesignSystem.Space.sm)
                     Button {
                         favStore.toggle(FavoriteItem(
                             id: place.id,
@@ -235,14 +236,16 @@ struct PlacesView: View {
                             .contentShape(Rectangle())
                     }
                     .buttonStyle(.plain)
-                    if place.englishFriendly == true {
-                        Label("English OK", systemImage: "checkmark.seal.fill")
-                            .font(DesignSystem.Typeface.caption2.weight(.semibold))
-                            .foregroundStyle(DesignSystem.river)
-                            .padding(.horizontal, 8)
-                            .padding(.vertical, 4)
-                            .background(Capsule().fill(DesignSystem.riverSoft))
-                    }
+                }
+
+                if place.englishFriendly == true {
+                    Label("English OK", systemImage: "checkmark.seal.fill")
+                        .font(DesignSystem.Typeface.caption2.weight(.semibold))
+                        .foregroundStyle(DesignSystem.river)
+                        .padding(.horizontal, 9)
+                        .padding(.vertical, 4)
+                        .background(Capsule().fill(DesignSystem.riverSoft))
+                        .padding(.top, -DesignSystem.Space.xs)
                 }
 
                 HStack(spacing: DesignSystem.Space.xs) {

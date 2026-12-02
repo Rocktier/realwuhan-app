@@ -99,6 +99,7 @@ struct InternetGuideView: View {
             }
         }
         .listStyle(.insetGrouped)
+        .modernListBackground()
         .navigationTitle(section.title)
     }
 }
