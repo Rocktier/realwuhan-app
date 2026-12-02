@@ -55,6 +55,8 @@ Ship a fully offline iOS companion for travelers in Wuhan. The website is the ed
 - Completed (2026-12-02): article bodies split from one 20k-character `text` block into typed blocks (1167 headings, 1582 list rows, 59 tables preserved); all 345 photos compressed into the bundle as WebP with covers on list and featured cards; `lastChecked` extracted from the editor's opener.
 - Completed (2026-12-02): `content-manifest.json` no longer inlines article bodies (996KB -> 149KB); contentVersion 20261202, appVersion 1.0.
 - Completed (2026-12-02): itinerary ShareLink, body search with excerpts, extracted PlaceDetailView for search results, one-shot location, Dynamic Type instead of fixed font sizes, four new test suites.
-- Next: upload build 7 to App Store Connect with `docs/app-review-notes.md` pasted into the review notes, then confirm light/dark screenshots from CI.
+- Completed (2026-12-02, build 8): light/dark basemap palettes. Colour values in `scripts/wuhan-map-style.json` are `__token__` placeholders resolved by `MapPalette.forScheme`; the view reloads its style when `colorScheme` changes. Removed the redundant `addSource("wuhan-offline")` (no layer referenced it, and it dropped the source after a style swap).
+- Completed (2026-12-02): App Store screenshots are captured on a Pro Max device (1320x2868, 6.9") instead of the first available iPhone, and include a `places-map` target via the `-UITestMap` launch argument.
+- Next: upload build 8 to App Store Connect with `docs/app-review-notes.md` pasted into the review notes, then confirm the light/dark screenshots from CI.
 - Next: real-device check on iPhone SE (walk the 5 tabs offline, verify the PMTiles basemap renders from the flattened bundle path), then MVP requirement check against REALWUHAN_MVP_REQUIREMENTS.md.
-- Open: the basemap still uses the dark style in light mode; a light map style is the remaining visual inconsistency.
+- Open: map labels still request glyphs from `https://demotiles.maplibre.org`, so place names need a network round trip. Bundling a CJK glyph set is the remaining offline gap.

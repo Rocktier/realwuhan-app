@@ -88,13 +88,14 @@ raw simulator dumps.
 | 1 | Home with featured story | "101 stories from the street" |
 | 2 | Article body with photo | "Written on the ground, checked in person" |
 | 3 | Places list | "40 places with hours, tickets and metro exits" |
-| 4 | Place detail | "What locals actually pay with" |
-| 5 | Plan tab | "Build a trip, share it as text" |
-| 6 | Survival / metro | "Metro, phrases and arrival — no signal needed" |
+| 4 | Offline map | "The whole city, no signal required" |
+| 5 | Place detail | "What locals actually pay with" |
+| 6 | Plan tab | "Build a trip, share it as text" |
 
-Required sizes: 6.9" (1320×2868) and 6.5" (1284×2778). Simulator captures come
-out at 1206×2622 from the CI device, so they need to be placed on a canvas at
-the required size before upload.
+Required sizes: 6.9" (1320×2868) and 6.5" (1284×2778). The CI screenshot job
+now boots a Pro Max device, so `simctl` captures land at 1320×2868 and can be
+uploaded as-is. Raw captures still carry no captions — if a composed set is
+wanted later, the same files only need a caption band on top.
 
 ## Review notes
 
