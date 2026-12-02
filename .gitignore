@@ -34,3 +34,6 @@ Package.resolved
 *.bak-*/
 screenshots/
 reference/
+
+# CI artifacts downloaded locally for inspection
+.ci-artifacts/

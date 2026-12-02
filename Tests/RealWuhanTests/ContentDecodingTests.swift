@@ -2,23 +2,65 @@ import XCTest
 @testable import RealWuhan
 
 /// Regression tests for the P0 bugs that were fixed:
-/// 1. JSONDecoder must use .iso8601 date strategy
+/// 1. JSONDecoder must accept both ISO 8601 shapes (with and without
+///    fractional seconds), using the same decoder the app ships with
 /// 2. BodyBlock must tolerate missing `id` field
 /// 3. ArticleSummary must clean corrupted titles
 final class ContentDecodingTests: XCTestCase {
 
-    private static let decoder: JSONDecoder = {
-        let decoder = JSONDecoder()
-        let formatter = DateFormatter()
-        formatter.calendar = Calendar(identifier: .iso8601)
-        formatter.dateFormat = "yyyy-MM-dd'T'HH:mm:ss.SSSZ"
-        formatter.timeZone = TimeZone(secondsFromGMT: 0)
-        formatter.locale = Locale(identifier: "en_US_POSIX")
-        decoder.dateDecodingStrategy = .formatted(formatter)
-        return decoder
-    }()
+    /// Uses the production decoder so a formatter mismatch between app and
+    /// tests cannot hide behind a hand-rolled strategy again.
+    private static let decoder: JSONDecoder = ContentCoding.makeDecoder()
 
     // MARK: - Date decoding
+
+    func testProductionDecoderAcceptsFractionalSeconds() throws {
+        let json = """
+        {"generatedAt": "2026-08-08T04:22:09.815Z"}
+        """.data(using: .utf8)!
+
+        struct Probe: Codable { let generatedAt: Date }
+        let probe = try Self.decoder.decode(Probe.self, from: json)
+        let year = Calendar(identifier: .gregorian).component(.year, from: probe.generatedAt)
+        XCTAssertEqual(year, 2026)
+    }
+
+    func testProductionDecoderAcceptsPlainSeconds() throws {
+        let json = """
+        {"generatedAt": "2026-08-08T04:22:09Z"}
+        """.data(using: .utf8)!
+
+        struct Probe: Codable { let generatedAt: Date }
+        let probe = try Self.decoder.decode(Probe.self, from: json)
+        let year = Calendar(identifier: .gregorian).component(.year, from: probe.generatedAt)
+        XCTAssertEqual(year, 2026)
+    }
+
+    /// The bug that emptied the whole app: fractional-second timestamps in the
+    /// bundled package failed to decode, so every list silently became [].
+    func testBundledPackageDecodesWithContent() async {
+        let articles = await ContentClient.shared.bundledArticles()
+        let places = await ContentClient.shared.bundledPlaces()
+        let tips = await ContentClient.shared.bundledTips()
+        let manifest = await ContentClient.shared.bundledManifest()
+
+        XCTAssertNotNil(manifest, "bundled content-manifest.json failed to decode")
+        XCTAssertFalse(articles.isEmpty, "bundled articles.json decoded to zero items")
+        XCTAssertFalse(places.isEmpty, "bundled places.json decoded to zero items")
+        XCTAssertFalse(tips.isEmpty, "bundled tips.json decoded to zero items")
+    }
+
+    /// Resource lookup must find article bodies in both the versioned and the
+    /// flattened bundle layouts.
+    func testBundledArticleDetailResolves() async {
+        let articles = await ContentClient.shared.bundledArticles()
+        guard let first = articles.first else {
+            return XCTFail("no bundled articles to resolve")
+        }
+        let detail = await ContentClient.shared.bundledArticleDetail(slug: first.slug)
+        XCTAssertNotNil(detail, "article detail for \(first.slug) was not found in the bundle")
+        XCTAssertFalse(detail?.bodyBlocks.isEmpty ?? true, "article detail decoded without body blocks")
+    }
 
     func testManifestDecodesISO8601Dates() throws {
         let json = """

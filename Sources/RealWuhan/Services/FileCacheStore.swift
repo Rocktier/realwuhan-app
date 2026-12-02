@@ -45,16 +45,14 @@ final class FileCacheStore: CacheStoreProtocol, @unchecked Sendable {
 
     func save<T: Codable>(_ value: T, to fileURL: URL) throws {
         try fileManager.createDirectory(at: fileURL.deletingLastPathComponent(), withIntermediateDirectories: true)
-        let encoder = JSONEncoder()
-        encoder.dateEncodingStrategy = .iso8601
+        let encoder = ContentCoding.makeEncoder()
         let data = try encoder.encode(value)
         try data.write(to: fileURL, options: .atomic)
     }
 
     func load<T: Codable>(_ type: T.Type, from fileURL: URL) throws -> T {
         let data = try Data(contentsOf: fileURL)
-        let decoder = JSONDecoder()
-        decoder.dateDecodingStrategy = .iso8601
+        let decoder = ContentCoding.makeDecoder()
         return try decoder.decode(T.self, from: data)
     }
 

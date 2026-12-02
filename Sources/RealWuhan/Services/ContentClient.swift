@@ -5,13 +5,7 @@ actor ContentClient {
 
     nonisolated let decoder: JSONDecoder
 
-    init(
-        decoder: JSONDecoder = {
-            let decoder = JSONDecoder()
-            decoder.dateDecodingStrategy = .iso8601
-            return decoder
-        }()
-    ) {
+    init(decoder: JSONDecoder = ContentCoding.makeDecoder()) {
         self.decoder = decoder
     }
 
@@ -94,7 +88,14 @@ actor ContentClient {
                 return url
             }
         }
-        return Bundle.main.url(forResource: filename, withExtension: "json")
+        // The content folder is copied into the bundle as individual resources,
+        // so `articles/<slug>.json` lands at the bundle root as `<slug>.json`.
+        // Try the versioned layout first, then the flat one.
+        if let url = Bundle.main.url(forResource: filename, withExtension: "json") {
+            return url
+        }
+        let leaf = (filename as NSString).lastPathComponent
+        return Bundle.main.url(forResource: leaf, withExtension: "json")
     }
 
     private func fetchLocalWrapperList<T: Codable>(_ filename: String) -> [T]? {
