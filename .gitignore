@@ -37,3 +37,6 @@ reference/
 
 # CI artifacts downloaded locally for inspection
 .ci-artifacts/
+
+# Local screenshots pulled from CI for review
+docs/screenshots/
