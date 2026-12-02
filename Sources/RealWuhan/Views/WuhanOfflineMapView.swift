@@ -68,13 +68,16 @@ struct WuhanOfflineMapView: UIViewRepresentable {
     /// buildings, labels). The template lives in scripts/wuhan-map-style.json;
     /// the PMTiles path and the palette tokens are substituted here, then the
     /// result is written to the caches directory so MapLibre can load it from a
-    /// file URL. The PMTiles source is declared with the `pmtiles://<absolute-path>`
-    /// scheme supported by MapLibre Native.
+    /// file URL.
+    ///
+    /// MapLibre reads local archives only for the `pmtiles://file://<path>`
+    /// scheme — `pmtiles://<path>` is parsed as a remote fetch and fails with
+    /// "PMTiles header response has no data", which leaves the map blank.
     static func styleURL(for scheme: ColorScheme) -> URL? {
         guard let template = Self.styleTemplate() else { return nil }
         guard let pmtiles = bundledPMTilesURL() else { return nil }
         let palette = MapPalette.forScheme(scheme)
-        var style = template.replacingOccurrences(of: "PLACEHOLDER_PMTILES_PATH", with: pmtiles.path)
+        var style = template.replacingOccurrences(of: "PLACEHOLDER_PMTILES_PATH", with: "file://" + pmtiles.path)
         for (token, hex) in palette.tokens {
             style = style.replacingOccurrences(of: token, with: hex)
         }
