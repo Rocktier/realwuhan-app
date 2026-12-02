@@ -87,7 +87,11 @@ struct PlacesView: View {
             .searchable(text: $viewModel.searchQuery, prompt: "Search places")
             #endif
             .task { await viewModel.load() }
-            .onAppear { locationService.requestPermission() }
+            .onAppear {
+                // UI tests capture screenshots; a system alert would cover them.
+                guard !ProcessInfo.processInfo.arguments.contains("-UITestSkipLocationPrompt") else { return }
+                locationService.requestPermission()
+            }
             .toolbar {
                 #if os(iOS)
                 ToolbarItem(placement: .topBarTrailing) {

@@ -11,7 +11,7 @@ configs:
 settings:
   base:
     MARKETING_VERSION: "1.0"
-    CURRENT_PROJECT_VERSION: "4"
+    CURRENT_PROJECT_VERSION: "5"
     SWIFT_VERSION: "5.0"
     SWIFT_STRICT_CONCURRENCY: minimal
     TARGETED_DEVICE_FAMILY: "1,2"
@@ -40,7 +40,7 @@ targets:
       properties:
         CFBundleIconName: AppIcon
         CFBundleShortVersionString: "1.0"
-        CFBundleVersion: "4"
+        CFBundleVersion: "5"
         ITSAppUsesNonExemptEncryption: false
         NSLocationWhenInUseUsageDescription: Shows how far each place is from you and sorts nearby places first. Location is used only in the foreground and is never transmitted.
         UILaunchScreen: {}

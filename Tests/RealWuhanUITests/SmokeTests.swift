@@ -9,7 +9,11 @@ final class SmokeTests: XCTestCase {
     func testLaunchAndAllTabsRender() {
         continueAfterFailure = false
         let app = XCUIApplication()
-        app.launchArguments += ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+        app.launchArguments += [
+            "-AppleLanguages", "(en)",
+            "-AppleLocale", "en_US",
+            "-UITestSkipLocationPrompt",
+        ]
         app.launch()
 
         // Places asks for location on first appearance; dismiss the system alert

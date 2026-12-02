@@ -78,23 +78,31 @@ actor ContentClient {
     }
 
     nonisolated func latestBundledContentURL(for filename: String) -> URL? {
+        // Callers pass either `content-manifest` or `articles.json`, and article
+        // bodies as `articles/<slug>`. Normalise before touching the bundle so a
+        // name that already carries the extension is not doubled to `.json.json`.
+        var name = filename
+        if name.hasSuffix(".json") {
+            name = String(name.dropLast(".json".count))
+        }
+
         let candidates = (try? FileManager.default.contentsOfDirectory(at: Bundle.main.resourceURL!, includingPropertiesForKeys: nil)) ?? []
         let versioned = candidates
             .filter { $0.hasDirectoryPath && $0.lastPathComponent.hasPrefix("v") }
             .sorted { $0.lastPathComponent > $1.lastPathComponent }
         for folder in versioned {
-            let url = folder.appendingPathComponent(filename).appendingPathExtension("json")
+            let url = folder.appendingPathComponent(name).appendingPathExtension("json")
             if FileManager.default.fileExists(atPath: url.path) {
                 return url
             }
         }
+
         // The content folder is copied into the bundle as individual resources,
         // so `articles/<slug>.json` lands at the bundle root as `<slug>.json`.
-        // Try the versioned layout first, then the flat one.
-        if let url = Bundle.main.url(forResource: filename, withExtension: "json") {
+        if let url = Bundle.main.url(forResource: name, withExtension: "json") {
             return url
         }
-        let leaf = (filename as NSString).lastPathComponent
+        let leaf = (name as NSString).lastPathComponent
         return Bundle.main.url(forResource: leaf, withExtension: "json")
     }
 
