@@ -69,12 +69,14 @@ No tracking. No advertising. No account.
 |---|---|
 | Support URL | `https://realwuhan.com/about.html` |
 | Marketing URL | `https://realwuhan.com` |
-| Privacy Policy URL | `https://realwuhan.com/app-privacy.html` |
+| Privacy Policy URL | `https://rocktier.github.io/realwuhan-app/privacy.html` |
 
-The App privacy policy is a dedicated page that states the app collects no
-personal data, makes no HTTP requests, and only reads a single location fix in
-memory when permission is granted. The site-wide `/privacy-policy.html` covers
-the website (analytics and ads) and must not be used for the app.
+Use the GitHub Pages URL for submission: it is live and states the app collects
+no personal data. `https://realwuhan.com/app-privacy.html` is the long-term
+home for the same page (source in the site repo), but the site deploy is
+blocked on an expired Vercel CLI token; switch the ASC URL once it is live.
+The site-wide `/privacy-policy.html` covers the website (analytics and ads)
+and must not be used for the app.
 
 ## Category and rating
 
