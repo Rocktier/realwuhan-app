@@ -153,7 +153,7 @@ def main():
          "PLACES", "Know before\nyou go.",
          "Hours, tickets, metro exits and which cards locals actually use.",
          [(1, "English OK badge", 200, 420, 600, 300),
-          (2, "Payment methods", 260, 690, 640, 800)]),
+          (2, "Payment methods", 265, 600, 640, 720)]),
         ("04-map", raw("places-map"),
          "OFFLINE MAP", "The whole city\nin your pocket.",
          "Streets, rivers and English place names render with no network.",
