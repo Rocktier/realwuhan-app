@@ -42,6 +42,7 @@ struct HomeView: View {
     @StateObject private var favVM = FavoritesViewModel()
     @Binding var tabSelection: ContentView.Tab
     @State private var results = SearchViewModel.SearchResults(articles: [], places: [], tips: [])
+    @State private var selectedTip: Tip?
 
     var body: some View {
         NavigationStack {
@@ -55,9 +56,18 @@ struct HomeView: View {
         .task {
             await searchVM.load()
             results = searchVM.search(searchVM.searchText)
+            favVM.load()
         }
         .onChange(of: searchVM.searchText) { _, newValue in
             results = searchVM.search(newValue)
+        }
+        .onChange(of: favStore.items.count) { _, _ in
+            favVM.load()
+        }
+        .sheet(item: $selectedTip) { tip in
+            NavigationStack {
+                TipDetailView(tip: tip)
+            }
         }
     }
 
@@ -101,7 +111,7 @@ struct HomeView: View {
                                 Text(place.name)
                                     .font(DesignSystem.Typeface.subheadline.weight(.medium))
                                     .foregroundStyle(DesignSystem.textPrimary)
-                                Text("\(place.category) · \(place.district)")
+                                Text("\(PlaceCategory.displayName(place.category)) · \(place.district)")
                                     .font(DesignSystem.Typeface.caption)
                                     .foregroundStyle(DesignSystem.textTertiary)
                             }
@@ -112,15 +122,26 @@ struct HomeView: View {
             if !results.tips.isEmpty {
                 Section("Tips") {
                     ForEach(results.tips) { tip in
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text(tip.title)
-                                .font(DesignSystem.Typeface.subheadline.weight(.medium))
-                                .foregroundStyle(DesignSystem.textPrimary)
-                            Text(tip.body)
-                                .font(DesignSystem.Typeface.caption)
-                                .foregroundStyle(DesignSystem.textTertiary)
-                                .lineLimit(2)
+                        Button {
+                            selectedTip = tip
+                        } label: {
+                            HStack(spacing: DesignSystem.Space.sm) {
+                                VStack(alignment: .leading, spacing: 2) {
+                                    Text(tip.title)
+                                        .font(DesignSystem.Typeface.subheadline.weight(.medium))
+                                        .foregroundStyle(DesignSystem.textPrimary)
+                                    Text(tip.body)
+                                        .font(DesignSystem.Typeface.caption)
+                                        .foregroundStyle(DesignSystem.textTertiary)
+                                        .lineLimit(2)
+                                }
+                                Spacer(minLength: 0)
+                                Image(systemName: "chevron.right")
+                                    .font(.caption2.weight(.semibold))
+                                    .foregroundStyle(DesignSystem.textTertiary)
+                            }
                         }
+                        .buttonStyle(.plain)
                     }
                 }
             }
@@ -181,6 +202,17 @@ struct HomeView: View {
 
     @ViewBuilder
     private func featuredCard(_ article: ArticleSummary) -> some View {
+        NavigationLink {
+            ArticleDetailView(article: article)
+        } label: {
+            featuredCardContent(article)
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier("featuredCard")
+    }
+
+    @ViewBuilder
+    private func featuredCardContent(_ article: ArticleSummary) -> some View {
         VStack(alignment: .leading, spacing: DesignSystem.Space.md) {
             if let cover = article.images?.first {
                 BundledArticleImage(path: cover.src, alt: cover.alt)
@@ -223,16 +255,12 @@ struct HomeView: View {
 
                 Spacer()
 
-                if let url = ContentClient.shared.canonicalURL(for: article) {
-                    Link(destination: url) {
-                        HStack(spacing: 4) {
-                            Text("Read the guide")
-                            Image(systemName: "arrow.up.right")
-                        }
-                        .font(DesignSystem.Typeface.caption.weight(.semibold))
-                        .foregroundStyle(DesignSystem.accent)
-                    }
+                HStack(spacing: 4) {
+                    Text("Read the story")
+                    Image(systemName: "chevron.right")
                 }
+                .font(DesignSystem.Typeface.caption.weight(.semibold))
+                .foregroundStyle(DesignSystem.accent)
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -330,29 +358,18 @@ struct HomeView: View {
                 VStack(alignment: .leading, spacing: DesignSystem.Space.md) {
                     ForEach(favStore.recentItems) { item in
                         HStack(spacing: DesignSystem.Space.sm) {
-                            Image(systemName: iconForFavoriteType(item.type))
-                                .font(.caption)
-                                .foregroundStyle(DesignSystem.textTertiary)
-                                .frame(width: 20)
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text(item.title)
-                                    .font(DesignSystem.Typeface.subheadline.weight(.medium))
-                                    .foregroundStyle(DesignSystem.textPrimary)
-                                    .lineLimit(1)
-                                Text(item.summary)
-                                    .font(DesignSystem.Typeface.caption)
-                                    .foregroundStyle(DesignSystem.textTertiary)
-                                    .lineLimit(1)
-                            }
-                            Spacer()
+                            bookmarkDestination(item)
                             Button {
                                 favStore.remove(item.id)
                             } label: {
                                 Image(systemName: "xmark")
                                     .font(.caption2)
                                     .foregroundStyle(DesignSystem.textTertiary)
+                                    .frame(width: 36, height: 36)
+                                    .contentShape(Rectangle())
                             }
                             .buttonStyle(.plain)
+                            .accessibilityLabel("Remove bookmark")
                         }
                     }
 
@@ -370,6 +387,57 @@ struct HomeView: View {
                 .nothingCard()
             }
         }
+    }
+
+    /// Home bookmarks used to be display-only rows. Resolve each favourite back
+    /// to the bundled item and push the same detail screen the tab uses.
+    @ViewBuilder
+    private func bookmarkDestination(_ item: FavoriteItem) -> some View {
+        if let article = favVM.article(for: item) {
+            NavigationLink {
+                ArticleDetailView(article: article)
+            } label: {
+                bookmarkLabel(item)
+            }
+            .buttonStyle(.plain)
+        } else if let place = favVM.place(for: item) {
+            NavigationLink {
+                PlaceDetailView(place: place)
+            } label: {
+                bookmarkLabel(item)
+            }
+            .buttonStyle(.plain)
+        } else if let tip = favVM.tip(for: item) {
+            NavigationLink {
+                TipDetailView(tip: tip)
+            } label: {
+                bookmarkLabel(item)
+            }
+            .buttonStyle(.plain)
+        } else {
+            bookmarkLabel(item)
+        }
+    }
+
+    private func bookmarkLabel(_ item: FavoriteItem) -> some View {
+        HStack(spacing: DesignSystem.Space.sm) {
+            Image(systemName: iconForFavoriteType(item.type))
+                .font(.caption)
+                .foregroundStyle(DesignSystem.textTertiary)
+                .frame(width: 20)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(item.title)
+                    .font(DesignSystem.Typeface.subheadline.weight(.medium))
+                    .foregroundStyle(DesignSystem.textPrimary)
+                    .lineLimit(1)
+                Text(item.summary)
+                    .font(DesignSystem.Typeface.caption)
+                    .foregroundStyle(DesignSystem.textTertiary)
+                    .lineLimit(1)
+            }
+            Spacer(minLength: 0)
+        }
+        .contentShape(Rectangle())
     }
 
     private func iconForFavoriteType(_ type: FavoriteItem.FavoriteType) -> String {

@@ -1,15 +1,27 @@
 import SwiftUI
+#if canImport(UIKit)
+import UIKit
+#endif
 
 /// Place detail, extracted so search results and the Plan tab can push the same
 /// screen instead of duplicating the layout.
 struct PlaceDetailView: View {
     let place: Place
     @Environment(\.openURL) private var openURL
+    @StateObject private var tripVM = TripViewModel()
+    @State private var showingTaxiCard = false
+    @State private var showingAddToTrip = false
+    @State private var showingMap = false
+    @State private var copiedAddress = false
+
+    private var chineseName: String {
+        place.nameZh?.isEmpty == false ? place.nameZh! : place.name
+    }
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: DesignSystem.Space.lg) {
-                Text(place.category.capitalized)
+                Text(PlaceCategory.displayName(place.category))
                     .font(DesignSystem.Typeface.overline)
                     .tracking(1.2)
                     .foregroundStyle(DesignSystem.textTertiary)
@@ -24,6 +36,8 @@ struct PlaceDetailView: View {
                         .font(DesignSystem.Typeface.subheadline)
                         .foregroundStyle(DesignSystem.textTertiary)
                 }
+
+                actionPanel
 
                 VStack(alignment: .leading, spacing: DesignSystem.Space.sm) {
                     Label(place.address, systemImage: "mappin.circle.fill")
@@ -81,7 +95,7 @@ struct PlaceDetailView: View {
                 Button {
                     openMaps(for: place)
                 } label: {
-                    Label("Open in Maps", systemImage: "map")
+                    Label("Open in Apple Maps", systemImage: "map")
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, 14)
                 }
@@ -98,6 +112,91 @@ struct PlaceDetailView: View {
         .modernListBackground()
         .navigationTitle(place.name)
         .navigationBarTitleDisplayMode(.inline)
+        .task { tripVM.loadTrips() }
+        .fullScreenCover(isPresented: $showingTaxiCard) {
+            TaxiCardView(place: place)
+        }
+        .sheet(isPresented: $showingAddToTrip) {
+            AddToTripSheet(place: place, viewModel: tripVM)
+        }
+        .navigationDestination(isPresented: $showingMap) {
+            PlaceOnOfflineMapView(place: place)
+        }
+    }
+
+    // MARK: - On-the-ground actions
+
+    /// The three things a traveller needs while standing on the pavement:
+    /// show the name to a driver, paste the address into a ride-hailing app,
+    /// and put the place into today's plan.
+    private var actionPanel: some View {
+        VStack(spacing: DesignSystem.Space.sm) {
+            Button {
+                showingTaxiCard = true
+            } label: {
+                Label("Show to driver", systemImage: "car.fill")
+                    .font(DesignSystem.Typeface.headline)
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 14)
+                    .background(
+                        RoundedRectangle(cornerRadius: DesignSystem.Radius.md, style: .continuous)
+                            .fill(DesignSystem.accent)
+                    )
+                    .foregroundStyle(DesignSystem.textOnAccent)
+            }
+            .buttonStyle(.plain)
+            .accessibilityHint("Opens a full-screen card with the Chinese name and address")
+
+            HStack(spacing: DesignSystem.Space.sm) {
+                actionButton(
+                    title: copiedAddress ? "Copied" : "Copy name",
+                    icon: copiedAddress ? "checkmark" : "doc.on.doc"
+                ) {
+                    copyChineseName()
+                }
+                actionButton(title: "Add to Trip", icon: "calendar.badge.plus") {
+                    showingAddToTrip = true
+                }
+                actionButton(title: "Offline map", icon: "map") {
+                    showingMap = true
+                }
+            }
+        }
+        .padding(DesignSystem.Space.md)
+        .nothingCard()
+    }
+
+    private func actionButton(title: String, icon: String, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            VStack(spacing: 5) {
+                Image(systemName: icon)
+                    .font(.body.weight(.medium))
+                Text(title)
+                    .font(DesignSystem.Typeface.caption)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.8)
+            }
+            .frame(maxWidth: .infinity)
+            .padding(.vertical, DesignSystem.Space.sm)
+            .background(
+                RoundedRectangle(cornerRadius: DesignSystem.Radius.sm, style: .continuous)
+                    .fill(DesignSystem.surfaceMuted)
+            )
+            .foregroundStyle(DesignSystem.textSecondary)
+        }
+        .buttonStyle(.plain)
+    }
+
+    private func copyChineseName() {
+        #if canImport(UIKit)
+        UIPasteboard.general.string = chineseName
+        UIImpactFeedbackGenerator(style: .medium).impactOccurred()
+        #endif
+        withAnimation { copiedAddress = true }
+        Task {
+            try? await Task.sleep(nanoseconds: 1_600_000_000)
+            withAnimation { copiedAddress = false }
+        }
     }
 
     @ViewBuilder
@@ -148,5 +247,18 @@ struct PlaceDetailView: View {
         if let url = components.url {
             openURL(url)
         }
+    }
+}
+
+/// One-place offline map. Pushed from the detail screen so "Offline map" never
+/// hands the traveller off to a network map.
+struct PlaceOnOfflineMapView: View {
+    let place: Place
+
+    var body: some View {
+        WuhanOfflineMapView(places: [place], focus: place) { _ in }
+            .ignoresSafeArea(edges: .bottom)
+            .navigationTitle(place.name)
+            .navigationBarTitleDisplayMode(.inline)
     }
 }

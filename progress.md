@@ -1,6 +1,44 @@
 # 进度日志：RealWuhan iOS App
 
+## 会话：2026-12-04
+
+### 阶段：接手 Google 分析结论与修复 build 9 上传失败
+- **状态：** in_progress
+- **执行的操作：**
+  1. 读取 Google/Antigravity 在 2026-12-03 23:21—23:27 产出的产品对标分析（对话 `0c4e8205-2f0b-41a8-8cce-798f6b81fe95`，结论与 `docs/product-benchmark-audit.md` 一致）：亮点是真离线架构、编辑部视觉、本地化字段；差距是站内跳转断链、缺打车大字卡/复制中文地址、Survival 过载、Places 分类与距离粗糙、地图无底部浮层、Plan 无模板。
+  2. 查 release run `47140969446`（build 9）：`failure`，Archive 阶段报 `"RealWuhan" requires a provisioning profile. Select a provisioning profile in the Signing & Capabilities editor.` 根因是 runner 上空无 profile，手工指定的 UUID `916648bf-7e7b-4a8f-98ab-650834663bbf` 在临时机器上不存在，`PROVISIONING_PROFILE=<uuid>` 无法命中。
+  3. 修复：`release.yml` 改为 `CODE_SIGN_STYLE=Automatic` + `CODE_SIGN_IDENTITY="Apple Distribution"` + `DEVELOPMENT_TEAM=7384875SK5`，由 `-allowProvisioningUpdates` 用 ASC API key 自动取证书与描述文件；exportOptions 加 `signingStyle=automatic`。`project.yml` 升 build 10。
+  4. commit `4d4b602` 已推 main，触发 release run `47154509672`（build 10），等待结果。
+- **创建/修改的文件：** `.github/workflows/release.yml`、`project.yml`、`progress.md`、`task_plan.md`、`findings.md`
+- **未决：** build 10 是否能自动创建/命中 App Store 分发证书；若报证书数量上限，改走预置 p12 secret 方案。
+
+### 阶段：P0 核心闭环与现场交互（2026-12-04）
+- **状态：** in_progress（代码完成，等 CI）
+- **执行的操作：**
+  1. `HomeView`：`featuredCard` 外包 `NavigationLink` 到 `ArticleDetailView`；卡片底部外链 `Link` 改为不可点的 “Read the story ›”；收藏行按类型解析后跳文章/地点/贴士详情；搜索 Tips 改为 `TipDetailView` sheet。
+  2. 新增 `TipDetailView`（贴士全文 + 收藏）、`TaxiCardView`（黑底全屏中文大字、中文语音、复制）、`AddToTripSheet`（按行程与日期添加）、`PlaceOnOfflineMapView`（单点离线地图，地图新增 `focus` 参数）。
+  3. `PlaceDetailView`：新增 “Show to driver” 主按钮 + Copy name / Add to Trip / Offline map 三个次级按钮，复制带触觉反馈与 1.6s 状态回显。
+  4. 新增 `PlaceCategory` 映射，`PlacesView` 分类 chips、地点卡片、搜索与详情统一显示 `Food Streets` 这类可读标签；`BookmarksListView` 行也可跳转。
+- **创建/修改的文件：** `HomeView.swift`、`PlaceDetailView.swift`、`BookmarksListView.swift`、`PlacesView.swift`、`WuhanOfflineMapView.swift`、`FavoritesViewModel.swift`、`TipDetailView.swift`、`TaxiCardView.swift`、`AddToTripSheet.swift`、`PlaceCategory.swift`
+- **未决：** CI 编译/单测结果；UI 截图未覆盖新按钮。
+
 ## 会话：2026-12-03
+
+### 当日工程执行记录（15:40-23:38，按时间）
+- **状态：** 主体工作已完成；Release run `47140969446` 已触发但结果未确认，用户要求暂停后台轮询，停在此处。
+- **用户约束：** 不做 Xcode，全部走 CI；ASC 已注册过；上传前先按台账核对；截图不要裸 App 截图，要做带标注/注释的主流说明类宣传图；今天到此暂停，不继续上传或重跑 CI。
+- **执行的操作：**
+  1. 15:40 收口官方 Protomaps 样式 CI：run `46912652777`（commit `d7370c0`）Build Release+IPA 与 Build & Test 通过，UI Screenshots 因 macOS arm64 runner 容量失败（"job was not acquired by Runner"），非代码问题；IPA artifact `15624256934` 落地为 `~/Downloads/RealWuhan-1.0-8.ipa`（1.0 / build 8 / app.realwuhan.offline，27MB）。核验 bundle 内 `map/wuhan-light.json`、`wuhan-dark.json` 各 71 层，glyphs/sprite 均走本地 `asset://map/...`，11 层使用 `name:en`，ODbL attribution 按钮恢复。
+  2. 16:06 commit `5b866f3`：修复 PMTiles 路径重复拼接。官方模板已含 `pmtiles://file://PLACEHOLDER`，Swift 侧原来又补 `file://`，拼成 `pmtiles://file://file:///var/...`，导致地图空白；改为只替换绝对路径。CI run `47063553177` 全绿，浅色/深色英文标注截图确认道路、长江、街区、Jiang'an / Jianghan / Wuhan / Wuchang / Qingshan / Hongshan / G107 与本地名双行标注全部渲染，© OpenStreetMap 可见。产物 `~/Downloads/RealWuhan-map-light-en.png`、`~/Downloads/RealWuhan-map-dark-en.png`。
+  3. 22:19 commit `3a1afc7`：补齐上传前工程链路。CI 截图统一 Pro Max 1320×2868（6.9"），新增 `-UITestMap` 与 `-UITestSeedTrip`，截图目标扩为 `home / stories / places / places-map / survival / plan`；`TripViewModel` 注入预置行程让 Plan 页非空；新增 `scripts/compose-store-screenshots.py`（Pillow 合成标题、编号 callout、引线、底部说明）生成 6 张带标注宣传图 `~/Downloads/RealWuhan-AppStore-Screenshots/01-home.png` … `06-plan.png`；新增 `scripts/asc_api.py`（ASC API JWT 查询 builds）；新增 `.github/workflows/release.yml`（CI archive/export/upload 到 ASC）；`project.yml` 升 build 9；更新 `docs/app-store/listing.md`。
+  4. 22:31-22:56 commits `c7f2263` / `697d716` / `6503c69`：Vercel token 过期且 API 不可达，改走 GitHub Pages 发布 App 隐私页。新增 `docs/privacy.html`、`docs/index.html`、`.github/workflows/pages.yml`；Listing 的 Privacy URL 改成线上可访问的 `https://rocktier.github.io/realwuhan-app/privacy.html`，已验证 200。明确 `/privacy-policy.html` 是网站隐私政策，不能用于 App。
+  5. 22:56 commit `65926fe`：微调宣传图 payment callout，使其与卡片徽章对齐。
+  6. 23:07 commit `283abce`：修复 ASC export 90713/90022/90023/90474。重写 `AppIcon.appiconset/Contents.json`，生成 `icon-120/152/167/180/1024.png`；`project.yml` 设置 `TARGETED_DEVICE_FAMILY: "1"`，限定 iPhone、移除 iPad 方向要求。
+  7. 23:21-23:38 commit `547742c`：按台账核对 ASC，确认 App ID `6835152760`、team `7384875SK5`、Key `72YZB3ALG2`、已有 build 1/2/3；对 `release.yml` 改为复用已有 development provisioning profile UUID `916648bf-7e7b-4a8f-98ab-650834663bbf`，避免自动新建证书。触发 release run `47140969446`（build 9），随后用户叫停后台轮询，结果留待下次先查。
+  8. 23:21-23:38 同步完成只读产品对标审计：审查 `PLAN.md`、`README.md`、`REALWUHAN_MVP_REQUIREMENTS.md`、`docs/app-store/listing.md` 与核心 SwiftUI 源码/截图，产出 `docs/product-benchmark-audit.md`，并建立 `task_plan.md`、`findings.md`、`progress.md` 三本台账，更新 `PLAN.md`。
+- **创建/修改的文件：** `Sources/RealWuhan/Views/WuhanOfflineMapView.swift`、`Sources/RealWuhan/ViewModels/TripViewModel.swift`、`.github/workflows/ci.yml`、`.github/workflows/release.yml`、`.github/workflows/pages.yml`、`project.yml`、`scripts/asc_api.py`、`scripts/compose-store-screenshots.py`、`docs/app-store/listing.md`、`docs/privacy.html`、`docs/index.html`、`RealWuhan/Assets.xcassets/AppIcon.appiconset/*`、`docs/product-benchmark-audit.md`、`PLAN.md`、`task_plan.md`、`findings.md`、`progress.md`。
+- **关键交付：** build 8 IPA、浅/深色英文标注地图截图、6 张带标注 App Store 宣传图、线上隐私页、CI release 上传链路、ASC API 查询脚本、产品对标审计与三本台账。
+- **未决：** `47140969446` 的 build 9 是否成功上传 ASC；如失败，先看日志中的签名/profile/export 报错，不要重启旧轮询。上传成功后才填 `docs/app-review-notes.md` 并提交审核。
 
 ### 阶段 1 & 2：App Store 头部产品对标审计与台账建立
 - **状态：** complete
@@ -26,18 +64,28 @@
 ## 测试结果
 | 测试 | 输入 | 预期结果 | 实际结果 | 状态 |
 |------|------|---------|---------|------|
+| CI 官方 Protomaps 样式 | run `46912652777` / `d7370c0` | IPA、单测、截图全绿 | IPA 与单测绿；UI Screenshots 因 runner 容量失败，非代码 | 部分通过 |
+| PMTiles 路径修复 | run `47063553177` / `5b866f3` | 地图浅/深色英文标注可见 | 三个 job 全绿，截图确认英文与本地名双行标注、attribution 可见 | 通过 |
+| App Store 宣传图合成 | CI 1320×2868 截图 + `compose-store-screenshots.py` | 6 张带标题/callout 的说明图 | 输出 `01-home.png` … `06-plan.png` | 通过 |
+| GitHub Pages 隐私页 | `/privacy.html` | ASC 可访问 | 线上 200；Listing 已改该 URL | 通过 |
+| Release 上传 | run `47140969446` / build 9 | build 9 出现在 ASC | 已触发，用户叫停轮询，结果待确认 | 未完成 |
 | 本次为只读架构审计与台账建立 | - | 未修改 Swift 源码 | 仅新增/更新 Markdown 台账文件 | 通过 |
 
 ## 错误日志
 | 时间戳 | 错误 | 尝试次数 | 解决方案 |
 |--------|------|---------|---------|
+| 12-03 15:40 | UI Screenshots job "The job was not acquired by Runner" | 1 | 判定为 macOS arm64 容量问题，重跑；不是代码错误 |
+| 12-03 16:06 | 地图空白：`pmtiles://file://file:///var/...` | 2 | 模板已含 `file://`，Swift 只替换绝对路径，不再重复拼前缀 |
+| 12-03 22:30 | Vercel token 过期且 API 不可达 | 1 | 改走仓库 GitHub Pages，`docs/privacy.html` 已 200 |
+| 12-03 23:07 | ASC export 90713 / 90022 / 90023 / 90474 | 2 | 补齐 AppIcon 5 个尺寸、`TARGETED_DEVICE_FAMILY: "1"` 限定 iPhone |
+| 12-03 23:38 | Archive 阶段自动新建证书/profile 风险 | 1 | `release.yml` 复用已存在 profile UUID，不再让 `-allowProvisioningUpdates` 扩容 |
 | - | 无 | - | - |
 
 ## 五问重启检查
 | 问题 | 答案 |
 |------|------|
-| 我在哪里？ | 阶段 2（上架准备与真机验证），已完成产品对标审计与台账初始化 |
-| 我要去哪里？ | 完成 Build 8 提审与真机走查，随后执行阶段 3（P0 核心闭环改造） |
+| 我在哪里？ | 阶段 2（上架准备与真机验证）。今天已完成地图验证、6 张带标注宣传图、隐私页、CI release 上传链路；停在 build 9 上传结果确认前 |
+| 我要去哪里？ | 下次先查 release run `47140969446` 结论；若 build 9 已在 ASC，填审核备注并提交审核，再做 iPhone SE 离线走查；之后才启动 P0 改造 |
 | 目标是什么？ | 将 RealWuhan 打造为无网零摩擦的武汉随身现场工具并完成 App Store 上架 |
-| 我学到了什么？ | 离线底图与内容基线扎实，最大短板在站内跳转断链与现场打车/出示大字卡缺失（见 `findings.md`） |
-| 我做了什么？ | 完成代码与截图审计，沉淀 `docs/product-benchmark-audit.md` 及三本台账 |
+| 我学到了什么？ | 今天最大坑是官方 Protomaps 模板已带 `pmtiles://file://`，只缺绝对路径替换；ASC export 需要完整图标与 iPhone-only 设备族；用户明确不要裸 App 截图，宣传图必须带标注 |
+| 我做了什么？ | 完成 build 8 IPA、浅/深色英文地图截图、6 张标注宣传图、GitHub Pages 隐私页、release CI、AppIcon/设备族修复、profile 复用、产品对标审计与三本台账；后台轮询已停止，未继续操作 |

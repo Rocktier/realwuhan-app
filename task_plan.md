@@ -10,7 +10,7 @@
 
 ## 下一步
 
-完成 Build 8 上传 App Store Connect 并在 iPhone SE 真机离线走查 5 个 Tab，随后启动阶段 3（P0 核心闭环与现场交互改造）。
+查 release run `47154509672`（build 10，签名已改自动）的结论。成功则确认 ASC 出现 build 10，贴 `docs/app-review-notes.md` 提交审核；失败先看是证书数量上限还是 API key 权限，不要退回手工 profile UUID。上传确认后才启动阶段 3（P0 核心闭环）。
 
 ## 当前阶段
 
@@ -25,17 +25,17 @@
 - **状态：** complete
 
 ### 阶段 2：App Store 上架与真机验收
-- [ ] 上传 Build 8 至 App Store Connect 并填入 `docs/app-review-notes.md`
-- [ ] 确认 CI 生成的 6.9"（1320×2868）明暗双模式截图
+- [x] 确认 CI 生成的 6.9"（1320×2868）明暗双模式与地图截图，并合成 6 张带标题/callout 的 App Store 宣传图
+- [ ] 确认 release run `47154509672`（build 10）已把包上传 App Store Connect，并填入 `docs/app-review-notes.md`
 - [ ] iPhone SE 真机离线走查 5 个 Tab 与 PMTiles 底图渲染，核对 `REALWUHAN_MVP_REQUIREMENTS.md`
-- **状态：** in_progress
+- **状态：** in_progress（build 9 签名失败已修，build 10 重跑中）
 
 ### 阶段 3：P0 核心闭环与现场交互补齐
-- [ ] `HomeView` 的 `featuredCard` 改为 `NavigationLink` 跳转 `ArticleDetailView`（消除离线跳 Safari 断链）
-- [ ] `HomeView` 的 `Bookmarks` 列表项与全局搜索 `Tips` 结果支持点击直达详情
-- [ ] `PlaceDetailView` 补齐：Taxi Card（全屏大字中文名 + 中文地址 + 朗读）、一键复制中文地址、`Add to Trip`、`Show on Offline Map`
-- [ ] `PlacesView` 清洗分类显示名称（如 `Food-Street` → `Food Streets`），定位授权后在卡片展示距当前位置距离
-- **状态：** pending
+- [x] `HomeView` 的 `featuredCard` 改为 `NavigationLink` 跳转 `ArticleDetailView`（消除离线跳 Safari 断链）
+- [x] `HomeView` 的 `Bookmarks` 列表项与全局搜索 `Tips` 结果支持点击直达详情
+- [x] `PlaceDetailView` 补齐：Taxi Card（全屏大字中文名 + 中文地址 + 朗读）、一键复制中文名、`Add to Trip`、`Show on Offline Map`
+- [x] `PlacesView` 清洗分类显示名称（如 `Food-Street` → `Food Streets`）；距离数值此前已实现，保留
+- **状态：** in_progress（代码已完成，等 CI 编译与单测验证）
 
 ### 阶段 4：P1 高频使用场景重构
 - [ ] `SurvivalView` 顶部提炼 4 个高频应急场景宫格入口（`Arrival & SIM` / `Pay & Money` / `Metro & Taxi` / `Emergency & SOS`），其余工具分级收纳
@@ -61,12 +61,20 @@
 | 保持 100% 离线随包架构，不引入运行时下载或账号体系 | 外国游客落地中国常面临无本地 SIM、漫游受限问题，零网络可用是核心竞争力 |
 | 先完成 Build 8 提审与真机验证，再分批落地 P0/P1/P2 | 避免已清理的提审基线被大范围交互重构阻塞上线节奏 |
 | 对标重心放在 Wanderlog / Organic Maps / Culture Trip 的交互闭环 | 弥补当前「内容质量高但工具联动弱」的短板 |
+| 上传全程走 CI，不用 Xcode GUI/Transporter | 用户明确不做 Xcode；`release.yml` 用 ASC API key + xcodebuild archive/export/upload |
+| 宣传图必须带标注/注释，不直接提交裸 App 截图 | 用户判断裸截图低端；CI 原始截图作为素材，由 `compose-store-screenshots.py` 合成 6 张说明图 |
+| 隐私页先用 GitHub Pages 作为 ASC URL | Vercel token 过期且 API 不可达；`https://rocktier.github.io/realwuhan-app/privacy.html` 已验证 200 |
+| release 复用已有 development profile UUID | 避免 `-allowProvisioningUpdates` 自动新建证书/profile 触发限制或扩容错误 |
 
 ## 遇到的错误
 
 | 错误 | 尝试次数 | 解决方案 |
 |------|---------|---------|
-| 暂无 | - | - |
+| 官方 Protomaps 样式地图空白：`pmtiles://file://file:///var/...` | 2 | Swift 只替换占位符绝对路径，不重复补 `file://` |
+| UI Screenshots runner 容量失败（"job was not acquired by Runner"） | 1 | 非代码问题，CI 重跑；不要当构建失败处理 |
+| Vercel token 过期、API 不可达 | 1 | 改用 GitHub Pages 发布 `docs/privacy.html`，Listing URL 同步 |
+| ASC export 90713 / 90022 / 90023 / 90474 | 2 | 补齐 5 个 AppIcon 尺寸；`TARGETED_DEVICE_FAMILY: "1"` 限定 iPhone |
+| Release archive 自动新建 profile 风险 | 1 | `release.yml` 指定已存在 profile UUID `916648bf-7e7b-4a8f-98ab-650834663bbf` |
 
 ## 备注
 - 本文档为 `planning-with-files-zh` 规划台账，与 `PLAN.md`（工程变更记录）、`docs/product-benchmark-audit.md`（详细对标审计）配合使用。

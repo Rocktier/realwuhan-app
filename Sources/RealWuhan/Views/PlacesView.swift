@@ -17,15 +17,18 @@ final class PlacesViewModel: ObservableObject {
         self.repository = repository
     }
 
+    /// Raw machine categories; display names come from `PlaceCategory` so the
+    /// filter still matches `food-street` while the chip reads "Food Streets".
     var categories: [String] {
-        let unique = Set(places.map { $0.category.capitalized })
-        return Array(unique).sorted()
+        Array(Set(places.map(\.category))).sorted { a, b in
+            PlaceCategory.displayName(a) < PlaceCategory.displayName(b)
+        }
     }
 
     var filteredPlaces: [Place] {
         var result = places
         if let cat = selectedCategory {
-            result = result.filter { $0.category.capitalized == cat }
+            result = result.filter { $0.category == cat }
         }
         let query = searchQuery.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
         guard !query.isEmpty else { return result }
@@ -182,7 +185,7 @@ struct PlacesView: View {
                     }
                 }
                 ForEach(viewModel.categories, id: \.self) { category in
-                    categoryChip(title: category, isSelected: viewModel.selectedCategory == category && !sortByNearest) {
+                    categoryChip(title: PlaceCategory.displayName(category), isSelected: viewModel.selectedCategory == category && !sortByNearest) {
                         viewModel.selectedCategory = category
                         sortByNearest = false
                     }
@@ -228,7 +231,7 @@ struct PlacesView: View {
                             id: place.id,
                             type: .place,
                             title: place.name,
-                            summary: "\(place.category) · \(place.district)",
+                            summary: "\(PlaceCategory.displayName(place.category)) · \(place.district)",
                             dateSaved: Date()
                         ))
                     } label: {

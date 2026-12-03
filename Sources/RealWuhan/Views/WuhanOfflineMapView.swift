@@ -16,6 +16,8 @@ import MapLibre
 #if canImport(MapLibre)
 struct WuhanOfflineMapView: UIViewRepresentable {
     let places: [Place]
+    /// When set, the map opens centred on this place instead of the whole city.
+    var focus: Place? = nil
     let onTapPlace: (Place) -> Void
 
     @Environment(\.colorScheme) private var colorScheme
@@ -23,7 +25,16 @@ struct WuhanOfflineMapView: UIViewRepresentable {
     func makeUIView(context: Context) -> MLNMapView {
         let mapView = MLNMapView(frame: .zero)
         mapView.styleURL = Self.styleURL(for: colorScheme)
-        mapView.setCenter(CLLocationCoordinate2D(latitude: 30.55, longitude: 114.32), zoomLevel: 11, animated: false)
+        if let coord = focus?.coordinate {
+            mapView.setCenter(
+                CLLocationCoordinate2D(latitude: coord.latitude, longitude: coord.longitude),
+                zoomLevel: 15.5,
+                animated: false
+            )
+            context.coordinator.focusedPlaceId = focus?.id
+        } else {
+            mapView.setCenter(CLLocationCoordinate2D(latitude: 30.55, longitude: 114.32), zoomLevel: 11, animated: false)
+        }
         // ODbL requires visible © OpenStreetMap attribution for the tileset.
         // Protomaps' style already carries the attribution string; keep the
         // native button so it stays on screen without custom UI.
@@ -37,6 +48,14 @@ struct WuhanOfflineMapView: UIViewRepresentable {
         context.coordinator.places = places
         context.coordinator.onTapPlace = onTapPlace
         context.coordinator.syncAnnotations(mapView)
+        if let focus, focus.id != context.coordinator.focusedPlaceId, let coord = focus.coordinate {
+            context.coordinator.focusedPlaceId = focus.id
+            mapView.setCenter(
+                CLLocationCoordinate2D(latitude: coord.latitude, longitude: coord.longitude),
+                zoomLevel: 15.5,
+                animated: false
+            )
+        }
         if context.coordinator.colorScheme != colorScheme {
             context.coordinator.colorScheme = colorScheme
             mapView.styleURL = Self.styleURL(for: colorScheme)
@@ -107,6 +126,7 @@ struct WuhanOfflineMapView: UIViewRepresentable {
         var places: [Place]
         var onTapPlace: (Place) -> Void
         var colorScheme: ColorScheme = .light
+        var focusedPlaceId: String?
         private var placedIds = Set<String>()
 
         init(places: [Place], onTapPlace: @escaping (Place) -> Void) {
@@ -143,6 +163,7 @@ struct WuhanOfflineMapView: UIViewRepresentable {
 /// Fallback when MapLibre is unavailable (e.g. `swift test` on macOS runners).
 struct WuhanOfflineMapView: UIViewRepresentable {
     let places: [Place]
+    var focus: Place? = nil
     let onTapPlace: (Place) -> Void
 
     func makeUIView(context: Context) -> UIView { UIView() }

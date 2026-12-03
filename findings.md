@@ -28,16 +28,35 @@
 4. **地图交互偏薄**：
    - `WuhanOfflineMapView.swift` 缺少点击图钉后的底部预览浮层（Bottom Sheet）、定位蓝点与分类筛选联动。
 
-## 技术决策
+### 当日追加发现（2026-12-03 晚，上架准备）
+1. **Protomaps 路径只能替换一次协议**：官方 `wuhan-light.json` / `wuhan-dark.json` 模板已写 `pmtiles://file://PLACEHOLDER_PMTILES_PATH`，Swift 侧若再拼 `file://` 会得到 `pmtiles://file://file:///var/...` 并导致地图空白。正确做法是只把占位符替换成 Bundle 内绝对路径。
+2. **CI runner 容量会伪装成代码失败**：UI Screenshots job 报 "The job was not acquired by Runner" 时是 macOS arm64 容量问题，Build/Archive/单测仍可能全绿；处理方式是重跑，不要改代码。
+3. **裸模拟器截图不适合 App Store**：按用户要求，CI 截图只作为素材；最终提交 `compose-store-screenshots.py` 合成 6 张 1320×2868 带标题、编号 callout、引线与底部说明的宣传图。
+4. **Vercel 不是当前可用发布通道**：token 过期且 API 不可达；App 隐私页改在 app 仓库 `docs/` + `pages.yml` 发布到 GitHub Pages，已验证 200。`realwuhan.com/app-privacy.html` 是长期归宿，但当前 ASC URL 必须用线上可用的 Pages 地址。
+5. **ASC export 硬性要求**：需要完整 AppIcon（120/152/167/180/1024）与 iPhone-only 设备族；否则出现 90713/90022/90023/90474。上传链路还要复用已有 development profile UUID，避免自动新建证书/profile。
+6. **ASC 已有 build 1/2/3**：用 `scripts/asc_api.py` 查询确认；新上传必须高于 3，最终 `project.yml` 与 release 输入均为 build 9。Release run `47140969446` 已触发，结果未确认，用户要求暂停。
+
+### 2026-12-04 发现（build 9 上传失败）
+1. **`PROVISIONING_PROFILE=<uuid>` 在 CI 上不可用**：runner 是干净的 macOS 机器，`~/Library/MobileDevice/Provisioning Profiles` 为空，手工 UUID 无法被解析，Archive 直接报 `requires a provisioning profile`。本机也没有该 UUID 的 profile（本机仅有两个 Rocktier Mac App Store profile）。
+2. **正确做法是自动签名**：`CODE_SIGN_STYLE=Automatic` + `CODE_SIGN_IDENTITY="Apple Distribution"` + `DEVELOPMENT_TEAM` + `-allowProvisioningUpdates`，由 ASC API key 在归档时创建/下载分发证书与 profile；export 侧 `signingStyle=automatic`。
+3. **上传通道的失败模式要分开看**：签名失败在 Archive 阶段，export/upload 失败在导出阶段；先读 `gh run view <id> --log-failed` 的报错行，不要直接重跑。
+
+
 | 决策 | 理由 |
 |------|------|
 | 将对标分析细分为 P0/P1/P2 三档写入 `docs/product-benchmark-audit.md` | 既保留完整审计依据，又方便在 `task_plan.md` 中按阶段推进 |
 | P0 优先修补站内跳转与 `PlaceDetailView` 现场能力 | 改动局部可控、零网络依赖，直接解决离线断链与打车问路刚需 |
+| Release 归档改用自动签名，不再指定 profile UUID | 临时 runner 没有本地 profile 库，UUID 一定命中不了；自动签名可由 ASC API key 现取证书和描述文件 |
 
 ## 遇到的问题
 | 问题 | 解决方案 |
 |------|---------|
 | `realwuhan-app` 根目录此前仅有 `PLAN.md`，缺少 `planning-with-files` 三本台账 | 按 `planning-with-files-zh` 规范在根目录建立 `task_plan.md`、`findings.md`、`progress.md` |
+| 官方 Protomaps 样式地图空白 | 只替换 `PLACEHOLDER_PMTILES_PATH` 为绝对路径，不重复拼 `file://` |
+| UI Screenshots job 被 runner 容量拒绝 | 重跑 CI，不当作代码失败 |
+| Vercel 无法发布隐私页 | 改 GitHub Pages，ASC URL 用 `https://rocktier.github.io/realwuhan-app/privacy.html` |
+| ASC export 缺图标/设备族 | 补齐 5 个 AppIcon，`TARGETED_DEVICE_FAMILY: "1"` |
+| Release archive 可能新建证书/profile | ~~指定已存在 profile UUID~~ 已证伪：临时 runner 无 profile 库，UUID 命中不了；改自动签名 |
 
 ## 资源
 - 审计报告：[docs/product-benchmark-audit.md](file:///Users/danglei/Documents/vibe%20coding/RealWuhan/realwuhan-app/docs/product-benchmark-audit.md)
