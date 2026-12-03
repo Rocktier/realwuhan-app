@@ -10,7 +10,7 @@
 
 ## 下一步
 
-查 release run `47154509672`（build 10，签名已改自动）的结论。成功则确认 ASC 出现 build 10，贴 `docs/app-review-notes.md` 提交审核；失败先看是证书数量上限还是 API key 权限，不要退回手工 profile UUID。上传确认后才启动阶段 3（P0 核心闭环）。
+明天接手第一步：查 CI run `47157566449`（`17ab79a`）的 UI Screenshots 结果，再查 release run `47158171470`（build 11）是否成功上传 ASC。成功则确认 ASC 出现 build 11、贴 `docs/app-review-notes.md` 提审；失败先分辨 Archive 报错还是 Export/上传报错，不要退回手工 profile UUID。P0 已完成并通过编译与单测，之后按 P1 推进。
 
 ## 当前阶段
 

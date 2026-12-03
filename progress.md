@@ -22,6 +22,10 @@
 - **创建/修改的文件：** `HomeView.swift`、`PlaceDetailView.swift`、`BookmarksListView.swift`、`PlacesView.swift`、`WuhanOfflineMapView.swift`、`FavoritesViewModel.swift`、`TipDetailView.swift`、`TaxiCardView.swift`、`AddToTripSheet.swift`、`PlaceCategory.swift`
 - **结果：** CI run `47157566449`（commit `17ab79a`）的 Build & Test 与 Build (Release + IPA) 均通过；UI Screenshots 仍在排队。
 
+### 会话收尾（2026-12-04 01:20）
+- 用户要求明天再看 CI。build 11 `47158171470` 已排队；本地最后一条 commit `573191b` 未推送，明天直接看远端状态即可。
+- 明天第一步见 `task_plan.md` 的「下一步」。
+
 ## 会话：2026-12-03
 
 ### 当日工程执行记录（15:40-23:38，按时间）
