@@ -62,6 +62,8 @@ jobs:
             -destination 'generic/platform=iOS' \
             -archivePath build/RealWuhan.xcarchive \
             CURRENT_PROJECT_VERSION="$BUILD_NUMBER" \
+            CODE_SIGN_STYLE=Manual \
+            PROVISIONING_PROFILE=916648bf-7e7b-4a8f-98ab-650834663bbf \
             -allowProvisioningUpdates \
             -authenticationKeyPath "$HOME/private_keys/AuthKey_${ASC_KEY_ID}.p8" \
             -authenticationKeyID "$ASC_KEY_ID" \
