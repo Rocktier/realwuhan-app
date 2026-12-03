@@ -77,13 +77,15 @@ struct WuhanOfflineMapView: UIViewRepresentable {
     /// MapLibre reads local archives only for the `pmtiles://file://<path>`
     /// scheme — `pmtiles://<path>` is parsed as a remote fetch and fails with
     /// "PMTiles header response has no data", which leaves the map blank.
+    /// The bundled template already contains the `pmtiles://file://` prefix,
+    /// so only the absolute path is substituted here.
     static func styleURL(for scheme: ColorScheme) -> URL? {
         let name = scheme == .dark ? "wuhan-dark" : "wuhan-light"
         guard let template = styleTemplate(named: name) else { return nil }
         guard let pmtiles = bundledPMTilesURL() else { return nil }
         let style = template.replacingOccurrences(
             of: "PLACEHOLDER_PMTILES_PATH",
-            with: "file://" + pmtiles.path
+            with: pmtiles.path
         )
         let dir = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask).first!
         let url = dir.appendingPathComponent("\(name).json")
