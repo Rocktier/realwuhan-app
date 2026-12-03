@@ -20,7 +20,7 @@
   3. `PlaceDetailView`：新增 “Show to driver” 主按钮 + Copy name / Add to Trip / Offline map 三个次级按钮，复制带触觉反馈与 1.6s 状态回显。
   4. 新增 `PlaceCategory` 映射，`PlacesView` 分类 chips、地点卡片、搜索与详情统一显示 `Food Streets` 这类可读标签；`BookmarksListView` 行也可跳转。
 - **创建/修改的文件：** `HomeView.swift`、`PlaceDetailView.swift`、`BookmarksListView.swift`、`PlacesView.swift`、`WuhanOfflineMapView.swift`、`FavoritesViewModel.swift`、`TipDetailView.swift`、`TaxiCardView.swift`、`AddToTripSheet.swift`、`PlaceCategory.swift`
-- **未决：** CI 编译/单测结果；UI 截图未覆盖新按钮。
+- **结果：** CI run `47157566449`（commit `17ab79a`）的 Build & Test 与 Build (Release + IPA) 均通过；UI Screenshots 仍在排队。
 
 ## 会话：2026-12-03
 

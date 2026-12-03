@@ -35,7 +35,7 @@
 - [x] `HomeView` 的 `Bookmarks` 列表项与全局搜索 `Tips` 结果支持点击直达详情
 - [x] `PlaceDetailView` 补齐：Taxi Card（全屏大字中文名 + 中文地址 + 朗读）、一键复制中文名、`Add to Trip`、`Show on Offline Map`
 - [x] `PlacesView` 清洗分类显示名称（如 `Food-Street` → `Food Streets`）；距离数值此前已实现，保留
-- **状态：** in_progress（代码已完成，等 CI 编译与单测验证）
+- **状态：** complete（CI `47157566449` 的 Build & Test 与 Build (Release + IPA) 均通过；UI 截图 job 排队中）
 
 ### 阶段 4：P1 高频使用场景重构
 - [ ] `SurvivalView` 顶部提炼 4 个高频应急场景宫格入口（`Arrival & SIM` / `Pay & Money` / `Metro & Taxi` / `Emergency & SOS`），其余工具分级收纳
