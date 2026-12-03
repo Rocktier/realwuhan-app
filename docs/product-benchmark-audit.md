@@ -38,12 +38,13 @@
 ## 三、待办路线图（按优先级）
 
 ### P0：修补核心闭环与离线体验一致性（近期优先）
-- [ ] **P0-1 打通首页与搜索点击跳转**：`HomeView` 的 `featuredCard` 改为 `NavigationLink` 跳转 `ArticleDetailView`；`Bookmarks` 列表项与搜索 `Tips` 支持点击直达详情。
-- [ ] **P0-2 `PlaceDetailView` 现场能力补齐**：
+> 2026-12-04 已按本节完成代码改造，待 CI 与真机验证。
+- [x] **P0-1 打通首页与搜索点击跳转**：`HomeView` 的 `featuredCard` 改为 `NavigationLink` 跳转 `ArticleDetailView`；`Bookmarks` 列表项与搜索 `Tips` 支持点击直达详情。
+- [x] **P0-2 `PlaceDetailView` 现场能力补齐**：
   - 增加 **Taxi Card（打车/问路全屏大字卡）**：全屏展示大号中文名称 + 中文地址 + 离线语音播报。
   - 增加 **Copy 中文地址** 按钮（带触觉反馈）。
   - 增加 **Add to Trip** 快捷加入行程，以及 **Show on Offline Map** 站内地图定位。
-- [ ] **P0-3 Places 数据展示规范化**：清洗分类显示名称（如 `Food-Street` → `Food Streets`）；定位授权后在地点卡片上显示距当前位置距离。
+- [x] **P0-3 Places 数据展示规范化**：清洗分类显示名称（如 `Food-Street` → `Food Streets`）；定位授权后在地点卡片上显示距当前位置距离。
 
 ### P1：重构高频使用场景
 - [ ] **P1-1 Survival 宫格导航化**：顶部提炼 4 个高频应急入口（`Arrival & SIM` / `Pay & Money` / `Metro & Taxi` / `Emergency & SOS`），其余工具折叠或分级收纳。
