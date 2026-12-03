@@ -202,9 +202,10 @@ jobs:
           for appearance in light dark; do
             xcrun simctl ui "$SIM_ID" appearance "$appearance"
             sleep 2
-            for target in home places places-map; do
+            for target in home stories places places-map survival plan; do
               case "$target" in
                 places-map) launch_args=(-UITestTab places -UITestMap) ;;
+                plan) launch_args=(-UITestTab plan -UITestSeedTrip) ;;
                 *) launch_args=(-UITestTab "$target") ;;
               esac
               xcrun simctl terminate "$SIM_ID" app.realwuhan.offline >/dev/null 2>&1 || true

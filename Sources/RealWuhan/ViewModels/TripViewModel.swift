@@ -11,7 +11,46 @@ final class TripViewModel: ObservableObject {
     var totalCount: Int { trips.count }
 
     func loadTrips() {
+        if Self.seedTripForScreenshot {
+            seedScreenshotTrip()
+            return
+        }
         trips = store.trips
+    }
+
+    /// Screenshot runs pass `-UITestSeedTrip` so the Plan tab shows a filled
+    /// itinerary instead of the empty state. Ignored in normal launches.
+    private static var seedTripForScreenshot: Bool {
+        ProcessInfo.processInfo.arguments.contains("-UITestSeedTrip")
+    }
+
+    private func seedScreenshotTrip() {
+        let calendar = Calendar.current
+        let today = calendar.startOfDay(for: Date())
+        let day1 = TripDay(
+            id: "shot-day-1",
+            date: today,
+            items: [
+                TripItem(id: "shot-1", placeId: "", title: "Yellow Crane Tower", note: "", order: 0),
+                TripItem(id: "shot-2", placeId: "", title: "Hubu Alley breakfast", note: "", order: 1),
+                TripItem(id: "shot-3", placeId: "", title: "Yangtze riverside walk", note: "", order: 2),
+            ]
+        )
+        let day2 = TripDay(
+            id: "shot-day-2",
+            date: calendar.date(byAdding: .day, value: 1, to: today) ?? today,
+            items: [
+                TripItem(id: "shot-4", placeId: "", title: "Hubei Provincial Museum", note: "", order: 0),
+                TripItem(id: "shot-5", placeId: "", title: "East Lake", note: "", order: 1),
+            ]
+        )
+        trips = [Trip(
+            id: "shot-trip",
+            name: "3 Days in Wuhan",
+            startDate: today,
+            endDate: calendar.date(byAdding: .day, value: 2, to: today) ?? today,
+            days: [day1, day2]
+        )]
     }
 
     func createTrip(name: String, startDate: Date, endDate: Date) {

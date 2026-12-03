@@ -11,7 +11,7 @@ configs:
 settings:
   base:
     MARKETING_VERSION: "1.0"
-    CURRENT_PROJECT_VERSION: "8"
+    CURRENT_PROJECT_VERSION: "9"
     SWIFT_VERSION: "5.0"
     SWIFT_STRICT_CONCURRENCY: minimal
     TARGETED_DEVICE_FAMILY: "1,2"
@@ -20,7 +20,7 @@ settings:
     ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES: "YES"
     CODE_SIGN_STYLE: Automatic
     CODE_SIGN_IDENTITY: "Apple Development"
-    DEVELOPMENT_TEAM: 2N5G2W4ZY5
+    DEVELOPMENT_TEAM: 7384875SK5
 targets:
   RealWuhan:
     type: application

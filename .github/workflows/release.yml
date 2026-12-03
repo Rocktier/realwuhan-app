@@ -1,0 +1,120 @@
+name: Release to App Store Connect
+
+# Archive a signed build on CI and upload it straight to ASC/TestFlight.
+# No Xcode, no Transporter GUI, no local signing: xcodebuild uses the ASC API
+# key to fetch the App Store provisioning profile via -allowProvisioningUpdates.
+#
+# Prerequisites (already configured on this repo):
+#   - App record 6835152760, bundle id app.realwuhan.offline
+#   - Secrets: ASC_KEY_ID / ASC_ISSUER_ID / ASC_PRIVATE_KEY / ASC_TEAM_ID
+#   - Team 7384875SK5. Runner must be macos-26 (iOS 26 SDK) for ASC validation.
+#
+# Each upload needs a NEW CFBundleVersion. Check existing builds first:
+#   python3 scripts/asc_api.py GET /v1/apps/6835152760/builds?limit=50
+
+on:
+  workflow_dispatch:
+    inputs:
+      build_number:
+        description: 'CFBundleVersion (must be higher than any build in ASC)'
+        required: true
+        type: string
+
+concurrency:
+  group: release-asc
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: macos-26
+    timeout-minutes: 45
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Set up App Store Connect API key
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_PRIVATE_KEY: ${{ secrets.ASC_PRIVATE_KEY }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$HOME/private_keys"
+          printf '%s' "$ASC_PRIVATE_KEY" > "$HOME/private_keys/AuthKey_${ASC_KEY_ID}.p8"
+          chmod 600 "$HOME/private_keys/AuthKey_${ASC_KEY_ID}.p8"
+
+      - name: Generate project
+        run: xcodegen generate --spec project.yml
+
+      - name: Archive
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          BUILD_NUMBER: ${{ inputs.build_number }}
+        run: |
+          set -euo pipefail
+          xcodebuild archive \
+            -project RealWuhan.xcodeproj \
+            -scheme RealWuhan \
+            -configuration Release \
+            -destination 'generic/platform=iOS' \
+            -archivePath build/RealWuhan.xcarchive \
+            CURRENT_PROJECT_VERSION="$BUILD_NUMBER" \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath "$HOME/private_keys/AuthKey_${ASC_KEY_ID}.p8" \
+            -authenticationKeyID "$ASC_KEY_ID" \
+            -authenticationKeyIssuerID "$ASC_ISSUER_ID" \
+            2>&1 | tail -60
+
+      - name: Export signed IPA and upload to ASC
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_TEAM_ID: ${{ secrets.ASC_TEAM_ID }}
+        run: |
+          set -euo pipefail
+          mkdir -p build
+          cat > build/exportOptions.plist << 'EOF'
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0">
+          <dict>
+            <key>method</key>
+            <string>app-store-connect</string>
+            <key>teamID</key>
+            <string>__TEAM_ID__</string>
+            <key>uploadSymbols</key>
+            <true/>
+            <key>destination</key>
+            <string>upload</string>
+          </dict>
+          </plist>
+          EOF
+          sed -i '' "s/__TEAM_ID__/$ASC_TEAM_ID/" build/exportOptions.plist
+          xcodebuild -exportArchive \
+            -archivePath build/RealWuhan.xcarchive \
+            -exportPath build \
+            -exportOptionsPlist build/exportOptions.plist \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath "$HOME/private_keys/AuthKey_${ASC_KEY_ID}.p8" \
+            -authenticationKeyID "$ASC_KEY_ID" \
+            -authenticationKeyIssuerID "$ASC_ISSUER_ID" \
+            2>&1 | tail -60
+
+      - name: Verify signature and version
+        run: |
+          set -euo pipefail
+          IPA=$(find build -name '*.ipa' | head -1)
+          echo "IPA=$IPA"
+          unzip -l "$IPA" | grep -E '_CodeSignature|embedded.mobileprovision' | head -5
+          unzip -p "$IPA" Payload/*.app/Info.plist | plutil -p - | grep -E 'CFBundleVersion|CFBundleShortVersionString|CFBundleIdentifier'
+
+      - name: Upload IPA artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: RealWuhan-ASC-IPA
+          path: build/*.ipa
+          retention-days: 30

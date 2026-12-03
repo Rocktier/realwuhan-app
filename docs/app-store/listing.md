@@ -67,9 +67,14 @@ No tracking. No advertising. No account.
 
 | Field | Value |
 |---|---|
-| Support URL | `https://realwuhan.com/about` (verify it resolves before submitting) |
+| Support URL | `https://realwuhan.com/about.html` |
 | Marketing URL | `https://realwuhan.com` |
-| Privacy Policy URL | required by App Store Connect — must be a live page stating that the app collects no data |
+| Privacy Policy URL | `https://realwuhan.com/app-privacy.html` |
+
+The App privacy policy is a dedicated page that states the app collects no
+personal data, makes no HTTP requests, and only reads a single location fix in
+memory when permission is granted. The site-wide `/privacy-policy.html` covers
+the website (analytics and ads) and must not be used for the app.
 
 ## Category and rating
 
