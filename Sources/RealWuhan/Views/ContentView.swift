@@ -2,6 +2,8 @@ import SwiftUI
 
 struct ContentView: View {
     @State private var selection: Tab = ContentView.launchTab
+    @AppStorage("hasSeenArrivalChecklist") private var hasSeenChecklist = false
+    @State private var showingChecklist = false
 
     enum Tab: Hashable {
         case home, stories, places, survival, plan
@@ -46,6 +48,14 @@ struct ContentView: View {
                 .tag(Tab.plan)
         }
         .tint(DesignSystem.accent)
+        .sheet(isPresented: $showingChecklist) {
+            OnboardingChecklistView()
+        }
+        .task {
+            // Screenshot runs must not be covered by the checklist sheet.
+            let isUITest = ProcessInfo.processInfo.arguments.contains("-UITestTab")
+            showingChecklist = !hasSeenChecklist && !isUITest
+        }
         #if os(iOS)
         .toolbarBackground(.visible, for: .tabBar)
         .toolbarBackground(DesignSystem.surface, for: .tabBar)

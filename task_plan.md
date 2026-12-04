@@ -40,15 +40,15 @@
 
 ### 阶段 4：P1 高频使用场景重构
 - [x] `SurvivalView` 顶部提炼 4 个高频应急场景宫格入口（`Arrival & SIM` / `Pay & Money` / `Metro & Taxi` / `Emergency & SOS`），点击滚动到对应区块
-- [ ] `WuhanOfflineMapView` 增加点击图钉弹出底部摘要浮层（Bottom Sheet Preview）及当前位置蓝点
+- [x] `WuhanOfflineMapView` 点击图钉弹出底部摘要浮层（`PlacePreviewSheet`），可进详情；当前位置蓝点未做
 - [x] `PlanTabView` 增加预置经典路线模板（`Classic Wuhan · 3 Days`、`48-Hour Layover` 一键导入）
 - **状态：** in_progress（P1-1 与 P1-3 已完成并通过 CI，P1-2 地图浮层待做）
 
 ### 阶段 5：P2 差异化壁垒与海外习惯适配
-- [ ] 文章与地点双向关联（街区/美食文章内嵌相关 `Place` 卡片）
-- [ ] 首次启动「行前 3 分钟检查清单」（绑外卡、网络、离线确认）
-- [ ] 根据系统 `Locale` 自动切换距离（`km` / `mi`）与温度（`°C` / `°F`）单位
-- **状态：** pending
+- [x] 文章与地点双向关联（按 `Place.post` slug 在文末列出相关地点）
+- [x] 首次启动「行前 3 分钟检查清单」（`OnboardingChecklistView`，跳过/完成后写 `hasSeenArrivalChecklist`）
+- [x] 根据系统 `Locale` 自动切换距离（`km` / `mi`）与温度（`°C` / `°F`）单位（`UnitFormatter`）
+- **状态：** complete（地图蓝点定位未做）
 
 ## 关键问题
 

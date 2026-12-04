@@ -57,6 +57,16 @@
   3. 新增 `TripTemplateTests`，校验模板结构、id 唯一、地点不重复。
 - **结果：** CI run `47258537202`（`d7a6759`）Build & Test、Build (Release + IPA) 均通过；UI Screenshots 仍在跑。P1-2 地图图钉浮层未做。
 
+### 阶段：P1-2 与 P2 全量（2026-12-04）
+- **状态：** in_progress（等 CI）
+- **执行的操作：**
+  1. P1-2：地图点图钉改为弹 `PlacePreviewSheet` 底部浮层（名称、中文名、地址、营业时间、Open details），不再直接压栈；蓝点定位未做。
+  2. P2-1：`ArticleDetailView` 按 `place.post == article.slug` 在文末列出 “Places in this story”，可进地点详情。
+  3. P2-2：新增 `OnboardingChecklistView`（绑外卡 / 数据与 VPN / 离线无需下载），`ContentView` 首次启动弹出，`-UITestTab` 下不弹，写 `hasSeenArrivalChecklist`。
+  4. P2-3：新增 `UnitFormatter`，距离按 `Locale.measurementSystem` 走 km/mi，天气温度区间按 locale 调换 °C/°F 顺序；`PlacesView` 与 `WeatherGuideView` 接入。
+  5. 新增 `UnitFormatterTests`（公制/英制距离、温度区间、异常文本回退）。
+- **未决：** CI 结果；地图当前位置蓝点未做。
+
 ## 会话：2026-12-03
 
 ### 当日工程执行记录（15:40-23:38，按时间）

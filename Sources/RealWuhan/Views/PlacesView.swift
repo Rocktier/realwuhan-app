@@ -56,6 +56,7 @@ final class PlacesViewModel: ObservableObject {
 struct PlacesView: View {
     @StateObject private var viewModel = PlacesViewModel()
     @State private var selectedPlace: Place?
+    @State private var previewPlace: Place?
     @State private var showMap = ProcessInfo.processInfo.arguments.contains("-UITestMap")
     @State private var sortByNearest = false
     @StateObject private var favStore = FavoritesStore.shared
@@ -135,9 +136,14 @@ struct PlacesView: View {
 
     private var placesMap: some View {
         WuhanOfflineMapView(places: viewModel.filteredPlaces) { place in
-            selectedPlace = place
+            previewPlace = place
         }
         .ignoresSafeArea(edges: .bottom)
+        .sheet(item: $previewPlace) { place in
+            PlacePreviewSheet(place: place)
+                .presentationDetents([.height(280), .medium])
+                .presentationDragIndicator(.visible)
+        }
     }
 
     private var placesList: some View {
@@ -335,10 +341,7 @@ struct PlacesView: View {
 
     private func distanceString(for place: Place) -> String? {
         guard let distance = locationService.distance(to: place) else { return nil }
-        if distance < 1000 {
-            return "\(Int(distance)) m"
-        }
-        return String(format: "%.1f km", distance / 1000)
+        return UnitFormatter.distance(meters: distance)
     }
 
     // MARK: - States

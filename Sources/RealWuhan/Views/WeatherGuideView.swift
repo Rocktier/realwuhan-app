@@ -40,7 +40,7 @@ struct WeatherGuideView: View {
                                         .foregroundStyle(DesignSystem.textTertiary)
                                 }
                                 Spacer()
-                                Text(season.temperatureRange)
+                                Text(UnitFormatter.temperatureRange(season.temperatureRange))
                                     .font(DesignSystem.Typeface.caption2)
                                     .foregroundStyle(DesignSystem.textSecondary)
                                     .multilineTextAlignment(.trailing)
@@ -100,7 +100,7 @@ struct WeatherGuideView: View {
                                 .foregroundStyle(DesignSystem.textTertiary)
                         }
                         Spacer()
-                        Text(season.temperatureRange)
+                        Text(UnitFormatter.temperatureRange(season.temperatureRange))
                             .font(DesignSystem.Typeface.caption)
                             .foregroundStyle(DesignSystem.textSecondary)
                     }

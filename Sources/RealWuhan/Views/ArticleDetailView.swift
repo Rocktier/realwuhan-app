@@ -18,6 +18,7 @@ struct ArticleDetailView: View {
     let article: ArticleSummary
     @StateObject private var viewModel = ArticleDetailViewModel()
     @StateObject private var favStore = FavoritesStore.shared
+    @State private var relatedPlaces: [Place] = []
     @Environment(\.openURL) private var openURL
 
     var body: some View {
@@ -76,7 +77,10 @@ struct ArticleDetailView: View {
             }
             #endif
         }
-        .task { await viewModel.load(article: article) }
+        .task {
+            await viewModel.load(article: article)
+            relatedPlaces = (try? FileCacheStore.loadPlaces())?.filter { $0.post == article.slug } ?? []
+        }
     }
 
     // MARK: - Content
@@ -112,6 +116,10 @@ struct ArticleDetailView: View {
 
             bodyView(article)
 
+            if !relatedPlaces.isEmpty {
+                relatedPlacesSection
+            }
+
             if let url = ContentClient.shared.canonicalURL(for: article) {
                 Button {
                     openURL(url)
@@ -127,6 +135,43 @@ struct ArticleDetailView: View {
         }
         .padding(DesignSystem.Space.lg)
         .nothingCard()
+    }
+
+    /// Bundled place records carry the slug of the story they belong to, so a
+    /// neighbourhood or food article can link straight back to its pins.
+    @ViewBuilder
+    private var relatedPlacesSection: some View {
+        VStack(alignment: .leading, spacing: DesignSystem.Space.sm) {
+            DesignSystem.sectionLabel("Places in this story")
+
+            ForEach(relatedPlaces) { place in
+                NavigationLink {
+                    PlaceDetailView(place: place)
+                } label: {
+                    HStack(spacing: DesignSystem.Space.sm) {
+                        Image(systemName: "mappin.circle.fill")
+                            .font(.body)
+                            .foregroundStyle(DesignSystem.accent)
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(place.name)
+                                .font(DesignSystem.Typeface.subheadline.weight(.medium))
+                                .foregroundStyle(DesignSystem.textPrimary)
+                            Text("\(PlaceCategory.displayName(place.category)) · \(place.district)")
+                                .font(DesignSystem.Typeface.caption)
+                                .foregroundStyle(DesignSystem.textTertiary)
+                        }
+                        Spacer(minLength: 0)
+                        Image(systemName: "chevron.right")
+                            .font(.caption2.weight(.semibold))
+                            .foregroundStyle(DesignSystem.textTertiary)
+                    }
+                    .padding(DesignSystem.Space.md)
+                    .nothingCard(cornerRadius: DesignSystem.Radius.md)
+                }
+                .buttonStyle(.plain)
+            }
+        }
+        .padding(.top, DesignSystem.Space.xs)
     }
 
     // MARK: - Body
