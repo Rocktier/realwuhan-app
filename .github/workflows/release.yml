@@ -100,6 +100,20 @@ jobs:
             CODE_SIGNING_REQUIRED=NO \
             2>&1 | tail -60
 
+      - name: Inspect archive
+        run: |
+          set -euo pipefail
+          APP=build/RealWuhan.xcarchive/Products/Applications/RealWuhan.app
+          echo "--- build settings"
+          xcodebuild -showBuildSettings -project RealWuhan.xcodeproj -scheme RealWuhan -configuration Release \
+            | grep -E 'TARGETED_DEVICE_FAMILY|ASSETCATALOG_COMPILER_APPICON_NAME|CODE_SIGN_IDENTITY|SUPPORTED_PLATFORMS' || true
+          echo "--- bundle"
+          ls "$APP" | head -30
+          echo "--- plist"
+          plutil -p "$APP/Info.plist" | grep -iE 'icon|orientation|device|platform' || true
+          echo "--- assets"
+          xcrun assetutil --info "$APP/Assets.car" 2>/dev/null | grep -iE '"Name"|AppIcon' | head -20 || true
+
       - name: Export signed IPA and upload to ASC
         env:
           ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
