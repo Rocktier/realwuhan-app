@@ -53,7 +53,7 @@ struct ContentView: View {
         }
         .task {
             // Screenshot runs must not be covered by the checklist sheet.
-            let isUITest = ProcessInfo.processInfo.arguments.contains("-UITestTab")
+            let isUITest = ProcessInfo.processInfo.arguments.contains { $0.hasPrefix("-UITest") }
             showingChecklist = !hasSeenChecklist && !isUITest
         }
         #if os(iOS)
