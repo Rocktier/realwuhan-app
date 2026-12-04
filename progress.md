@@ -16,6 +16,14 @@
 - **创建/修改的文件：** `.github/workflows/release.yml`、`project.yml`、`scripts/asc_api.py`、`progress.md`、`task_plan.md`、`findings.md`
 - **未决：** Apple 审核结果；旧截图（1206×2622）未换成 6 张标注图。
 
+### 阶段：6.9" 标注截图准备（2026-12-04）
+- **状态：** blocked（等审核结束解锁 ASC）
+- **执行的操作：**
+  1. 核对 6 张标注图均为 1320×2868，复制到 `docs/app-store/shots-6.9/` 并加 README。
+  2. 新增 `scripts/upload_screenshots.py`：按 `APP_IPHONE_67` 建截图集、逐张走 uploadOperations、`uploaded:true`，可选 `--delete-old` 删除旧 6.1" 集；重复运行会跳过已传文件。
+  3. 实测流程走到 `POST /appScreenshotSets` 被拒：`Can't Create Screenshot Set while In Review`。版本 `WAITING_FOR_REVIEW` 期间 ASC 锁定截图。
+- **未决：** 用户选择等审核结果再换图；到时一条命令即可：`python3 scripts/upload_screenshots.py --dir docs/app-store/shots-6.9 --version 1.0 --delete-old`。
+
 
 ### 阶段：接手 Google 分析结论与修复 build 9 上传失败
 - **状态：** in_progress

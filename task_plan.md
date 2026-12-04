@@ -28,6 +28,7 @@
 - [x] 确认 CI 生成的 6.9"（1320×2868）明暗双模式与地图截图，并合成 6 张带标题/callout 的 App Store 宣传图
 - [x] 确认 build 21 已上传 App Store Connect，并写入审核备注（1818 字符）
 - [ ] iPhone SE 真机离线走查 5 个 Tab 与 PMTiles 底图渲染，核对 `REALWUHAN_MVP_REQUIREMENTS.md`
+- [ ] 审核结束后把 6 张 6.9" 标注图换上（脚本 `scripts/upload_screenshots.py`，素材 `docs/app-store/shots-6.9/`）
 - **状态：** complete（build 21 已提交审核，等待结果）
 
 ### 阶段 3：P0 核心闭环与现场交互补齐
