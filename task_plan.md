@@ -39,10 +39,10 @@
 - **状态：** complete（CI `47157566449` 的 Build & Test 与 Build (Release + IPA) 均通过；UI 截图 job 排队中）
 
 ### 阶段 4：P1 高频使用场景重构
-- [ ] `SurvivalView` 顶部提炼 4 个高频应急场景宫格入口（`Arrival & SIM` / `Pay & Money` / `Metro & Taxi` / `Emergency & SOS`），其余工具分级收纳
+- [x] `SurvivalView` 顶部提炼 4 个高频应急场景宫格入口（`Arrival & SIM` / `Pay & Money` / `Metro & Taxi` / `Emergency & SOS`），点击滚动到对应区块
 - [ ] `WuhanOfflineMapView` 增加点击图钉弹出底部摘要浮层（Bottom Sheet Preview）及当前位置蓝点
-- [ ] `PlanTabView` 增加预置经典路线模板（如 `3 Days in Wuhan` 一键导入）
-- **状态：** pending
+- [x] `PlanTabView` 增加预置经典路线模板（`Classic Wuhan · 3 Days`、`48-Hour Layover` 一键导入）
+- **状态：** in_progress（P1-1 与 P1-3 已完成，P1-2 地图浮层待做）
 
 ### 阶段 5：P2 差异化壁垒与海外习惯适配
 - [ ] 文章与地点双向关联（街区/美食文章内嵌相关 `Place` 卡片）

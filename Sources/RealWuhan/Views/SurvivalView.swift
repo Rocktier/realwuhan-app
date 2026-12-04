@@ -54,16 +54,18 @@ struct SurvivalView: View {
 
     var body: some View {
         NavigationStack {
+            ScrollViewReader { proxy in
             ScrollView {
                 VStack(spacing: DesignSystem.Space.xl) {
-                    metroSection
+                    scenarioGrid(proxy: proxy)
+                    metroSection.id("metro")
                     phrasesSection
-                    internetSection
+                    internetSection.id("internet")
                     foodSection
                     budgetSection
-                    weatherSection
-                    emergencyContactsSection
-                    currencySection
+                    weatherSection.id("weather")
+                    emergencyContactsSection.id("emergency")
+                    currencySection.id("currency")
                     packingSection
                     eventsSection
                     cultureSection
@@ -72,6 +74,7 @@ struct SurvivalView: View {
                 .padding(.horizontal, DesignSystem.Space.lg)
                 .padding(.top, DesignSystem.Space.sm)
                 .padding(.bottom, DesignSystem.Space.xxl + 56)
+            }
             }
             .navigationTitle("Survival")
             .modernListBackground()
@@ -87,6 +90,61 @@ struct SurvivalView: View {
             .task { foodVM.load() }
             .task { weatherVM.load() }
         }
+    }
+
+    // MARK: - Scenario grid
+
+    /// Four arrival-day jobs, one tap away. The page still holds every other
+    /// tool below; this only removes the scroll hunt for the first hour in
+    /// China.
+    private func scenarioGrid(proxy: ScrollViewProxy) -> some View {
+        VStack(alignment: .leading, spacing: DesignSystem.Space.sm) {
+            DesignSystem.sectionLabel("Start here")
+
+            LazyVGrid(
+                columns: [GridItem(.flexible(), spacing: DesignSystem.Space.sm),
+                          GridItem(.flexible(), spacing: DesignSystem.Space.sm)],
+                spacing: DesignSystem.Space.sm
+            ) {
+                scenarioTile("Arrival & SIM", icon: "wifi", anchor: "internet", proxy: proxy)
+                scenarioTile("Pay & Money", icon: "creditcard", anchor: "currency", proxy: proxy)
+                scenarioTile("Metro & Taxi", icon: "tram.fill", anchor: "metro", proxy: proxy)
+                scenarioTile("Emergency & SOS", icon: "sos", anchor: "emergency", proxy: proxy)
+            }
+        }
+    }
+
+    private func scenarioTile(
+        _ title: String,
+        icon: String,
+        anchor: String,
+        proxy: ScrollViewProxy
+    ) -> some View {
+        Button {
+            withAnimation(.easeInOut(duration: 0.25)) {
+                proxy.scrollTo(anchor, anchor: .top)
+            }
+        } label: {
+            HStack(spacing: DesignSystem.Space.sm) {
+                Image(systemName: icon)
+                    .font(.body.weight(.medium))
+                    .foregroundStyle(DesignSystem.accent)
+                    .frame(width: 34, height: 34)
+                    .background(Circle().fill(DesignSystem.accentLight))
+                Text(title)
+                    .font(DesignSystem.Typeface.subheadline.weight(.semibold))
+                    .foregroundStyle(DesignSystem.textPrimary)
+                    .multilineTextAlignment(.leading)
+                    .lineLimit(2)
+                Spacer(minLength: 0)
+            }
+            .frame(maxWidth: .infinity, minHeight: 56)
+            .padding(.horizontal, DesignSystem.Space.md)
+            .padding(.vertical, DesignSystem.Space.sm)
+            .nothingCard(cornerRadius: DesignSystem.Radius.md)
+        }
+        .buttonStyle(.plain)
+        .accessibilityHint("Jumps to this section")
     }
 
     // MARK: - Metro section

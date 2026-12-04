@@ -35,6 +35,8 @@ struct PlanTabView: View {
     private var tripList: some View {
         ScrollView {
             VStack(spacing: DesignSystem.Space.md) {
+                templatesSection
+
                 ForEach(viewModel.trips) { trip in
                     NavigationLink(destination: TripDetailView(viewModel: viewModel, tripId: trip.id)) {
                         tripCard(trip)
@@ -89,6 +91,8 @@ struct PlanTabView: View {
             Text("Create your first Wuhan itinerary!")
                 .font(DesignSystem.Typeface.body)
                 .foregroundStyle(DesignSystem.textSecondary)
+            templatesSection
+                .padding(.top, DesignSystem.Space.lg)
             Button {
                 viewModel.showingNewTrip = true
             } label: {
@@ -106,6 +110,47 @@ struct PlanTabView: View {
             .padding(.top, DesignSystem.Space.sm)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
+    }
+
+    // MARK: - Templates
+
+    @ViewBuilder
+    private var templatesSection: some View {
+        VStack(alignment: .leading, spacing: DesignSystem.Space.sm) {
+            DesignSystem.sectionLabel("Start from a classic route")
+
+            ForEach(TripTemplate.all) { template in
+                Button {
+                    viewModel.createTrip(from: template)
+                } label: {
+                    HStack(alignment: .top, spacing: DesignSystem.Space.sm) {
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(template.name)
+                                .font(DesignSystem.Typeface.subheadline.weight(.semibold))
+                                .foregroundStyle(DesignSystem.textPrimary)
+                            Text(template.subtitle)
+                                .font(DesignSystem.Typeface.caption)
+                                .foregroundStyle(DesignSystem.textTertiary)
+                                .fixedSize(horizontal: false, vertical: true)
+                            Text("\(template.days.count) day\(template.days.count == 1 ? "" : "s")")
+                                .font(DesignSystem.Typeface.caption2)
+                                .foregroundStyle(DesignSystem.textTertiary)
+                        }
+                        Spacer(minLength: 0)
+                        Image(systemName: "arrow.down.to.line")
+                            .font(.caption.weight(.semibold))
+                            .foregroundStyle(DesignSystem.accent)
+                            .padding(.top, 3)
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(DesignSystem.Space.md)
+                    .nothingCard(cornerRadius: DesignSystem.Radius.md)
+                }
+                .buttonStyle(.plain)
+                .accessibilityHint("Creates this itinerary")
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
     }
 
     private func dateRangeString(_ start: Date, _ end: Date) -> String {

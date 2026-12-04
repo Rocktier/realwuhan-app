@@ -49,6 +49,14 @@
 - 用户要求明天再看 CI。build 11 `47158171470` 已排队；本地最后一条 commit `573191b` 未推送，明天直接看远端状态即可。
 - 明天第一步见 `task_plan.md` 的「下一步」。
 
+### 阶段：P1 场景入口与行程模板（2026-12-04）
+- **状态：** in_progress（等 CI 编译）
+- **执行的操作：**
+  1. `SurvivalView` 顶部加 2×2 场景宫格（Arrival & SIM / Pay & Money / Metro & Taxi / Emergency & SOS），用 `ScrollViewReader` 跳到对应区块，区块加 `.id()` 锚点。
+  2. 新增 `TripTemplate`（`Classic Wuhan · 3 Days`、`48-Hour Layover`），`TripViewModel.createTrip(from:)` 按今天起生成多日行程；`PlanTabView` 在空状态与列表顶部展示模板卡片。
+  3. 新增 `TripTemplateTests`，校验模板结构、id 唯一、地点不重复。
+- **未决：** CI 结果；P1-2 地图图钉浮层未做。
+
 ## 会话：2026-12-03
 
 ### 当日工程执行记录（15:40-23:38，按时间）

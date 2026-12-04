@@ -67,6 +67,38 @@ final class TripViewModel: ObservableObject {
         trips = store.trips
     }
 
+    /// Import a preset route. Days start today so the trip is usable
+    /// immediately; the traveller can rename or move days afterwards.
+    func createTrip(from template: TripTemplate) {
+        let calendar = Calendar.current
+        let start = calendar.startOfDay(for: Date())
+        let end = calendar.date(byAdding: .day, value: max(template.days.count - 1, 0), to: start) ?? start
+        let days = generateDays(from: start, to: end).enumerated().map { index, day in
+            TripDay(
+                id: day.id,
+                date: day.date,
+                items: template.days[index].enumerated().map { order, stop in
+                    TripItem(
+                        id: UUID().uuidString,
+                        placeId: stop.placeId,
+                        title: stop.title,
+                        note: "",
+                        order: order
+                    )
+                }
+            )
+        }
+        let trip = Trip(
+            id: UUID().uuidString,
+            name: template.name,
+            startDate: start,
+            endDate: end,
+            days: days
+        )
+        store.save(trip)
+        trips = store.trips
+    }
+
     func deleteTrip(_ id: String) {
         store.delete(id)
         trips = store.trips
