@@ -151,6 +151,25 @@ jobs:
             -authenticationKeyIssuerID "$ASC_ISSUER_ID" \
             2>&1 | tail -60
 
+      - name: Inspect export result
+        if: always()
+        run: |
+          set -uo pipefail
+          APP=build/RealWuhan.xcarchive/Products/Applications/RealWuhan.app
+          echo "--- archive assets"
+          ls -la "$APP"/Assets.car "$APP"/AppIcon*.png 2>&1 | head -10
+          xcrun assetutil --info "$APP/Assets.car" 2>&1 | grep -iE 'AppIcon|"Name"' | head -20 || true
+          echo "--- archive plist"
+          plutil -p "$APP/Info.plist" | head -60
+          echo "--- ipa entries"
+          IPA=$(find build -maxdepth 1 -name '*.ipa' | head -1)
+          echo "IPA=$IPA"
+          if [ -n "$IPA" ]; then
+            unzip -l "$IPA" | grep -iE 'Assets.car|AppIcon|Info.plist' | head -20
+            unzip -p "$IPA" Payload/RealWuhan.app/Info.plist > /tmp/ipa-plist.bin 2>/dev/null || true
+            plutil -p /tmp/ipa-plist.bin 2>/dev/null | grep -iE 'icon|device|orientation' || true
+          fi
+
       - name: Verify signature and version
         run: |
           set -euo pipefail
