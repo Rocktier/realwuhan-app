@@ -65,7 +65,7 @@
   3. P2-2：新增 `OnboardingChecklistView`（绑外卡 / 数据与 VPN / 离线无需下载），`ContentView` 首次启动弹出，`-UITestTab` 下不弹，写 `hasSeenArrivalChecklist`。
   4. P2-3：新增 `UnitFormatter`，距离按 `Locale.measurementSystem` 走 km/mi，天气温度区间按 locale 调换 °C/°F 顺序；`PlacesView` 与 `WeatherGuideView` 接入。
   5. 新增 `UnitFormatterTests`（公制/英制距离、温度区间、异常文本回退）。
-- **未决：** CI 结果；地图当前位置蓝点未做。
+- **结果：** CI run `47283978340`（`dd29ba2`）三个 job 全绿；首轮曾因首次启动检查清单挡住 UI 测试（Stories 断言失败），改为任何 `-UITest*` 启动参数都不弹。地图当前位置蓝点仍未做。
 
 ## 会话：2026-12-03
 

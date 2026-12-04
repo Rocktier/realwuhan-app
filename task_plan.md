@@ -10,7 +10,7 @@
 
 ## 下一步
 
-等待 Apple 审核结果（submission `cc502d96-c57e-4b5d-ba0e-df3a4c570133`，build 21，`WAITING_FOR_REVIEW` 自 2026-12-04 02:55Z）。审核期间可做：iPhone SE 真机离线走查、把 6 张标注图换成 6.9" 截图集、推进 P1。若再被 5.6 拒，先读审核备注是否生效，再按 `docs/app-review-notes.md` 回复。
+等 Apple 审核结果（submission `cc502d96-c57e-4b5d-ba0e-df3a4c570133`，build 21，`WAITING_FOR_REVIEW`）。P0/P1/P2 已完成并通过 CI，仅剩：审核结束后换 6.9" 标注截图、地图当前位置蓝点、真机走查（无设备）。若再被 5.6 拒，先确认审核备注生效，再按 `docs/app-review-notes.md` 回复。
 
 ## 当前阶段
 
