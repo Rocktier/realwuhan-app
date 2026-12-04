@@ -7,7 +7,11 @@ name: Release to App Store Connect
 #
 # Note: a manually referenced profile UUID does not work here. The runner is
 # ephemeral, holds no provisioning profiles, and `PROVISIONING_PROFILE=<uuid>`
-# fails with "requires a provisioning profile" (run 47140969446).
+# fails with "requires a provisioning profile" (run 47140969446). Forcing
+# CODE_SIGN_IDENTITY=Apple Distribution on the command line also fails, because
+# automatic signing already resolved a development profile ("conflicting
+# provisioning settings", run 47248308888). The archive therefore stays on the
+# development identity and the export step re-signs for App Store distribution.
 #
 # Prerequisites (already configured on this repo):
 #   - App record 6835152760, bundle id app.realwuhan.offline
