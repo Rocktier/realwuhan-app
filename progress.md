@@ -55,7 +55,7 @@
   1. `SurvivalView` 顶部加 2×2 场景宫格（Arrival & SIM / Pay & Money / Metro & Taxi / Emergency & SOS），用 `ScrollViewReader` 跳到对应区块，区块加 `.id()` 锚点。
   2. 新增 `TripTemplate`（`Classic Wuhan · 3 Days`、`48-Hour Layover`），`TripViewModel.createTrip(from:)` 按今天起生成多日行程；`PlanTabView` 在空状态与列表顶部展示模板卡片。
   3. 新增 `TripTemplateTests`，校验模板结构、id 唯一、地点不重复。
-- **未决：** CI 结果；P1-2 地图图钉浮层未做。
+- **结果：** CI run `47258537202`（`d7a6759`）Build & Test、Build (Release + IPA) 均通过；UI Screenshots 仍在跑。P1-2 地图图钉浮层未做。
 
 ## 会话：2026-12-03
 
