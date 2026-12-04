@@ -85,6 +85,10 @@ jobs:
           BUILD_NUMBER: ${{ inputs.build_number }}
         run: |
           set -euo pipefail
+          # Archive unsigned. Signing happens in -exportArchive, where automatic
+          # signing can use the imported distribution identity. Archiving with
+          # automatic signing fails first: Xcode resolves a development profile
+          # and then reports a conflict with the distribution identity.
           xcodebuild archive \
             -project RealWuhan.xcodeproj \
             -scheme RealWuhan \
@@ -92,12 +96,8 @@ jobs:
             -destination 'generic/platform=iOS' \
             -archivePath build/RealWuhan.xcarchive \
             CURRENT_PROJECT_VERSION="$BUILD_NUMBER" \
-            CODE_SIGN_STYLE=Automatic \
-            DEVELOPMENT_TEAM=7384875SK5 \
-            -allowProvisioningUpdates \
-            -authenticationKeyPath "$HOME/private_keys/AuthKey_${ASC_KEY_ID}.p8" \
-            -authenticationKeyID "$ASC_KEY_ID" \
-            -authenticationKeyIssuerID "$ASC_ISSUER_ID" \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
             2>&1 | tail -60
 
       - name: Export signed IPA and upload to ASC
