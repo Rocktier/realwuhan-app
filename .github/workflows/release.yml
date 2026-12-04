@@ -85,10 +85,9 @@ jobs:
           BUILD_NUMBER: ${{ inputs.build_number }}
         run: |
           set -euo pipefail
-          # Archive unsigned. Signing happens in -exportArchive, where automatic
-          # signing can use the imported distribution identity. Archiving with
-          # automatic signing fails first: Xcode resolves a development profile
-          # and then reports a conflict with the distribution identity.
+          # Manual signing with the imported distribution identity. The
+          # unsigned archive built in run 47250777382 shipped without
+          # Assets.car, so ASC rejected it for missing icons (90022/90713).
           xcodebuild archive \
             -project RealWuhan.xcodeproj \
             -scheme RealWuhan \
@@ -96,9 +95,14 @@ jobs:
             -destination 'generic/platform=iOS' \
             -archivePath build/RealWuhan.xcarchive \
             CURRENT_PROJECT_VERSION="$BUILD_NUMBER" \
-            CODE_SIGNING_ALLOWED=NO \
-            CODE_SIGNING_REQUIRED=NO \
-            2>&1 | tail -60
+            CODE_SIGN_STYLE=Manual \
+            CODE_SIGN_IDENTITY="Apple Distribution" \
+            DEVELOPMENT_TEAM=7384875SK5 \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath "$HOME/private_keys/AuthKey_${ASC_KEY_ID}.p8" \
+            -authenticationKeyID "$ASC_KEY_ID" \
+            -authenticationKeyIssuerID "$ASC_ISSUER_ID" \
+            2>&1 | tee build/archive.log | tail -80
 
       - name: Inspect archive
         run: |
