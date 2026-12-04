@@ -85,9 +85,9 @@ jobs:
           BUILD_NUMBER: ${{ inputs.build_number }}
         run: |
           set -euo pipefail
-          # Manual signing with the imported distribution identity. The
-          # unsigned archive built in run 47250777382 shipped without
-          # Assets.car, so ASC rejected it for missing icons (90022/90713).
+          # Archive unsigned, with the identity cleared the same way the CI
+          # build job does. The earlier unsigned archive kept the distribution
+          # identity and shipped without Assets.car (ASC 90022/90713).
           xcodebuild archive \
             -project RealWuhan.xcodeproj \
             -scheme RealWuhan \
@@ -95,13 +95,10 @@ jobs:
             -destination 'generic/platform=iOS' \
             -archivePath build/RealWuhan.xcarchive \
             CURRENT_PROJECT_VERSION="$BUILD_NUMBER" \
-            CODE_SIGN_STYLE=Manual \
-            CODE_SIGN_IDENTITY="Apple Distribution" \
-            DEVELOPMENT_TEAM=7384875SK5 \
-            -allowProvisioningUpdates \
-            -authenticationKeyPath "$HOME/private_keys/AuthKey_${ASC_KEY_ID}.p8" \
-            -authenticationKeyID "$ASC_KEY_ID" \
-            -authenticationKeyIssuerID "$ASC_ISSUER_ID" \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            DEVELOPMENT_TEAM="" \
             2>&1 | tee build/archive.log | tail -80
 
       - name: Inspect archive
