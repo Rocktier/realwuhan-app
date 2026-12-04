@@ -11,7 +11,7 @@ configs:
 settings:
   base:
     MARKETING_VERSION: "1.0"
-    CURRENT_PROJECT_VERSION: "13"
+    CURRENT_PROJECT_VERSION: "14"
     SWIFT_VERSION: "5.0"
     SWIFT_STRICT_CONCURRENCY: minimal
     TARGETED_DEVICE_FAMILY: "1"
@@ -61,6 +61,11 @@ targets:
         INFOPLIST_KEY_UILaunchScreen_Generation: "NO"
         INFOPLIST_KEY_UIApplicationSceneManifest_Generation: "NO"
         SWIFT_INSTALL_MODULES: "NO"
+      configs:
+        # The release archive must be signed with the distribution identity;
+        # the base setting above keeps Debug on Apple Development.
+        Release:
+          CODE_SIGN_IDENTITY: "Apple Distribution"
     scheme:
       shared: true
       testTargets:
