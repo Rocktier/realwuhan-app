@@ -5,8 +5,11 @@ Auth: ES256 JWT signed with the ASC API .p8 key. The key is looked up in
 ~/.appstoreconnect/private_keys, ~/.private_keys, or ~/private_keys.
 
 Usage:
-  python3 scripts/asc_api.py GET /v1/apps/6835152760/builds
-  python3 scripts/asc_api.py PATCH /v1/appStoreVersions/<id> '{"data":{...}}'
+  python3 scripts/asc_api.py GET /apps/6835152760/builds
+  python3 scripts/asc_api.py PATCH /appStoreVersions/<id> '{"data":{...}}'
+
+The /v1 prefix is optional: the base URL already carries it, and repeating it
+breaks single-resource and POST endpoints.
 """
 import base64
 import json
@@ -75,6 +78,8 @@ def jwt() -> str:
 
 
 def call(method: str, path: str, body=None):
+    if path.startswith("/v1/"):
+        path = path[3:]
     url = BASE + path
     data = json.dumps(body).encode() if body is not None else None
     req = urllib.request.Request(

@@ -2,6 +2,21 @@
 
 ## 会话：2026-12-04
 
+### 阶段：修复 Release 签名与图标，build 21 已提交审核
+- **状态：** complete
+- **执行的操作：**
+  1. 查 build 11（`47158171470`）：队列中被取消，重跑后 Archive 报 `conflicting provisioning settings`；根因是账号证书名额已满，临时 runner 无法新建开发证书。
+  2. 用户批准后导出本机 `Apple Distribution: Lei Dang (7384875SK5)`（有效期到 2027-11-06）为随机密码加密的 .p12，写入仓库 secrets `ASC_CERT_P12` / `ASC_CERT_PASSWORD`；`release.yml` 新增临时 keychain 导入步骤。
+  3. 逐个排除签名路径：自动签名要开发证书（名额满）→ 失败；手动签名无 profile → 失败；ad-hoc 被 iOS 26.5 SDK 拒绝；**无签名 archive 不生成 `Assets.car`**，导致 ASC 90022/90713 缺图标。
+  4. 最终方案：`xcodebuild build`（不带签名，已验证会产出 `Assets.car` 与 `AppIcon60x60@2x.png`）→ 手工组装 `.xcarchive`（Info.plist 写 `ApplicationProperties`）→ `-exportArchive` 自动签名并上传。
+  5. 同时修 `TARGETED_DEVICE_FAMILY` 只在项目级不生效的问题：在 target settings 显式钉 `1`，iPad 152 图标与方向报错消失。
+  6. build 21 上传成功（ASC id `7ed4062c-9653-467e-ba36-f4e9ea68198d`，`VALID`），已挂到 1.0 版本；补写审核备注 1818 字符；把描述里的 “downloadable map” 改成 “map bundled inside the app”。
+  7. 提交审核：新 API 创建 submission 触发 concurrency 上限（5 个旧草稿）；按 Apple 流程在旧被拒 submission 上 `resolved: true` → `submitted: true`，状态 `WAITING_FOR_REVIEW`（2026-12-04 02:55Z）。
+  8. 修 `scripts/asc_api.py`：base 已含 `/v1`，再传 `/v1/...` 会让单资源与 POST 端点 404。
+- **创建/修改的文件：** `.github/workflows/release.yml`、`project.yml`、`scripts/asc_api.py`、`progress.md`、`task_plan.md`、`findings.md`
+- **未决：** Apple 审核结果；旧截图（1206×2622）未换成 6 张标注图。
+
+
 ### 阶段：接手 Google 分析结论与修复 build 9 上传失败
 - **状态：** in_progress
 - **执行的操作：**

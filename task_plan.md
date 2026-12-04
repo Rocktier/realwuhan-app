@@ -10,7 +10,7 @@
 
 ## 下一步
 
-明天接手第一步：查 CI run `47157566449`（`17ab79a`）的 UI Screenshots 结果，再查 release run `47158171470`（build 11）是否成功上传 ASC。成功则确认 ASC 出现 build 11、贴 `docs/app-review-notes.md` 提审；失败先分辨 Archive 报错还是 Export/上传报错，不要退回手工 profile UUID。P0 已完成并通过编译与单测，之后按 P1 推进。
+等待 Apple 审核结果（submission `cc502d96-c57e-4b5d-ba0e-df3a4c570133`，build 21，`WAITING_FOR_REVIEW` 自 2026-12-04 02:55Z）。审核期间可做：iPhone SE 真机离线走查、把 6 张标注图换成 6.9" 截图集、推进 P1。若再被 5.6 拒，先读审核备注是否生效，再按 `docs/app-review-notes.md` 回复。
 
 ## 当前阶段
 
@@ -26,9 +26,9 @@
 
 ### 阶段 2：App Store 上架与真机验收
 - [x] 确认 CI 生成的 6.9"（1320×2868）明暗双模式与地图截图，并合成 6 张带标题/callout 的 App Store 宣传图
-- [ ] 确认 release run `47154509672`（build 10）已把包上传 App Store Connect，并填入 `docs/app-review-notes.md`
+- [x] 确认 build 21 已上传 App Store Connect，并写入审核备注（1818 字符）
 - [ ] iPhone SE 真机离线走查 5 个 Tab 与 PMTiles 底图渲染，核对 `REALWUHAN_MVP_REQUIREMENTS.md`
-- **状态：** in_progress（build 9 签名失败已修，build 10 重跑中）
+- **状态：** complete（build 21 已提交审核，等待结果）
 
 ### 阶段 3：P0 核心闭环与现场交互补齐
 - [x] `HomeView` 的 `featuredCard` 改为 `NavigationLink` 跳转 `ArticleDetailView`（消除离线跳 Safari 断链）
