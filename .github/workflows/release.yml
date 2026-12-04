@@ -78,28 +78,67 @@ jobs:
       - name: Generate project
         run: xcodegen generate --spec project.yml
 
-      - name: Archive
+      - name: Build Release app
         env:
-          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
-          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
           BUILD_NUMBER: ${{ inputs.build_number }}
         run: |
           set -euo pipefail
-          # Archive with an ad-hoc signature. Two unsigned attempts shipped an
-          # app bundle without Assets.car (ASC 90022/90713); ad-hoc signing
-          # needs no certificate or profile and keeps the asset catalog pass
-          # intact. -exportArchive re-signs for App Store distribution.
-          xcodebuild archive \
+          # `xcodebuild archive` with signing disabled drops the asset catalog
+          # from the bundle, so ASC rejects the export for a missing app icon.
+          # A plain Release build keeps Assets.car; package it into an
+          # .xcarchive by hand and let -exportArchive do the signing.
+          xcodebuild build \
             -project RealWuhan.xcodeproj \
             -scheme RealWuhan \
             -configuration Release \
             -destination 'generic/platform=iOS' \
-            -archivePath build/RealWuhan.xcarchive \
+            -derivedDataPath build/dd \
             CURRENT_PROJECT_VERSION="$BUILD_NUMBER" \
-            CODE_SIGN_STYLE=Manual \
-            CODE_SIGN_IDENTITY="-" \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
             DEVELOPMENT_TEAM="" \
-            2>&1 | tee build/archive.log | tail -80
+            2>&1 | tail -40
+
+      - name: Package xcarchive
+        env:
+          BUILD_NUMBER: ${{ inputs.build_number }}
+        run: |
+          set -euo pipefail
+          APP=build/dd/Build/Products/Release-iphoneos/RealWuhan.app
+          test -f "$APP/Assets.car"
+          test -f "$APP/AppIcon60x60@2x.png"
+          rm -rf build/RealWuhan.xcarchive
+          mkdir -p build/RealWuhan.xcarchive/Products/Applications
+          ditto "$APP" build/RealWuhan.xcarchive/Products/Applications/RealWuhan.app
+          cat > build/RealWuhan.xcarchive/Info.plist <<PLIST
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0">
+          <dict>
+            <key>ArchiveVersion</key>
+            <integer>2</integer>
+            <key>Name</key>
+            <string>RealWuhan</string>
+            <key>ApplicationProperties</key>
+            <dict>
+              <key>ApplicationPath</key>
+              <string>Applications/RealWuhan.app</string>
+              <key>CFBundleIdentifier</key>
+              <string>app.realwuhan.offline</string>
+              <key>CFBundleShortVersionString</key>
+              <string>1.0</string>
+              <key>CFBundleVersion</key>
+              <string>${BUILD_NUMBER}</string>
+              <key>CFBundleSupportedPlatforms</key>
+              <array>
+                <string>iPhoneOS</string>
+              </array>
+            </dict>
+          </dict>
+          </plist>
+          PLIST
+          plutil -lint build/RealWuhan.xcarchive/Info.plist
 
       - name: Inspect archive
         run: |
@@ -157,8 +196,6 @@ jobs:
         run: |
           set -uo pipefail
           APP=build/RealWuhan.xcarchive/Products/Applications/RealWuhan.app
-          echo "--- asset compile"
-          grep -cE "CompileAssetCatalog|actool" build/archive.log || true
           echo "--- archive assets"
           ls -la "$APP"/Assets.car "$APP"/AppIcon*.png 2>&1 | head -10
           xcrun assetutil --info "$APP/Assets.car" 2>&1 | grep -iE 'AppIcon|"Name"' | head -20 || true
