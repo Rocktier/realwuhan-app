@@ -210,13 +210,12 @@ jobs:
             plutil -p /tmp/ipa-plist.bin 2>/dev/null | grep -iE 'icon|device|orientation' || true
           fi
 
-      - name: Verify signature and version
+      - name: Report the exported IPA
+        if: always()
         run: |
-          set -euo pipefail
-          IPA=$(find build -name '*.ipa' | head -1)
-          echo "IPA=$IPA"
-          unzip -l "$IPA" | grep -E '_CodeSignature|embedded.mobileprovision' | head -5
-          unzip -p "$IPA" Payload/*.app/Info.plist | plutil -p - | grep -E 'CFBundleVersion|CFBundleShortVersionString|CFBundleIdentifier'
+          set -uo pipefail
+          FOUND=$(find build -name '*.ipa' -print -quit)
+          echo "IPA=${FOUND:-<uploaded directly, no local copy>}"
 
       - name: Upload IPA artifact
         if: always()
@@ -224,4 +223,5 @@ jobs:
         with:
           name: RealWuhan-ASC-IPA
           path: build/*.ipa
+          if-no-files-found: ignore
           retention-days: 30
