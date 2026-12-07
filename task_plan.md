@@ -10,7 +10,7 @@
 
 ## 下一步
 
-build 22 已由 release run `47846744261` 上传，ASC 状态 `PROCESSING`。等变 `VALID` 后，在 ASC web 把版本 `1.0` 的 build 改为 22，贴 `docs/app-review-notes.md` 的新 5.6 答复，用 “Update Review” / “Resubmit to App Review” 重提。旧 submission `cc502d96...` 处于 `UNRESOLVED_ISSUES`，API 无法直接重提。重提前可先换 6.9" 标注截图：`python3 scripts/upload_screenshots.py --dir docs/app-store/shots-6.9 --version 1.0 --delete-old`。
+build 22 已由 release run `47846744261` 上传，ASC 状态已 `VALID`（id `f4dc23f7-a7b5-4b9c-8cb2-d695e0d1b5cb`）。在 ASC web 把版本 `1.0` 的 build 改为 22，贴 `docs/app-review-notes.md` 的新 5.6 答复，用 “Update Review” / “Resubmit to App Review” 重提。旧 submission `cc502d96...` 处于 `UNRESOLVED_ISSUES`，API 无法直接重提。重提前可先换 6.9" 标注截图：`python3 scripts/upload_screenshots.py --dir docs/app-store/shots-6.9 --version 1.0 --delete-old`。
 
 ## 当前阶段
 
@@ -28,8 +28,8 @@ build 22 已由 release run `47846744261` 上传，ASC 状态 `PROCESSING`。等
 - [x] 确认 CI 生成的 6.9"（1320×2868）明暗双模式与地图截图，并合成 6 张带标题/callout 的 App Store 宣传图
 - [x] build 21 提审后被 Guideline 5.6 拒审；根因是 Release 包保留了 `-UITest*` 截图钩子
 - [x] build 22 已移除全部 `-UITest*` 分支（`#if DEBUG`），release 流水线加二进制断言，审核备注改为直答 5.6
-- [x] build 22 已上传 ASC（`47846744261`，`PROCESSING`）
-- [ ] 待 build 22 `VALID` 后在 ASC web 重提审核并贴新备注
+- [x] build 22 已上传 ASC（`47846744261`，`VALID`）
+- [ ] 在 ASC web 重提审核并贴新备注（build 22 已就绪）
 - [ ] iPhone SE 真机离线走查 5 个 Tab 与 PMTiles 底图渲染，核对 `REALWUHAN_MVP_REQUIREMENTS.md`
 - [ ] 重提前把 6 张 6.9" 标注图换上（脚本 `scripts/upload_screenshots.py`，素材 `docs/app-store/shots-6.9/`）
 - **状态：** in_progress（build 21 被拒，build 22 待重提）
