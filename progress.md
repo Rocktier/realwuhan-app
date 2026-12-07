@@ -2,6 +2,20 @@
 
 ## 会话：2026-12-07
 
+### 阶段：1.0.1 体验与缺陷修复（按 docs/handoff-1.0.1-ux-fixes.md 执行）
+- **状态：** 5 个任务全部编码完成，本地 `swiftc -parse` 全通过；本机无完整 Xcode（仅 CommandLineTools），`xcodegen generate` 成功，类型级编译留 CI 验证。未升 build 号（1.0 仍用已 VALID 的 build 22，本迭代属 1.0.1，暂不上传）。
+- **修改的文件：**
+  - `WuhanOfflineMapView.swift`：① `didSelect` 立即 `deselectAnnotation` 修复同一图钉二次点击失效；② 用 `LocationService.userLocation` 单次定位画白描边蓝点（不开 `showsUserLocation`，守住审核承诺）；③ `imageFor` 按分类着色（landmark/museum/temple/historic 砖红、food/market 琥珀、其余长江青），category 做 reuseIdentifier 防串色；④ 新增 `userLocation` / `recenterRequest` 参数。
+  - `PlacesView.swift`：地图右下角 44pt「回到我的位置」浮层按钮，有坐标则 bump recenterRequest 居中，无坐标则 `requestOneShotFix()`；列表卡片顶部 120pt 随包封面图（有命中才显示）。
+  - `SurvivalView.swift`：跨模块搜索。搜索时隐藏宫格与全部分区，改为按模块分组的命中结果（Metro/Phrases/Internet/Food/Emergency/Weather/Culture/Tips），无结果用 `ContentUnavailableView.search`；新增 `jumpToAnchor` 绑定供 Onboarding 导流；配套 4 个详情视图。
+  - `OnboardingChecklistView.swift`：前两条清单改可点击按钮 + chevron，点击写 `hasSeenChecklist` 并回调 anchor 后 dismiss。
+  - `ContentView.swift`：接 Onboarding 回调，切到 Survival tab 并传 anchor；`SurvivalView(jumpToAnchor:)`。
+  - `PlaceDetailView.swift`：Copy name → Copy address，复制 `中文名\n地址`（与 TaxiCardView 一致）；顶部 180pt 随包封面图。
+  - 新增 `Supporting/PlaceCoverResolver.swift`：按 `place.post` slug → 文章首图 path 建立映射，40/40 地点命中，零新增图片字节。
+- **验证数据：** places.json 40 个地点全部有 `post`，content-manifest.json 101 篇文章全部有 images，匹配 40/40。
+- **红线复核：** `grep UITest Sources/` 6 处全部在 `#if DEBUG` 内，未新增裸测试分支；无新增网络请求；`xcodegen generate` 通过。
+- **待办：** CI Build & Test + UI Screenshots 全绿；如类型错误按 CI 日志修。
+
 ### 阶段：Guideline 5.6 拒审修复（build 21 → 22）
 - **状态：** 代码与上传已完成；build 22 已 `VALID`；等 ASC web 端重提审核（API 无法直接重提）。
 - **拒审原因：** Guideline 5.6 Developer Code of Conduct —— “features appear to have been intentionally hidden during the review process”。
@@ -16,6 +30,7 @@
 - **创建/修改的文件：** `Sources/RealWuhan/Views/ContentView.swift`、`Sources/RealWuhan/ViewModels/TripViewModel.swift`、`Sources/RealWuhan/Views/PlacesView.swift`、`.github/workflows/release.yml`、`docs/app-review-notes.md`、`project.yml`。
 - **验证：** Release run `47846744261` success；CI run `47846690141` 排队中（非阻塞，Release 已独立编译成功）。ASC build 22 已 `VALID`。
 - **下一步：** build 22 已 `VALID`，把 1.0 版本的 build 选为 22，更新审核备注为 `docs/app-review-notes.md` 的新文本，用 ASC web 的 “Update Review” / “Resubmit to App Review” 重提。旧 submission 处于 `UNRESOLVED_ISSUES`，API 无法直接重提。若有空，可同时上传 6.9" 标注截图。
+- **二次审查补充（2026-12-07 23:22）：** 复查 P0/P1/P2 落地代码与 5.6 修复后，识别出地图蓝点定位与重复点击图钉 bug、`SurvivalView` 搜索仅过滤底部 Tips、Onboarding 静态不可跳转、Places 缺封面图及 Copy 语义分裂等问题，已生成详细交接文档 `docs/handoff-1.0.1-ux-fixes.md` 供下一轮执行。
 
 ## 会话：2026-12-04
 

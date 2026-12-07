@@ -9,6 +9,7 @@ struct PlaceDetailView: View {
     let place: Place
     @Environment(\.openURL) private var openURL
     @StateObject private var tripVM = TripViewModel()
+    @StateObject private var coverResolver = PlaceCoverResolver.shared
     @State private var showingTaxiCard = false
     @State private var showingAddToTrip = false
     @State private var showingMap = false
@@ -21,6 +22,11 @@ struct PlaceDetailView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: DesignSystem.Space.lg) {
+                if let cover = coverResolver.coverPath(for: place) {
+                    BundledArticleImage(path: cover)
+                        .frame(height: 180)
+                        .clipShape(RoundedRectangle(cornerRadius: DesignSystem.Radius.md, style: .continuous))
+                }
                 Text(PlaceCategory.displayName(place.category))
                     .font(DesignSystem.Typeface.overline)
                     .tracking(1.2)
@@ -113,6 +119,7 @@ struct PlaceDetailView: View {
         .navigationTitle(place.name)
         .navigationBarTitleDisplayMode(.inline)
         .task { tripVM.loadTrips() }
+        .task { await coverResolver.loadIfNeeded() }
         .fullScreenCover(isPresented: $showingTaxiCard) {
             TaxiCardView(place: place)
         }
@@ -149,10 +156,10 @@ struct PlaceDetailView: View {
 
             HStack(spacing: DesignSystem.Space.sm) {
                 actionButton(
-                    title: copiedAddress ? "Copied" : "Copy name",
+                    title: copiedAddress ? "Copied" : "Copy address",
                     icon: copiedAddress ? "checkmark" : "doc.on.doc"
                 ) {
-                    copyChineseName()
+                    copyAddress()
                 }
                 actionButton(title: "Add to Trip", icon: "calendar.badge.plus") {
                     showingAddToTrip = true
@@ -187,9 +194,13 @@ struct PlaceDetailView: View {
         .buttonStyle(.plain)
     }
 
-    private func copyChineseName() {
+    /// Paste-ready Chinese for DiDi / Amap: name on the first line, full
+    /// address on the second. Matches TaxiCardView so either entry point
+    /// produces the same clipboard content.
+    private func copyAddress() {
+        let text = place.address.isEmpty ? chineseName : "\(chineseName)\n\(place.address)"
         #if canImport(UIKit)
-        UIPasteboard.general.string = chineseName
+        UIPasteboard.general.string = text
         UIImpactFeedbackGenerator(style: .medium).impactOccurred()
         #endif
         withAnimation { copiedAddress = true }

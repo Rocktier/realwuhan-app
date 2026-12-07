@@ -59,8 +59,10 @@ struct PlacesView: View {
     @State private var previewPlace: Place?
     @State private var showMap = PlacesView.initialMapState
     @State private var sortByNearest = false
+    @State private var recenterRequest: UUID?
     @StateObject private var favStore = FavoritesStore.shared
     @StateObject private var locationService = LocationService.shared
+    @StateObject private var coverResolver = PlaceCoverResolver.shared
     @Environment(\.openURL) private var openURL
 
     /// Debug-only screenshot hook. Compiled out of the App Store build.
@@ -100,6 +102,7 @@ struct PlacesView: View {
             .searchable(text: $viewModel.searchQuery, prompt: "Search places")
             #endif
             .task { await viewModel.load() }
+            .task { await coverResolver.loadIfNeeded() }
             .onAppear {
                 #if DEBUG
                 // Debug screenshot runs must not be covered by a system alert.
@@ -146,10 +149,36 @@ struct PlacesView: View {
     // MARK: - Map
 
     private var placesMap: some View {
-        WuhanOfflineMapView(places: viewModel.filteredPlaces) { place in
-            previewPlace = place
+        ZStack(alignment: .bottomTrailing) {
+            WuhanOfflineMapView(
+                places: viewModel.filteredPlaces,
+                userLocation: locationService.userLocation,
+                recenterRequest: recenterRequest
+            ) { place in
+                previewPlace = place
+            }
+            .ignoresSafeArea(edges: .bottom)
+
+            Button {
+                if locationService.userLocation != nil {
+                    recenterRequest = UUID()
+                } else {
+                    locationService.requestOneShotFix()
+                }
+            } label: {
+                Image(systemName: "location.fill")
+                    .font(.system(size: 18, weight: .semibold))
+                    .foregroundStyle(DesignSystem.accent)
+                    .frame(width: 44, height: 44)
+                    .background(Circle().fill(DesignSystem.surface))
+                    .overlay(Circle().stroke(DesignSystem.hairline, lineWidth: 1))
+                    .shadow(color: .black.opacity(0.12), radius: 6, y: 2)
+            }
+            .buttonStyle(.plain)
+            .padding(.trailing, DesignSystem.Space.lg)
+            .padding(.bottom, DesignSystem.Space.xxl + 56)
+            .accessibilityLabel("Recenter on my location")
         }
-        .ignoresSafeArea(edges: .bottom)
         .sheet(item: $previewPlace) { place in
             PlacePreviewSheet(place: place)
                 .presentationDetents([.height(280), .medium])
@@ -230,6 +259,11 @@ struct PlacesView: View {
             selectedPlace = place
         } label: {
             VStack(alignment: .leading, spacing: DesignSystem.Space.md) {
+                if let cover = coverResolver.coverPath(for: place) {
+                    BundledArticleImage(path: cover)
+                        .frame(height: 120)
+                        .clipShape(RoundedRectangle(cornerRadius: DesignSystem.Radius.sm, style: .continuous))
+                }
                 HStack(alignment: .top) {
                     VStack(alignment: .leading, spacing: 2) {
                         Text(place.name)

@@ -1,5 +1,8 @@
 import SwiftUI
 import MapKit
+#if canImport(UIKit)
+import UIKit
+#endif
 #if canImport(MapLibre)
 import MapLibre
 #endif
@@ -18,6 +21,12 @@ struct WuhanOfflineMapView: UIViewRepresentable {
     let places: [Place]
     /// When set, the map opens centred on this place instead of the whole city.
     var focus: Place? = nil
+    /// One-shot user coordinate from `LocationService`. Drawn as a custom
+    /// annotation instead of `showsUserLocation` so the app never starts the
+    /// continuous location stream promised against in the review notes.
+    var userLocation: CLLocation? = nil
+    /// Bumped by the "recenter" button. Only changes when the user taps.
+    var recenterRequest: UUID? = nil
     let onTapPlace: (Place) -> Void
 
     @Environment(\.colorScheme) private var colorScheme
@@ -47,7 +56,10 @@ struct WuhanOfflineMapView: UIViewRepresentable {
     func updateUIView(_ mapView: MLNMapView, context: Context) {
         context.coordinator.places = places
         context.coordinator.onTapPlace = onTapPlace
-        context.coordinator.syncAnnotations(mapView)
+        let userChanged = context.coordinator.userLocation?.coordinate.latitude != userLocation?.coordinate.latitude ||
+            context.coordinator.userLocation?.coordinate.longitude != userLocation?.coordinate.longitude
+        context.coordinator.userLocation = userLocation
+        context.coordinator.syncAnnotations(mapView, force: userChanged)
         if let focus, focus.id != context.coordinator.focusedPlaceId, let coord = focus.coordinate {
             context.coordinator.focusedPlaceId = focus.id
             mapView.setCenter(
@@ -55,6 +67,14 @@ struct WuhanOfflineMapView: UIViewRepresentable {
                 zoomLevel: 15.5,
                 animated: false
             )
+        }
+        if let request = recenterRequest, request != context.coordinator.lastRecenterRequest {
+            context.coordinator.lastRecenterRequest = request
+            if let coord = userLocation?.coordinate {
+                mapView.setCenter(coord, zoomLevel: 14.5, animated: true)
+            } else {
+                mapView.setCenter(CLLocationCoordinate2D(latitude: 30.55, longitude: 114.32), zoomLevel: 11, animated: true)
+            }
         }
         if context.coordinator.colorScheme != colorScheme {
             context.coordinator.colorScheme = colorScheme
@@ -127,6 +147,8 @@ struct WuhanOfflineMapView: UIViewRepresentable {
         var onTapPlace: (Place) -> Void
         var colorScheme: ColorScheme = .light
         var focusedPlaceId: String?
+        var userLocation: CLLocation?
+        var lastRecenterRequest: UUID?
         private var placedIds = Set<String>()
 
         init(places: [Place], onTapPlace: @escaping (Place) -> Void) {
@@ -134,9 +156,14 @@ struct WuhanOfflineMapView: UIViewRepresentable {
             self.onTapPlace = onTapPlace
         }
 
-        func syncAnnotations(_ mapView: MLNMapView) {
-            let wanted = Set(places.map(\.id))
-            guard wanted != placedIds else { return }
+        /// Sentinel subtitle for the single-fix blue dot. Content slugs never
+        /// use this value, so it cannot collide with a real place.
+        private static let userAnnotationId = "__user_location__"
+
+        func syncAnnotations(_ mapView: MLNMapView, force: Bool = false) {
+            var wanted = Set(places.map(\.id))
+            if userLocation != nil { wanted.insert(Self.userAnnotationId) }
+            guard force || wanted != placedIds else { return }
             placedIds = wanted
             if let existing = mapView.annotations as? [MLNPointAnnotation] {
                 mapView.removeAnnotations(existing)
@@ -149,12 +176,65 @@ struct WuhanOfflineMapView: UIViewRepresentable {
                 point.subtitle = place.id
                 mapView.addAnnotation(point)
             }
+            if let coord = userLocation?.coordinate {
+                let point = MLNPointAnnotation()
+                point.coordinate = coord
+                point.title = "You are here"
+                point.subtitle = Self.userAnnotationId
+                mapView.addAnnotation(point)
+            }
+        }
+
+        /// Category-tinted circular pin for places; white-ringed blue dot for
+        /// the one-shot user position.
+        func mapView(_ mapView: MLNMapView, imageFor annotation: MLNAnnotation) -> MLNAnnotationImage? {
+            guard let point = annotation as? MLNPointAnnotation,
+                  let id = point.subtitle else { return nil }
+            if id == Self.userAnnotationId {
+                return MLNAnnotationImage(
+                    image: Self.circleImage(fill: .systemBlue, ring: .white, diameter: 13),
+                    reuseIdentifier: Self.userAnnotationId
+                )
+            }
+            let place = places.first(where: { $0.id == id })
+            let category = place?.category ?? "default"
+            return MLNAnnotationImage(
+                image: Self.circleImage(fill: Self.pinColor(for: place?.category), ring: .white, diameter: 15),
+                // Distinct identifier per category: MapLibre recycles images by
+                // this key, so a shared key would show the wrong tint.
+                reuseIdentifier: "place-\(category)"
+            )
         }
 
         func mapView(_ mapView: MLNMapView, didSelect annotation: MLNAnnotation) {
-            guard let id = annotation.subtitle,
+            // Deselect immediately. MapLibre otherwise keeps the annotation
+            // selected and a second tap on the same pin fires nothing.
+            mapView.deselectAnnotation(annotation, animated: false)
+            guard let id = annotation.subtitle, id != Self.userAnnotationId,
                   let place = places.first(where: { $0.id == id }) else { return }
             onTapPlace(place)
+        }
+
+        private static func pinColor(for category: String?) -> UIColor {
+            switch category?.lowercased() {
+            case "landmark", "museum", "temple", "historic-street":
+                return DesignSystem.uiAccent
+            case "food-street", "market":
+                return DesignSystem.uiColor(Palette.warning)
+            default:
+                return DesignSystem.uiColor(Palette.river)
+            }
+        }
+
+        private static func circleImage(fill: UIColor, ring: UIColor, diameter: CGFloat) -> UIImage {
+            let outer = diameter + 4
+            let renderer = UIGraphicsImageRenderer(size: CGSize(width: outer, height: outer))
+            return renderer.image { _ in
+                ring.setFill()
+                UIBezierPath(ellipseIn: CGRect(x: 0, y: 0, width: outer, height: outer)).fill()
+                fill.setFill()
+                UIBezierPath(ellipseIn: CGRect(x: 2, y: 2, width: diameter, height: diameter)).fill()
+            }
         }
     }
 }
@@ -164,6 +244,8 @@ struct WuhanOfflineMapView: UIViewRepresentable {
 struct WuhanOfflineMapView: UIViewRepresentable {
     let places: [Place]
     var focus: Place? = nil
+    var userLocation: CLLocation? = nil
+    var recenterRequest: UUID? = nil
     let onTapPlace: (Place) -> Void
 
     func makeUIView(context: Context) -> UIView { UIView() }

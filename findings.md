@@ -5,6 +5,14 @@
 - **技术栈与基线**：SwiftUI + MapLibre（PMTiles 本地矢量底图），支持 iOS 17.0+，明暗双模式与 Dynamic Type。
 - **海外用户核心场景**：无本地网络/无 Google 服务环境下的离线查路、现场打车/问路出示中文、移动支付与预约指南、多日行程编排。
 
+## 1.0.1 修复发现（2026-12-07 晚）
+- `Place.post` slug 与文章封面可 100% 关联：places.json 40/40 有 post，manifest 101/101 文章有 images，映射后 40/40 命中；因此 Places 配图无需新增任何图片字节，运行时建 `[slug: imagePath]` 索引即可（`PlaceCoverResolver`）。
+- MapLibre 图钉二次点击失效的根因是 `didSelect` 后 annotation 保持 selected；`deselectAnnotation(_:animated:)` 立即清除即可，无需重建标注。
+- MapLibre `imageFor` 按 `reuseIdentifier` 复用图片：不同分类必须给不同 identifier，否则先加载的分类颜色会串到后续图钉。
+- 用户位置蓝点不能用 `showsUserLocation = true`（MapLibre 内部开连续定位，违反给 Apple 的「single fix」承诺）；复用 `LocationService.userLocation` 单次坐标画自定义 annotation 才合规。
+- `ContentUnavailableView.search(text:)` 是 iOS 17 API；因为工程有 macOS fallback 分支，需 `#if os(iOS)` + `available` 保护，否则 swift test 在 macOS 上编译失败。
+- 本机只有 CommandLineTools、无完整 Xcode，`xcodebuild build` 不可用；类型级验证只能推 CI。`xcodegen generate` 与 `swiftc -parse` 可作本地前置检查。
+
 ## 5.6 拒审根因（2026-12-07）
 - build 21 被 Guideline 5.6 拒审，Apple 原文指向“features that appear to have been intentionally hidden during the review process”。
 - 真正原因不是内容后门，而是 CI 截图用的 `-UITest*` 启动参数写进了生产代码：`-UITestTab` 切页、`-UITestMap` 直接开地图、`-UITestSkipLocationPrompt` 跳过定位弹窗、`-UITestSeedTrip` 给 Plan 页预置行程。最后一项尤其像“审查模式下才有内容”。

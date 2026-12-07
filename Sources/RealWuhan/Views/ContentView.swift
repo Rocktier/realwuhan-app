@@ -4,6 +4,7 @@ struct ContentView: View {
     @State private var selection: Tab = ContentView.launchTab
     @AppStorage("hasSeenArrivalChecklist") private var hasSeenChecklist = false
     @State private var showingChecklist = false
+    @State private var survivalAnchor: String?
 
     enum Tab: Hashable {
         case home, stories, places, survival, plan
@@ -42,7 +43,7 @@ struct ContentView: View {
                 .tabItem { Label("Places", systemImage: "mappin.and.ellipse") }
                 .tag(Tab.places)
 
-            SurvivalView()
+            SurvivalView(jumpToAnchor: $survivalAnchor)
                 .tabItem { Label("Survival", systemImage: "cross.case") }
                 .tag(Tab.survival)
 
@@ -52,7 +53,10 @@ struct ContentView: View {
         }
         .tint(DesignSystem.accent)
         .sheet(isPresented: $showingChecklist) {
-            OnboardingChecklistView()
+            OnboardingChecklistView { anchor in
+                selection = .survival
+                survivalAnchor = anchor
+            }
         }
         .task {
             #if DEBUG

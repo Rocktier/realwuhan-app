@@ -1,5 +1,20 @@
 import SwiftUI
 
+/// One cross-module search result. `destination` is erased so results from
+/// different modules can share a single `ForEach` in the search view.
+private struct SurvivalSearchHit: Identifiable {
+    let id: String
+    let title: String
+    let subtitle: String
+    let destination: AnyView
+}
+
+private struct SurvivalSearchGroup: Identifiable {
+    let module: String
+    let hits: [SurvivalSearchHit]
+    var id: String { module }
+}
+
 @MainActor
 final class SurvivalViewModel: ObservableObject {
     @Published var tips: [Tip] = []
@@ -43,6 +58,7 @@ final class SurvivalViewModel: ObservableObject {
 }
 
 struct SurvivalView: View {
+    @Binding var jumpToAnchor: String?
     @StateObject private var viewModel = SurvivalViewModel()
     @StateObject private var metroVM = MetroViewModel()
     @StateObject private var phraseVM = PhrasebookViewModel()
@@ -56,24 +72,41 @@ struct SurvivalView: View {
         NavigationStack {
             ScrollViewReader { proxy in
             ScrollView {
-                VStack(spacing: DesignSystem.Space.xl) {
-                    scenarioGrid(proxy: proxy)
-                    metroSection.id("metro")
-                    phrasesSection
-                    internetSection.id("internet")
-                    foodSection
-                    budgetSection
-                    weatherSection.id("weather")
-                    emergencyContactsSection.id("emergency")
-                    currencySection.id("currency")
-                    packingSection
-                    eventsSection
-                    cultureSection
-                    tipsSection
+                Group {
+                    if viewModel.hasSearchText {
+                        searchResultsView
+                    } else {
+                        VStack(spacing: DesignSystem.Space.xl) {
+                            scenarioGrid(proxy: proxy)
+                            metroSection.id("metro")
+                            phrasesSection
+                            internetSection.id("internet")
+                            foodSection
+                            budgetSection
+                            weatherSection.id("weather")
+                            emergencyContactsSection.id("emergency")
+                            currencySection.id("currency")
+                            packingSection
+                            eventsSection
+                            cultureSection
+                            tipsSection
+                        }
+                    }
                 }
                 .padding(.horizontal, DesignSystem.Space.lg)
                 .padding(.top, DesignSystem.Space.sm)
                 .padding(.bottom, DesignSystem.Space.xxl + 56)
+            }
+            .onChange(of: jumpToAnchor) { _, anchor in
+                guard let anchor else { return }
+                // An onboarding jump must show the full page, not search results.
+                viewModel.searchQuery = ""
+                jumpToAnchor = nil
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) {
+                    withAnimation(.easeInOut(duration: 0.3)) {
+                        proxy.scrollTo(anchor, anchor: .top)
+                    }
+                }
             }
             }
             .navigationTitle("Survival")
@@ -90,6 +123,273 @@ struct SurvivalView: View {
             .task { foodVM.load() }
             .task { weatherVM.load() }
         }
+    }
+
+    // MARK: - Cross-module search
+
+    /// Flattens hits from every Survival module into grouped results. The
+    /// search bar used to filter only the bottom Tips list, so anything in
+    /// Metro / Phrases / Internet / Food / Weather / Emergency / Culture was
+    /// unreachable from search. All data is bundled, so this stays offline.
+    private var searchGroups: [SurvivalSearchGroup] {
+        let query = viewModel.searchQuery.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+        guard !query.isEmpty else { return [] }
+        var groups: [SurvivalSearchGroup] = []
+
+        // Metro: match line name or any station (English or Chinese).
+        let metroHits = metroVM.lines.compactMap { line -> SurvivalSearchHit? in
+            let stationMatch = line.stations.first { station in
+                station.name.lowercased().contains(query) || station.nameZh.contains(query)
+            }
+            guard line.name.lowercased().contains(query) ||
+                    line.nameZh.contains(query) || stationMatch != nil else { return nil }
+            let subtitle = stationMatch.map { "\(stationMatch!.name) · \(stationMatch!.nameZh)" } ?? line.nameZh
+            return SurvivalSearchHit(
+                id: "metro-\(line.id)",
+                title: line.name,
+                subtitle: subtitle,
+                destination: AnyView(metroLineDetail(line))
+            )
+        }
+        if !metroHits.isEmpty { groups.append(SurvivalSearchGroup(module: "Transport", hits: metroHits)) }
+
+        // Phrases: match English, Chinese or pinyin.
+        let phraseHits = phraseVM.phrases.compactMap { phrase -> SurvivalSearchHit? in
+            guard phrase.english.lowercased().contains(query) ||
+                    phrase.chinese.contains(query) ||
+                    phrase.pinyin.lowercased().contains(query) else { return nil }
+            return SurvivalSearchHit(
+                id: "phrase-\(phrase.id)",
+                title: phrase.english,
+                subtitle: "\(phrase.chinese) · \(phrase.pinyin)",
+                destination: AnyView(phraseDetail(phrase))
+            )
+        }
+        if !phraseHits.isEmpty { groups.append(SurvivalSearchGroup(module: "Phrasebook", hits: Array(phraseHits.prefix(20)))) }
+
+        // Internet guide: section title, item title / subtitle / body / steps.
+        let internetHits = internetVM.sections.flatMap { section in
+            section.items.compactMap { item -> SurvivalSearchHit? in
+                let haystack = ([section.title, item.title, item.subtitle ?? "", item.body] + (item.steps ?? []))
+                    .joined(separator: " ").lowercased()
+                guard haystack.contains(query) else { return nil }
+                return SurvivalSearchHit(
+                    id: "internet-\(item.id)",
+                    title: item.title,
+                    subtitle: item.subtitle ?? section.title,
+                    destination: AnyView(internetGuideSectionDetail(section))
+                )
+            }
+        }
+        if !internetHits.isEmpty { groups.append(SurvivalSearchGroup(module: "Internet Guide", hits: Array(internetHits.prefix(20)))) }
+
+        // Food guide: section title, item title / subtitle / body / tips.
+        let foodHits = foodVM.sections.flatMap { section in
+            section.items.compactMap { item -> SurvivalSearchHit? in
+                let haystack = ([section.title, item.title, item.subtitle ?? "", item.body] + (item.tips ?? []))
+                    .joined(separator: " ").lowercased()
+                guard haystack.contains(query) else { return nil }
+                return SurvivalSearchHit(
+                    id: "food-\(item.id)",
+                    title: item.title,
+                    subtitle: item.subtitle ?? section.title,
+                    destination: AnyView(foodSectionDetail(section))
+                )
+            }
+        }
+        if !foodHits.isEmpty { groups.append(SurvivalSearchGroup(module: "Food Guide", hits: Array(foodHits.prefix(20)))) }
+
+        // Emergency contacts: name / phone / address. "Hospital" must surface.
+        let emergencyHits = EmergencyContacts.filter { contact in
+            contact.name.lowercased().contains(query) ||
+                contact.address.lowercased().contains(query) ||
+                contact.phone.contains(query)
+        }.map { contact in
+            SurvivalSearchHit(
+                id: "emergency-\(contact.id)",
+                title: contact.name,
+                subtitle: "\(contact.phone) · \(contact.address)",
+                destination: AnyView(emergencyContactDetail(contact))
+            )
+        }
+        if !emergencyHits.isEmpty { groups.append(SurvivalSearchGroup(module: "Emergency", hits: emergencyHits)) }
+
+        // Weather seasons and general tips.
+        let seasonHits = weatherVM.seasons.compactMap { season -> SurvivalSearchHit? in
+            let haystack = ([season.name, season.description, season.clothingAdvice] + season.pros + season.cons + season.tips + (season.specialEvents ?? []))
+                .joined(separator: " ").lowercased()
+            guard haystack.contains(query) else { return nil }
+            return SurvivalSearchHit(
+                id: "weather-\(season.id)",
+                title: season.name,
+                subtitle: "\(season.months) · \(season.temperatureRange)",
+                destination: AnyView(weatherSeasonDetail(season))
+            )
+        }
+        let weatherGeneralHits = weatherVM.generalTips.enumerated().compactMap { index, tip -> SurvivalSearchHit? in
+            guard tip.lowercased().contains(query) else { return nil }
+            return SurvivalSearchHit(
+                id: "weather-tip-\(index)",
+                title: tip,
+                subtitle: "General tip",
+                destination: AnyView(WeatherGuideView())
+            )
+        }
+        let allWeather = seasonHits + weatherGeneralHits
+        if !allWeather.isEmpty { groups.append(SurvivalSearchGroup(module: "Weather", hits: Array(allWeather.prefix(20)))) }
+
+        // Culture tips.
+        let cultureHits = CultureTips.compactMap { tip -> SurvivalSearchHit? in
+            let haystack = ([tip.title, tip.category] + tip.tips).joined(separator: " ").lowercased()
+            guard haystack.contains(query) else { return nil }
+            return SurvivalSearchHit(
+                id: "culture-\(tip.id)",
+                title: tip.title,
+                subtitle: tip.category,
+                destination: AnyView(cultureTipDetail(tip))
+            )
+        }
+        if !cultureHits.isEmpty { groups.append(SurvivalSearchGroup(module: "Culture", hits: cultureHits)) }
+
+        // Survival tips (already filtered by the view model).
+        let tipHits = viewModel.filteredTips.map { tip in
+            SurvivalSearchHit(
+                id: "tip-\(tip.id)",
+                title: tip.title,
+                subtitle: PlaceCategory.displayName(tip.category),
+                destination: AnyView(TipDetailView(tip: tip))
+            )
+        }
+        if !tipHits.isEmpty { groups.append(SurvivalSearchGroup(module: "Survival Tips", hits: Array(tipHits.prefix(20)))) }
+
+        return groups
+    }
+
+    private var hasAnySearchHit: Bool { !searchGroups.isEmpty }
+
+    @ViewBuilder
+    private var searchResultsView: some View {
+        if hasAnySearchHit {
+            VStack(alignment: .leading, spacing: DesignSystem.Space.xl) {
+                ForEach(searchGroups) { group in
+                    VStack(alignment: .leading, spacing: DesignSystem.Space.sm) {
+                        DesignSystem.sectionLabel(group.module)
+                        VStack(alignment: .leading, spacing: 0) {
+                            ForEach(group.hits) { hit in
+                                NavigationLink { hit.destination } label: {
+                                    HStack(spacing: DesignSystem.Space.sm) {
+                                        VStack(alignment: .leading, spacing: 2) {
+                                            Text(hit.title)
+                                                .font(DesignSystem.Typeface.subheadline.weight(.medium))
+                                                .foregroundStyle(DesignSystem.textPrimary)
+                                                .fixedSize(horizontal: false, vertical: true)
+                                            Text(hit.subtitle)
+                                                .font(DesignSystem.Typeface.caption)
+                                                .foregroundStyle(DesignSystem.textTertiary)
+                                                .lineLimit(2)
+                                        }
+                                        Spacer(minLength: DesignSystem.Space.xs)
+                                        Image(systemName: "chevron.right")
+                                            .font(.caption2)
+                                            .foregroundStyle(DesignSystem.textTertiary)
+                                    }
+                                    .padding(.vertical, DesignSystem.Space.sm)
+                                }
+                                .buttonStyle(.plain)
+                            }
+                        }
+                        .padding(.horizontal, DesignSystem.Space.lg)
+                        .nothingCard()
+                    }
+                }
+            }
+        } else {
+            #if os(iOS)
+            if #available(iOS 17.0, *) {
+                ContentUnavailableView.search(text: viewModel.searchQuery)
+            } else {
+                searchEmptyState
+            }
+            #else
+            searchEmptyState
+            #endif
+        }
+    }
+
+    @ViewBuilder
+    private func phraseDetail(_ phrase: Phrase) -> some View {
+        VStack(alignment: .leading, spacing: DesignSystem.Space.md) {
+            Text(phrase.english)
+                .font(DesignSystem.Typeface.title2)
+            Text(phrase.chinese)
+                .font(DesignSystem.Typeface.headline)
+            Text(phrase.pinyin)
+                .font(DesignSystem.Typeface.body)
+                .foregroundStyle(DesignSystem.textSecondary)
+            Button {
+                phraseVM.speak(phrase)
+            } label: {
+                Label("Speak", systemImage: "speaker.wave.2.fill")
+            }
+            .tint(DesignSystem.accent)
+        }
+        .padding(DesignSystem.Space.lg)
+        .navigationTitle("Phrase")
+    }
+
+    @ViewBuilder
+    private func emergencyContactDetail(_ contact: EmergencyContact) -> some View {
+        VStack(alignment: .leading, spacing: DesignSystem.Space.md) {
+            Label(contact.name, systemImage: contact.icon)
+                .font(DesignSystem.Typeface.title2)
+            Text(contact.address)
+                .font(DesignSystem.Typeface.body)
+                .foregroundStyle(DesignSystem.textSecondary)
+            Link(destination: URL(string: "tel:\(contact.phone.filter { $0.isNumber })")!) {
+                Label(contact.phone, systemImage: "phone.fill")
+            }
+            .tint(DesignSystem.accent)
+        }
+        .padding(DesignSystem.Space.lg)
+        .navigationTitle(contact.name)
+    }
+
+    @ViewBuilder
+    private func weatherSeasonDetail(_ season: SeasonInfo) -> some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: DesignSystem.Space.md) {
+                Text(season.name).font(DesignSystem.Typeface.title2)
+                Text("\(season.months) · \(season.temperatureRange)")
+                    .font(DesignSystem.Typeface.subheadline)
+                    .foregroundStyle(DesignSystem.textSecondary)
+                Text(season.description)
+                    .font(DesignSystem.Typeface.body)
+                ForEach(season.tips, id: \.self) { tip in
+                    Label(tip, systemImage: "checkmark.circle")
+                        .font(DesignSystem.Typeface.subheadline)
+                }
+            }
+            .padding(DesignSystem.Space.lg)
+        }
+        .navigationTitle(season.name)
+    }
+
+    @ViewBuilder
+    private func cultureTipDetail(_ tip: CultureTip) -> some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: DesignSystem.Space.md) {
+                Text(tip.title).font(DesignSystem.Typeface.title2)
+                Text(tip.category)
+                    .font(DesignSystem.Typeface.caption)
+                    .foregroundStyle(DesignSystem.textTertiary)
+                ForEach(tip.tips, id: \.self) { detail in
+                    Label(detail, systemImage: "circle.fill")
+                        .font(DesignSystem.Typeface.subheadline)
+                }
+            }
+            .padding(DesignSystem.Space.lg)
+        }
+        .navigationTitle(tip.title)
     }
 
     // MARK: - Scenario grid

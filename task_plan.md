@@ -10,7 +10,9 @@
 
 ## 下一步
 
-build 22 已由 release run `47846744261` 上传，ASC 状态已 `VALID`（id `f4dc23f7-a7b5-4b9c-8cb2-d695e0d1b5cb`）。在 ASC web 把版本 `1.0` 的 build 改为 22，贴 `docs/app-review-notes.md` 的新 5.6 答复，用 “Update Review” / “Resubmit to App Review” 重提。旧 submission `cc502d96...` 处于 `UNRESOLVED_ISSUES`，API 无法直接重提。重提前可先换 6.9" 标注截图：`python3 scripts/upload_screenshots.py --dir docs/app-store/shots-6.9 --version 1.0 --delete-old`。
+**并行两条线：**
+1. **1.0 重提（用户 web 操作）**：build 22 已 `VALID`，在 ASC web 把版本 1.0 的 build 改为 22，贴 `docs/app-review-notes.md` 的新 5.6 答复，用 “Update Review” / “Resubmit to App Review” 重提。旧 submission `cc502d96...` 处于 `UNRESOLVED_ISSUES`，API 无法直接重提。
+2. **1.0.1 迭代（本轮已编码，等 CI）**：按 `docs/handoff-1.0.1-ux-fixes.md` 完成 5 个任务；推 CI 跑 Build & Test + UI Screenshots，类型错误按日志修；全绿后再决定升 build 号并随下一次 1.0.1 提交上传。重提前可先换 6.9" 标注截图：`python3 scripts/upload_screenshots.py --dir docs/app-store/shots-6.9 --version 1.0 --delete-old`。
 
 ## 当前阶段
 
@@ -23,6 +25,15 @@ build 22 已由 release run `47846744261` 上传，ASC 状态已 `VALID`（id `f
 - [x] 修复 `CFBundleVersion`、`PrivacyInfo.xcprivacy`、`pmtiles://file://` 路径与 Pro Max 截图规格
 - [x] 建立基于 `DesignSystem.swift` 的明暗双模式编辑部视觉体系与 Dynamic Type 适配
 - **状态：** complete
+
+### 阶段 6：1.0.1 体验与缺陷修复（handoff 5 任务）
+- [x] 地图：修复图钉二次点击、单次定位蓝点、回到我的位置按钮、分类配色
+- [x] Survival：跨模块搜索（8 模块分组）+ 无结果态
+- [x] Onboarding：前两条清单可点击导流到 Survival 锚点
+- [x] Places：复用随包文章封面（列表 120pt / 详情 180pt）+ Copy address 语义统一
+- [x] 新增 `PlaceCoverResolver`，40/40 地点命中封面，零新增图片字节
+- [ ] CI Build & Test + UI Screenshots 全绿（本机无完整 Xcode，类型检查留 CI）
+- **状态：** in_progress（编码完成，等 CI 验证；未升 build 号）
 
 ### 阶段 2：App Store 上架与真机验收
 - [x] 确认 CI 生成的 6.9"（1320×2868）明暗双模式与地图截图，并合成 6 张带标题/callout 的 App Store 宣传图
