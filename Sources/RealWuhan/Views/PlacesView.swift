@@ -57,11 +57,20 @@ struct PlacesView: View {
     @StateObject private var viewModel = PlacesViewModel()
     @State private var selectedPlace: Place?
     @State private var previewPlace: Place?
-    @State private var showMap = ProcessInfo.processInfo.arguments.contains("-UITestMap")
+    @State private var showMap = PlacesView.initialMapState
     @State private var sortByNearest = false
     @StateObject private var favStore = FavoritesStore.shared
     @StateObject private var locationService = LocationService.shared
     @Environment(\.openURL) private var openURL
+
+    /// Debug-only screenshot hook. Compiled out of the App Store build.
+    private static var initialMapState: Bool {
+        #if DEBUG
+        ProcessInfo.processInfo.arguments.contains("-UITestMap")
+        #else
+        false
+        #endif
+    }
 
     private var sortedPlaces: [Place] {
         let filtered = viewModel.filteredPlaces
@@ -92,8 +101,10 @@ struct PlacesView: View {
             #endif
             .task { await viewModel.load() }
             .onAppear {
-                // UI tests capture screenshots; a system alert would cover them.
+                #if DEBUG
+                // Debug screenshot runs must not be covered by a system alert.
                 guard !ProcessInfo.processInfo.arguments.contains("-UITestSkipLocationPrompt") else { return }
+                #endif
                 locationService.requestPermission()
             }
             .toolbar {

@@ -11,15 +11,17 @@ final class TripViewModel: ObservableObject {
     var totalCount: Int { trips.count }
 
     func loadTrips() {
+        #if DEBUG
         if Self.seedTripForScreenshot {
             seedScreenshotTrip()
             return
         }
+        #endif
         trips = store.trips
     }
 
-    /// Screenshot runs pass `-UITestSeedTrip` so the Plan tab shows a filled
-    /// itinerary instead of the empty state. Ignored in normal launches.
+    #if DEBUG
+    /// Debug-only screenshot hook. Compiled out of the App Store build.
     private static var seedTripForScreenshot: Bool {
         ProcessInfo.processInfo.arguments.contains("-UITestSeedTrip")
     }
@@ -52,6 +54,7 @@ final class TripViewModel: ObservableObject {
             days: [day1, day2]
         )]
     }
+    #endif
 
     func createTrip(name: String, startDate: Date, endDate: Date) {
         let trimmedName = name.trimmingCharacters(in: .whitespacesAndNewlines)

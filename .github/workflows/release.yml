@@ -140,6 +140,21 @@ jobs:
           PLIST
           plutil -lint build/RealWuhan.xcarchive/Info.plist
 
+      - name: Assert no debug hooks in release binary
+        run: |
+          set -euo pipefail
+          BIN=build/RealWuhan.xcarchive/Products/Applications/RealWuhan.app/RealWuhan
+          if [ ! -f "$BIN" ]; then
+            echo "Release binary not found: $BIN" >&2
+            exit 1
+          fi
+          if LC_ALL=C grep -a -q -- '-UITest' "$BIN"; then
+            echo "ERROR: debug test hooks found in release binary" >&2
+            LC_ALL=C grep -a -o -- '-UITest[A-Za-z]*' "$BIN" | sort -u >&2
+            exit 1
+          fi
+          echo "Release binary contains no -UITest hooks"
+
       - name: Inspect archive
         run: |
           set -euo pipefail

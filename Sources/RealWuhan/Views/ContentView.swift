@@ -9,9 +9,9 @@ struct ContentView: View {
         case home, stories, places, survival, plan
     }
 
-    /// Screenshot runs pass `-UITestTab <name>` so CI can capture every tab
-    /// without driving the UI. Ignored in normal launches.
+    /// Debug-only screenshot hook. Compiled out of the App Store build.
     private static var launchTab: Tab {
+        #if DEBUG
         let args = ProcessInfo.processInfo.arguments
         guard let index = args.firstIndex(of: "-UITestTab"), index + 1 < args.count else {
             return .home
@@ -23,6 +23,9 @@ struct ContentView: View {
         case "plan": return .plan
         default: return .home
         }
+        #else
+        return .home
+        #endif
     }
 
     var body: some View {
@@ -52,9 +55,13 @@ struct ContentView: View {
             OnboardingChecklistView()
         }
         .task {
-            // Screenshot runs must not be covered by the checklist sheet.
+            #if DEBUG
+            // Debug screenshot runs must not be covered by the checklist sheet.
             let isUITest = ProcessInfo.processInfo.arguments.contains { $0.hasPrefix("-UITest") }
             showingChecklist = !hasSeenChecklist && !isUITest
+            #else
+            showingChecklist = !hasSeenChecklist
+            #endif
         }
         #if os(iOS)
         .toolbarBackground(.visible, for: .tabBar)

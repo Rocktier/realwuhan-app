@@ -1,9 +1,8 @@
 # App Store Review Notes
 
 Paste the section below into App Store Connect → App Review Information → Notes
-for every submission. It is written to answer Guideline 5.6.0 directly: an
-earlier build was rejected three times because reviewers could not confirm that
-the app has no server-side content gating.
+for every submission. This version directly addresses the Guideline 5.6 rejection
+of build 21.
 
 ---
 
@@ -12,11 +11,19 @@ the app has no server-side content gating.
 RealWuhan is a fully offline city guide for travellers in Wuhan. Nothing in the
 app requires a network connection, an account, a purchase or an unlock code.
 
+**No hidden or reviewer-only behavior.** The previous build kept debug launch
+arguments in the App Store binary. They were used only to capture CI screenshots,
+but one of them pre-filled the Plan tab. That was a mistake. In this build every
+`-UITest*` path is wrapped in `#if DEBUG` and is compiled out of the App Store
+binary. The release pipeline now fails the build if any `-UITest*` string is found
+in the shipped executable. There are no environment switches, unlock codes,
+reviewer-only modes, or different content for different users.
+
 **No network access.** The app makes no HTTP requests. Every article, place,
 phrase, metro line, tip and photo is compiled into the app bundle at build time
 and loaded from disk. There is no download, refresh, sync or "restore" code
-path, and no hidden or reviewer-specific mode: what you see on first launch is
-the complete product.
+path, and no server-side gating: what you see on first launch is the complete
+product.
 
 **No server-gated functionality.** Content is not fetched per user and there is
 no feature that becomes available after approval. Place data, article bodies and
@@ -36,11 +43,11 @@ the same article in Safari for readers who want the full web version with
 comments and updates. It is a plain `openURL` call to a public web page, not an
 account portal, store, or unlock mechanism. The app remains complete without it.
 
-**Suggested test path.** Launch the app and walk the five tabs: Home, Stories,
-Places, Survival, Plan. Open any story from Stories to check body rendering and
-photography, then visit Plan and create a trip to check the local itinerary
-planner. Enabling Airplane Mode changes nothing except that the optional
-realwuhan.com link stops loading.
+**Suggested test path.** Launch the app normally, with no launch arguments or
+special setup. Walk the five tabs: Home, Stories, Places, Survival, Plan. Open
+any story from Stories to check body rendering and photography, then visit Plan
+and create a trip to check the local itinerary planner. Enabling Airplane Mode
+changes nothing except that the optional realwuhan.com link stops loading.
 
 ---
 
