@@ -16,6 +16,8 @@
 - **红线复核：** `grep UITest Sources/` 6 处全部在 `#if DEBUG` 内，未新增裸测试分支；无新增网络请求；`xcodegen generate` 通过。
 - **待办：** CI Build & Test + UI Screenshots 全绿；如类型错误按 CI 日志修。
 - **CI 排错（2026-12-07 深夜）：** 首次 CI `47856691107` 与重跑 `47861406267` 均失败，失败文件锁定 `SurvivalView.swift` 与 `WuhanOfflineMapView.swift`（4 failures，exit 65），但 ci.yml 的 `tail` 管道吞掉编译器诊断；已给 ci.yml 加失败时 `grep error` 打印步骤（`6c054c1`）。已修两处疑似错误：① metro subtitle 强制解包改 `$0`；② MapLibre `MLNAnnotationImage` 用 ObjC 工厂 `annotationImage(with:reuseIdentifier:)` 而非构造器（`bb24844`）。当前 CI `47868137019` 排队中，等结果。本地无 iOS SDK，无法离线 typecheck。
+- **CI 排错续（2026-12-08 凌晨，用户叫停）：** 多次 push 触发并发互相取消，`47868137019`/`47868265308` 均 `cancelled`；`47870625376` 排队 16 分钟未完成，用户指示「不盯 CI，明天再看」。关键修正：复查 `Frameworks/MapLibre.xcframework/.../Headers/MLNAnnotationImage.h`，`+annotationImageWithImage:reuseIdentifier:` 返回 `instancetype` 且无 `NS_SWIFT_NAME`，按 Swift 导入规则应桥接为构造器 `MLNAnnotationImage(image:reuseIdentifier:)`（Mapbox MGL 同类 API 即此写法）；故 `bb24844` 改为工厂调用 `.annotationImage(with:reuseIdentifier:)` 是错误判断，本地已改回构造器写法并 commit 到 `e5b9191` 之后（**仅本地，未推送**）。已逐字段核对 `SurvivalView.swift` 跨模块搜索的全部模型字段、helper 与 detail 方法签名，均匹配，未发现新的确定类型错误。
+- **明天第一步：** 一次性 push 本地 commit（避免多次 push 并发取消），等 CI 失败时的 `grep error` 打印拿到确切 `.swift:行:列: error:` 诊断，再按行修 `SurvivalView.swift` / `WuhanOfflineMapView.swift`。CI 等待期间不要再改代码或 push。
 
 ### 阶段：Guideline 5.6 拒审修复（build 21 → 22）
 - **状态：** 代码与上传已完成；build 22 已 `VALID`；等 ASC web 端重提审核（API 无法直接重提）。
