@@ -15,6 +15,7 @@
 - **验证数据：** places.json 40 个地点全部有 `post`，content-manifest.json 101 篇文章全部有 images，匹配 40/40。
 - **红线复核：** `grep UITest Sources/` 6 处全部在 `#if DEBUG` 内，未新增裸测试分支；无新增网络请求；`xcodegen generate` 通过。
 - **待办：** CI Build & Test + UI Screenshots 全绿；如类型错误按 CI 日志修。
+- **CI 排错（2026-12-07 深夜）：** 首次 CI `47856691107` 与重跑 `47861406267` 均失败，失败文件锁定 `SurvivalView.swift` 与 `WuhanOfflineMapView.swift`（4 failures，exit 65），但 ci.yml 的 `tail` 管道吞掉编译器诊断；已给 ci.yml 加失败时 `grep error` 打印步骤（`6c054c1`）。已修两处疑似错误：① metro subtitle 强制解包改 `$0`；② MapLibre `MLNAnnotationImage` 用 ObjC 工厂 `annotationImage(with:reuseIdentifier:)` 而非构造器（`bb24844`）。当前 CI `47868137019` 排队中，等结果。本地无 iOS SDK，无法离线 typecheck。
 
 ### 阶段：Guideline 5.6 拒审修复（build 21 → 22）
 - **状态：** 代码与上传已完成；build 22 已 `VALID`；等 ASC web 端重提审核（API 无法直接重提）。
