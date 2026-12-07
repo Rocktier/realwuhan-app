@@ -57,6 +57,11 @@ jobs:
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO \
             CODE_SIGN_IDENTITY="" DEVELOPMENT_TEAM="" 2>&1 | tee unit-tests.log | tail -60
 
+      - name: Print unit test compile errors
+        if: failure()
+        run: |
+          grep -E 'error:|warning:' unit-tests.log | head -80 || true
+
       - name: Upload unit test results
         if: always()
         uses: actions/upload-artifact@v4
@@ -193,6 +198,11 @@ jobs:
             -resultBundlePath ./Screenshots.xcresult \
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO \
             CODE_SIGN_IDENTITY="" DEVELOPMENT_TEAM="" 2>&1 | tee screenshots.log | tail -40
+
+      - name: Print screenshot compile errors
+        if: failure()
+        run: |
+          grep -E 'error:|warning:' screenshots.log | head -80 || true
 
       - name: Capture light and dark screens
         shell: bash

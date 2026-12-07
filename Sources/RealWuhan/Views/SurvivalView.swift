@@ -143,7 +143,7 @@ struct SurvivalView: View {
             }
             guard line.name.lowercased().contains(query) ||
                     line.nameZh.contains(query) || stationMatch != nil else { return nil }
-            let subtitle = stationMatch.map { "\(stationMatch!.name) · \(stationMatch!.nameZh)" } ?? line.nameZh
+            let subtitle = stationMatch.map { "\($0.name) · \($0.nameZh)" } ?? line.nameZh
             return SurvivalSearchHit(
                 id: "metro-\(line.id)",
                 title: line.name,
