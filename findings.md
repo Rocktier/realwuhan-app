@@ -12,6 +12,10 @@
 - 用户位置蓝点不能用 `showsUserLocation = true`（MapLibre 内部开连续定位，违反给 Apple 的「single fix」承诺）；复用 `LocationService.userLocation` 单次坐标画自定义 annotation 才合规。
 - `ContentUnavailableView.search(text:)` 是 iOS 17 API；因为工程有 macOS fallback 分支，需 `#if os(iOS)` + `available` 保护，否则 swift test 在 macOS 上编译失败。
 - 本机只有 CommandLineTools、无完整 Xcode，`xcodebuild build` 不可用；类型级验证只能推 CI。`xcodegen generate` 与 `swiftc -parse` 可作本地前置检查。
+- MapLibre 头文件 `+annotationImageWithImage:reuseIdentifier:` 返回 `instancetype` 且无 `NS_SWIFT_NAME`，Swift 桥接为**构造器** `MLNAnnotationImage(image:reuseIdentifier:)`，不是工厂 `.annotationImage(with:reuseIdentifier:)`。该误判一度写进 `bb24844`，`887dc67` 已回正。framework 无 swiftinterface（纯 ObjC module map），命名只能按 ObjC 桥接规则推断。
+- CI 日志诊断被 `.github/workflows/ci.yml` 的 `2>&1 | tee ... | tail` 管道截断；已加 `if: failure()` 的 `grep -E 'error:|warning:'` 打印步骤。GitHub Actions 日志保留期短，run 跑完后数小时内 `gh run view --log` 会返回空，诊断要当场抓。
+- push 触发的 CI 配 `concurrency: cancel-in-progress: true`；连续多次 push（代码/台账/修复各自一次）会把前一次 run 全部 `cancelled`，导致始终拿不到编译结果。**收敛所有改动后一次性 push**，等待期间不要再改代码或 push。
+- macOS runner 凌晨排队可达 16 分钟以上（`47870625376`），属容量问题非代码失败。
 
 ## 5.6 拒审根因（2026-12-07）
 - build 21 被 Guideline 5.6 拒审，Apple 原文指向“features that appear to have been intentionally hidden during the review process”。

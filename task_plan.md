@@ -12,7 +12,7 @@
 
 **并行两条线：**
 1. **1.0 重提（用户 web 操作）**：build 22 已 `VALID`，在 ASC web 把版本 1.0 的 build 改为 22，贴 `docs/app-review-notes.md` 的新 5.6 答复，用 “Update Review” / “Resubmit to App Review” 重提。旧 submission `cc502d96...` 处于 `UNRESOLVED_ISSUES`，API 无法直接重提。
-2. **1.0.1 迭代（本轮已编码，等 CI）**：按 `docs/handoff-1.0.1-ux-fixes.md` 完成 5 个任务；推 CI 跑 Build & Test + UI Screenshots，类型错误按日志修；全绿后再决定升 build 号并随下一次 1.0.1 提交上传。重提前可先换 6.9" 标注截图：`python3 scripts/upload_screenshots.py --dir docs/app-store/shots-6.9 --version 1.0 --delete-old`。
+2. **1.0.1 迭代（编码完成，CI 未过）**：5 个任务已落地；本地修复 `887dc67` 已提交但未推送。用户已叫停盯 CI。明天第一步：一次性 push `887dc67`（避免多次 push 触发并发取消），等 CI 失败打印 `.swift:行:列: error:` 后按行修 `SurvivalView.swift` / `WuhanOfflineMapView.swift`；等待期间不改代码、不 push。全绿后再决定升 build 号。详见 `docs/handoff-1.0.1-ux-fixes.md` 执行状态段。
 
 ## 当前阶段
 
@@ -32,8 +32,10 @@
 - [x] Onboarding：前两条清单可点击导流到 Survival 锚点
 - [x] Places：复用随包文章封面（列表 120pt / 详情 180pt）+ Copy address 语义统一
 - [x] 新增 `PlaceCoverResolver`，40/40 地点命中封面，零新增图片字节
-- [ ] CI Build & Test + UI Screenshots 全绿（本机无完整 Xcode，类型检查留 CI）
-- **状态：** in_progress（编码完成，等 CI 验证；未升 build 号）
+- [ ] CI Build & Test + UI Screenshots 全绿（本机无完整 Xcode，类型检查留 CI；失败锁定 SurvivalView.swift / WuhanOfflineMapView.swift）
+- [x] ci.yml 加失败时错误打印步骤（`6c054c1`）
+- [x] 本地修复 `887dc67`：MapLibre `MLNAnnotationImage` 构造写法回正（构造非工厂），metro subtitle 去强制解包
+- **状态：** in_progress（编码完成，CI 未过；本地领先 origin 1 commit 未推送；用户叫停盯 CI，明天再验证）
 
 ### 阶段 2：App Store 上架与真机验收
 - [x] 确认 CI 生成的 6.9"（1320×2868）明暗双模式与地图截图，并合成 6 张带标题/callout 的 App Store 宣传图
@@ -93,6 +95,8 @@
 | ASC export 90713 / 90022 / 90023 / 90474 | 2 | 补齐 5 个 AppIcon 尺寸；`TARGETED_DEVICE_FAMILY: "1"` 限定 iPhone |
 | Release archive 自动新建 profile 风险 | 1 | `release.yml` 指定已存在 profile UUID `916648bf-7e7b-4a8f-98ab-650834663bbf` |
 | build 21 被 Guideline 5.6 拒审（疑似隐藏功能） | 1 | 根因是 Release 包保留 `-UITestSeedTrip` 等截图钩子；全部包进 `#if DEBUG`，build 22 重传，审核备注直答 5.6 |
+| 1.0.1 CI 反复失败但拿不到编译诊断 | 4+ | ci.yml 的 `tail` 吞掉错误 → 已加失败打印；连续 push 触发 `concurrency` 互相取消 → 改为一次性 push 后等结果 |
+| `MLNAnnotationImage` 构造误用工厂方法 | 1 | 头文件 `annotationImageWithImage:reuseIdentifier:` 返回 `instancetype` 且无 `NS_SWIFT_NAME`，Swift 桥接为构造器 `init(image:reuseIdentifier:)`；本地 `887dc67` 已回正 |
 
 ## 备注
 - 本文档为 `planning-with-files-zh` 规划台账，与 `PLAN.md`（工程变更记录）、`docs/product-benchmark-audit.md`（详细对标审计）配合使用。

@@ -9,6 +9,32 @@
 
 ---
 
+## 执行状态（2026-12-08 更新）
+
+**5 个任务已全部编码完成，本地 `swiftc -parse` 全过；CI 类型检查尚未通过，未升 build 号、未上传、未重提审核。**
+
+| 任务 | 状态 | 落地文件 |
+|------|------|---------|
+| 1 地图定位与图钉交互 | 已编码 | `WuhanOfflineMapView.swift`、`PlacesView.swift` |
+| 2 Survival 跨模块搜索 | 已编码 | `SurvivalView.swift` |
+| 3 Onboarding 可点击导流 | 已编码 | `OnboardingChecklistView.swift`、`ContentView.swift` |
+| 4 Places 配图 + Copy 语义 | 已编码 | `PlacesView.swift`、`PlaceDetailView.swift`、新增 `PlaceCoverResolver.swift` |
+| 5 图钉分类配色 | 已编码 | `WuhanOfflineMapView.swift` |
+
+**与原始修改建议的差异（实际实现偏离，验收时按实际为准）：**
+- 任务 1/5 的蓝点与图钉均用 `imageFor` 返回的 `MLNAnnotationImage`（`annotationImage` 图片），不是自定义 `viewFor` 视图；`MLNAnnotationImage` 构造用 `init(image:reuseIdentifier:)`，**不是** `.annotationImage(with:reuseIdentifier:)` 工厂方法（头文件无 `NS_SWIFT_NAME`，ObjC `instancetype` 方法桥接为 Swift 构造器）。
+- 任务 1 的 recenter 状态名为 `recenterRequest: UUID?`（非 `recenterToken`）。
+- 任务 3 用 `jumpToAnchor: Binding<String?>` 传锚点（非 `onSelectShortcut` 回调枚举）。
+- 任务 4 配图走 `PlaceCoverResolver`（`ContentClient` 是 actor，需 async 预加载），不是 `ArticleRepository` 同步调用。
+
+**阻塞与下一步（用户已叫停盯 CI）：**
+- CI 失败集中在 `SurvivalView.swift` 与 `WuhanOfflineMapView.swift`；ci.yml 已加失败时 `grep error` 打印，但连续 push 触发 `concurrency` 互相取消，run 始终跑不出确切诊断。
+- 本地修复 `887dc67`（MapLibre 构造器写法回正 + 台账）已提交，**未推送**（`origin/main` 停在 `e5b9191`）。
+- 明天第一步：一次性 push `887dc67`，等 CI 打印 `.swift:行:列: error:` 后按行修；等待期间不改代码、不 push。
+- 红线复核：`-UITest*` 全部在 `#if DEBUG` 内，无新增网络请求。
+
+---
+
 ## 任务 1：修复离线地图定位与图钉交互 Bug（最高优先级）
 
 ### 问题根因
