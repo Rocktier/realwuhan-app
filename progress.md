@@ -1,5 +1,22 @@
 # 进度日志：RealWuhan iOS App
 
+## 会话：2026-12-07
+
+### 阶段：Guideline 5.6 拒审修复（build 21 → 22）
+- **状态：** 代码与上传已完成；等 build 22 从 `PROCESSING` 变 `VALID`，再在 ASC web 端重提审核。
+- **拒审原因：** Guideline 5.6 Developer Code of Conduct —— “features appear to have been intentionally hidden during the review process”。
+- **根因：** 生产代码里保留了 CI 截图用的 `-UITest*` 启动参数分支；`-UITestSeedTrip` 会让 Plan 页预置行程，`-UITestTab` / `-UITestMap` / `-UITestSkipLocationPrompt` 也会改变界面行为。Release 包没有编译隔离，构成“特殊启动方式才出现的功能”。
+- **执行的操作：**
+  1. 用 ASC API 确认：版本 `1.0` 为 `REJECTED`，review submission `cc502d96-c57e-4b5d-ba0e-df3a4c570133` 为 `UNRESOLVED_ISSUES`，关联 build **21**（`7ed4062c-9653-467e-ba36-f4e9ea68198d`），不是此前台账误记的 build 9。
+  2. commit `0601ece`：把 `ContentView.swift`、`TripViewModel.swift`、`PlacesView.swift` 中所有 `-UITest*` 分支包进 `#if DEBUG`；Release 二进制不再包含任何测试钩子。CI 截图 job 用 Debug 配置，仍能继续截图。
+  3. `.github/workflows/release.yml` 新增 “Assert no debug hooks in release binary”：`grep -a` 检查编译后可执行文件，出现 `-UITest` 即失败。CI run `47846744261` 该步骤已通过。
+  4. `docs/app-review-notes.md` 重写 5.6 答复：明确说明旧 build 的错误、已移除全部调试钩子、发布流水线有二进制断言、无 reviewer-only 路径；测试路径改为“正常启动，无需参数”。
+  5. `project.yml` 升 build 22；用 CI release run `47846744261` 上传，日志显示 `Uploaded RealWuhan` / `** EXPORT SUCCEEDED **`。ASC API 已见 build 22，`PROCESSING`，uploaded `2026-12-07T07:01:47-08:00`。
+  6. 本地 `swiftc -parse` 三份 Swift 通过；`ruby -ryaml` 校验 release.yml 通过。
+- **创建/修改的文件：** `Sources/RealWuhan/Views/ContentView.swift`、`Sources/RealWuhan/ViewModels/TripViewModel.swift`、`Sources/RealWuhan/Views/PlacesView.swift`、`.github/workflows/release.yml`、`docs/app-review-notes.md`、`project.yml`。
+- **验证：** Release run `47846744261` success；CI run `47846690141` 排队中（非阻塞，Release 已独立编译成功）。ASC build 22 正在处理。
+- **下一步：** build 22 变 `VALID` 后，把 1.0 版本的 build 选为 22，更新审核备注为 `docs/app-review-notes.md` 的新文本，用 ASC web 的 “Update Review” / “Resubmit to App Review” 重提。旧 submission 处于 `UNRESOLVED_ISSUES`，API 无法直接重提。若有空，可同时上传 6.9" 标注截图。
+
 ## 会话：2026-12-04
 
 ### 阶段：修复 Release 签名与图标，build 21 已提交审核

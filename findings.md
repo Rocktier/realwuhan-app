@@ -5,6 +5,13 @@
 - **技术栈与基线**：SwiftUI + MapLibre（PMTiles 本地矢量底图），支持 iOS 17.0+，明暗双模式与 Dynamic Type。
 - **海外用户核心场景**：无本地网络/无 Google 服务环境下的离线查路、现场打车/问路出示中文、移动支付与预约指南、多日行程编排。
 
+## 5.6 拒审根因（2026-12-07）
+- build 21 被 Guideline 5.6 拒审，Apple 原文指向“features that appear to have been intentionally hidden during the review process”。
+- 真正原因不是内容后门，而是 CI 截图用的 `-UITest*` 启动参数写进了生产代码：`-UITestTab` 切页、`-UITestMap` 直接开地图、`-UITestSkipLocationPrompt` 跳过定位弹窗、`-UITestSeedTrip` 给 Plan 页预置行程。最后一项尤其像“审查模式下才有内容”。
+- 修法：全部包进 `#if DEBUG`。release 流水线用 `grep -a` 检查编译后的可执行文件，出现 `-UITest` 即失败。审核备注也直答：旧包确有调试参数，已移除，无 reviewer-only 路径。
+- ASC API 能查状态但不能返回拒审理由；`reviewSubmissionItems` 只有 `state`，单实例 GET 被禁。具体理由必须来自 Resolution Center / 邮件。
+- 被拒版本关联的是 build **21**，不是 12-03 台账里误记的 build 9。后续以 build 21/22 为准。
+
 ## 研究发现（2026-12-03 源码与产品对标审计）
 
 ### 现有亮点

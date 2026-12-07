@@ -10,7 +10,7 @@
 
 ## 下一步
 
-等 Apple 审核结果（submission `cc502d96-c57e-4b5d-ba0e-df3a4c570133`，build 21，`WAITING_FOR_REVIEW`）。P0/P1/P2 已完成并通过 CI，仅剩：审核结束后换 6.9" 标注截图、地图当前位置蓝点、真机走查（无设备）。若再被 5.6 拒，先确认审核备注生效，再按 `docs/app-review-notes.md` 回复。
+build 22 已由 release run `47846744261` 上传，ASC 状态 `PROCESSING`。等变 `VALID` 后，在 ASC web 把版本 `1.0` 的 build 改为 22，贴 `docs/app-review-notes.md` 的新 5.6 答复，用 “Update Review” / “Resubmit to App Review” 重提。旧 submission `cc502d96...` 处于 `UNRESOLVED_ISSUES`，API 无法直接重提。重提前可先换 6.9" 标注截图：`python3 scripts/upload_screenshots.py --dir docs/app-store/shots-6.9 --version 1.0 --delete-old`。
 
 ## 当前阶段
 
@@ -26,10 +26,13 @@
 
 ### 阶段 2：App Store 上架与真机验收
 - [x] 确认 CI 生成的 6.9"（1320×2868）明暗双模式与地图截图，并合成 6 张带标题/callout 的 App Store 宣传图
-- [x] 确认 build 21 已上传 App Store Connect，并写入审核备注（1818 字符）
+- [x] build 21 提审后被 Guideline 5.6 拒审；根因是 Release 包保留了 `-UITest*` 截图钩子
+- [x] build 22 已移除全部 `-UITest*` 分支（`#if DEBUG`），release 流水线加二进制断言，审核备注改为直答 5.6
+- [x] build 22 已上传 ASC（`47846744261`，`PROCESSING`）
+- [ ] 待 build 22 `VALID` 后在 ASC web 重提审核并贴新备注
 - [ ] iPhone SE 真机离线走查 5 个 Tab 与 PMTiles 底图渲染，核对 `REALWUHAN_MVP_REQUIREMENTS.md`
-- [ ] 审核结束后把 6 张 6.9" 标注图换上（脚本 `scripts/upload_screenshots.py`，素材 `docs/app-store/shots-6.9/`）
-- **状态：** complete（build 21 已提交审核，等待结果）
+- [ ] 重提前把 6 张 6.9" 标注图换上（脚本 `scripts/upload_screenshots.py`，素材 `docs/app-store/shots-6.9/`）
+- **状态：** in_progress（build 21 被拒，build 22 待重提）
 
 ### 阶段 3：P0 核心闭环与现场交互补齐
 - [x] `HomeView` 的 `featuredCard` 改为 `NavigationLink` 跳转 `ArticleDetailView`（消除离线跳 Safari 断链）
@@ -66,6 +69,8 @@
 | 宣传图必须带标注/注释，不直接提交裸 App 截图 | 用户判断裸截图低端；CI 原始截图作为素材，由 `compose-store-screenshots.py` 合成 6 张说明图 |
 | 隐私页先用 GitHub Pages 作为 ASC URL | Vercel token 过期且 API 不可达；`https://rocktier.github.io/realwuhan-app/privacy.html` 已验证 200 |
 | release 复用已有 development profile UUID | 避免 `-allowProvisioningUpdates` 自动新建证书/profile 触发限制或扩容错误 |
+| 截图钩子一律包在 `#if DEBUG` | build 21 因 Release 包保留 `-UITest*` 被 Guideline 5.6 拒审；Debug 配置仍能截图，App Store 包完全无测试分支 |
+| release 加二进制断言 `grep -a '-UITest'` | 防止测试钩子再次随包发布；CI 直接失败而不是等 Apple 拒审 |
 
 ## 遇到的错误
 
@@ -76,6 +81,7 @@
 | Vercel token 过期、API 不可达 | 1 | 改用 GitHub Pages 发布 `docs/privacy.html`，Listing URL 同步 |
 | ASC export 90713 / 90022 / 90023 / 90474 | 2 | 补齐 5 个 AppIcon 尺寸；`TARGETED_DEVICE_FAMILY: "1"` 限定 iPhone |
 | Release archive 自动新建 profile 风险 | 1 | `release.yml` 指定已存在 profile UUID `916648bf-7e7b-4a8f-98ab-650834663bbf` |
+| build 21 被 Guideline 5.6 拒审（疑似隐藏功能） | 1 | 根因是 Release 包保留 `-UITestSeedTrip` 等截图钩子；全部包进 `#if DEBUG`，build 22 重传，审核备注直答 5.6 |
 
 ## 备注
 - 本文档为 `planning-with-files-zh` 规划台账，与 `PLAN.md`（工程变更记录）、`docs/product-benchmark-audit.md`（详细对标审计）配合使用。
