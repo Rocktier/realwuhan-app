@@ -226,7 +226,9 @@ struct SurvivalView: View {
                 destination: AnyView(weatherSeasonDetail(season))
             )
         }
-        let weatherGeneralHits = weatherVM.generalTips.enumerated().compactMap { index, tip -> SurvivalSearchHit? in
+        let weatherGeneralHits = weatherVM.generalTips.enumerated().compactMap { pair -> SurvivalSearchHit? in
+            let index = pair.offset
+            let tip = pair.element
             guard tip.lowercased().contains(query) else { return nil }
             return SurvivalSearchHit(
                 id: "weather-tip-\(index)",
