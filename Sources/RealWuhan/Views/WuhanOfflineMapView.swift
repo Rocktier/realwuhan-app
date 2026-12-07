@@ -191,15 +191,15 @@ struct WuhanOfflineMapView: UIViewRepresentable {
             guard let point = annotation as? MLNPointAnnotation,
                   let id = point.subtitle else { return nil }
             if id == Self.userAnnotationId {
-                return MLNAnnotationImage(
-                    image: Self.circleImage(fill: .systemBlue, ring: .white, diameter: 13),
+                return MLNAnnotationImage.annotationImage(
+                    with: Self.circleImage(fill: .systemBlue, ring: .white, diameter: 13),
                     reuseIdentifier: Self.userAnnotationId
                 )
             }
             let place = places.first(where: { $0.id == id })
             let category = place?.category ?? "default"
-            return MLNAnnotationImage(
-                image: Self.circleImage(fill: Self.pinColor(for: place?.category), ring: .white, diameter: 15),
+            return MLNAnnotationImage.annotationImage(
+                with: Self.circleImage(fill: Self.pinColor(for: place?.category), ring: .white, diameter: 15),
                 // Distinct identifier per category: MapLibre recycles images by
                 // this key, so a shared key would show the wrong tint.
                 reuseIdentifier: "place-\(category)"
