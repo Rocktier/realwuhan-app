@@ -220,9 +220,9 @@ struct WuhanOfflineMapView: UIViewRepresentable {
             case "landmark", "museum", "temple", "historic-street":
                 return DesignSystem.uiAccent
             case "food-street", "market":
-                return DesignSystem.uiColor(Palette.warning)
+                return DesignSystem.uiColor(DesignSystem.Palette.warning)
             default:
-                return DesignSystem.uiColor(Palette.river)
+                return DesignSystem.uiColor(DesignSystem.Palette.river)
             }
         }
 
@@ -231,9 +231,9 @@ struct WuhanOfflineMapView: UIViewRepresentable {
             let renderer = UIGraphicsImageRenderer(size: CGSize(width: outer, height: outer))
             return renderer.image { _ in
                 ring.setFill()
-                UIBezierPath(ellipseIn: CGRect(x: 0, y: 0, width: outer, height: outer)).fill()
+                UIBezierPath(ovalIn: CGRect(x: 0, y: 0, width: outer, height: outer)).fill()
                 fill.setFill()
-                UIBezierPath(ellipseIn: CGRect(x: 2, y: 2, width: diameter, height: diameter)).fill()
+                UIBezierPath(ovalIn: CGRect(x: 2, y: 2, width: diameter, height: diameter)).fill()
             }
         }
     }
