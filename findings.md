@@ -93,3 +93,12 @@
 - Apple 上传接口可能瞬时返回 HTTP 429；不要改脚本，冷却后重跑 release workflow 即可。
 - ASC 重提审核若提示已有较新构建版本，须先在版本页删除旧 build，再从「添加构建版本」选最新 build，否则会误提旧包。
 - 新版审核备注必须明说 `-UITest*` 已包在 `#if DEBUG`、release 二进制有 grep 断言、无网络/账号/隐藏功能，直接回应 Guideline 5.6。
+
+## 2026-12-08 等待审核期间的 ASC 上架前体检（只读，不改动已提交版本）
+- 版本 `b100f4b6`（1.0）状态 `WAITING_FOR_REVIEW`，`releaseType = AFTER_APPROVAL`，未设最早发布日期，审核通过即自动发布。
+- App 合规：中国大陆「安全评估」与「人工智能生成或合成内容」两项均为**有效**（2026-11-24 更新）；ICP 备案号未设置（App 无 ICP 需求）。
+- App 隐私：隐私政策 URL `https://realwuhan.com/privacy-policy.html`（200），数据类型声明为**未从此 App 中收集数据**，与 5.6 备注口径一致。
+- 价格与销售范围：174 个国家或地区可用，1 个未供应；税务类别为 App Store 软件。
+- 截屏：「带灵动岛的 iPhone」槽位已有 5 张（mas-1..5.png）；iPhone Duo 与 iPad 槽位为空（可上架，非必需）。
+- 所有 ASC 引用外链（隐私政策、support、marketing、GitHub Pages 隐私页）均返回 200。
+- 地图截图复核：CI 产物 `places-map-light.png` 显示英文地名（Wuchang / Hongshan / Qingshan）+ 中文双行标注、分类彩色图钉、attribution 按钮可见，浅色模式无黑顶。
