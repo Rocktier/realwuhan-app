@@ -98,6 +98,14 @@
 | 1.0.1 CI 反复失败但拿不到编译诊断 | 4+ | ci.yml 的 `tail` 吞掉错误 → 已加失败打印；连续 push 触发 `concurrency` 互相取消 → 改为一次性 push 后等结果 |
 | `MLNAnnotationImage` 构造误用工厂方法 | 1 | 头文件 `annotationImageWithImage:reuseIdentifier:` 返回 `instancetype` 且无 `NS_SWIFT_NAME`，Swift 桥接为构造器 `init(image:reuseIdentifier:)`；本地 `887dc67` 已回正 |
 
+| 1.0.1 CI 编译错误诊断被 `tail` 吞掉 | 多轮 | ci.yml 失败时 `grep error` 打印；一次性 push 避免 concurrency 互取消 |
+| `MLNMapView.annotationImage` 成员不存在 | 1 | 改用 `MLNAnnotationImage(image:reuseIdentifier:)` 构造器 |
+| `Palette` 未限定命名空间 | 1 | 改回 `DesignSystem.Palette.warning` |
+| `UIBezierPath.ellipseIn` 不存在 | 1 | 改用 `ovalIn:` |
+| ASC 上传 HTTP 429 | 2 | 冷却 90 秒重跑 release workflow 成功 |
+| ASC 提示「已有较新的构建版本」 | 1 | 删除版本页旧 build 21，添加 build 23 后重提 |
+
 ## 备注
 - 本文档为 `planning-with-files-zh` 规划台账，与 `PLAN.md`（工程变更记录）、`docs/product-benchmark-audit.md`（详细对标审计）配合使用。
 - 每完成一个阶段需同步更新状态、`progress.md` 与 `findings.md`。
+- 2026-12-08：1.0.1 修复全部合入 build 23 并已重提审核，等待 Apple 结果；期间不要再改代码或 push。

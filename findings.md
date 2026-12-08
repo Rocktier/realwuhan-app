@@ -85,3 +85,11 @@
 ## 视觉/浏览器发现
 - `docs/screenshots/home.png`：早期截图保留了顶部大图 Hero（现代码中 `HomeView.swift` 已改为精简 `brandLine` + `featuredCard` 内嵌封面图，避免了首屏连续两张大图挤占内容）。
 - `docs/screenshots/places.png`：验证了暖纸底卡片与 `English OK` 徽章视觉清晰，但横向分类胶囊出现 `Food-Street` 原始命名，且开启定位排序后卡片缺少距离数值提示。
+
+## 2026-12-08 上架流程发现
+- CI 失败诊断必须独立打印 `grep -E "error:"`；`tail -N` 会截掉真正的 Swift 错误行。
+- 连续 push 会因 workflow `concurrency` 互相取消，导致没有可用诊断；修完再一次性 push。
+- `MLNAnnotationImage` 在 Swift 中是构造器 `init(image:reuseIdentifier:)`，不是工厂方法；`UIBezierPath` 用 `ovalIn:` 而非 `ellipseIn:`。
+- Apple 上传接口可能瞬时返回 HTTP 429；不要改脚本，冷却后重跑 release workflow 即可。
+- ASC 重提审核若提示已有较新构建版本，须先在版本页删除旧 build，再从「添加构建版本」选最新 build，否则会误提旧包。
+- 新版审核备注必须明说 `-UITest*` 已包在 `#if DEBUG`、release 二进制有 grep 断言、无网络/账号/隐藏功能，直接回应 Guideline 5.6。

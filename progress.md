@@ -162,11 +162,32 @@
 | 12-03 23:38 | Archive 阶段自动新建证书/profile 风险 | 1 | `release.yml` 复用已存在 profile UUID，不再让 `-allowProvisioningUpdates` 扩容 |
 | - | 无 | - | - |
 
+### 阶段 4：1.0.1 修复上线与 5.6 拒审重提（2026-12-08 完成）
+- **状态：** done（等待 Apple 审核结果）
+- **执行的操作：**
+  - 一次性 push `e5b9191..db5794c`，CI run `47973819634` 三个 job 全绿。
+  - Release 触发 build 23；首次上传遭 Apple 429，冷却 90 秒后重跑成功；build 23 在 ASC 转 VALID。
+  - ASC Web 更新审核备注为 `docs/app-review-notes.md` 新版、删除旧 build 21、挂 build 23，点「更新审核」→「重新提交至 App 审核」。
+  - 提交 `cc502d96-c57e-4b5d-ba0e-df3a4c570133` 状态 `WAITING_FOR_REVIEW`。
+
+## 测试结果新增
+| 测试 | 输入 | 预期 | 实际 | 状态 |
+|------|------|------|------|------|
+| 1.0.1 CI 全绿 | run `47973819634` / `db5794c` | 三 job 全过 | Build+IPA / UI Screenshots / Build&Test 全 success | 通过 |
+| Release build 23 上传 | run `47984080640` | ASC 出现 build 23 | 首跑 429 失败，重跑 Upload succeeded，build 23 VALID | 通过（重试后） |
+| 5.6 拒审重提 | ASC web build 23 + 新备注 | 提交转等待审核 | `WAITING_FOR_REVIEW`，项目显示 1.0 (23) | 通过 |
+
+## 错误日志新增
+| 时间戳 | 错误 | 尝试次数 | 解决方案 |
+|--------|------|---------|---------|
+| 12-08 12:10 | ASC 上传 HTTP 429（Failed to upload part number 1） | 2 | 冷却后重跑 release workflow，上传成功 |
+| 12-08 12:20 | 点「更新审核」提示存在较新构建版本 | 1 | 删除版本页旧 build 21，添加 build 23 后重提 |
+
 ## 五问重启检查
 | 问题 | 答案 |
 |------|------|
-| 我在哪里？ | 阶段 2（上架准备与真机验证）。今天已完成地图验证、6 张带标注宣传图、隐私页、CI release 上传链路；停在 build 9 上传结果确认前 |
-| 我要去哪里？ | 下次先查 release run `47140969446` 结论；若 build 9 已在 ASC，填审核备注并提交审核，再做 iPhone SE 离线走查；之后才启动 P0 改造 |
+| 我在哪里？ | 阶段 4 完成：build 23 已重提审核，状态 WAITING_FOR_REVIEW；等待 Apple 结果 |
+| 我要去哪里？ | 下次查 ASC 审核结果；若通过则做 iPhone SE 离线走查与 MVP 需求核对；若再拒则按新回复处理 |
 | 目标是什么？ | 将 RealWuhan 打造为无网零摩擦的武汉随身现场工具并完成 App Store 上架 |
-| 我学到了什么？ | 今天最大坑是官方 Protomaps 模板已带 `pmtiles://file://`，只缺绝对路径替换；ASC export 需要完整图标与 iPhone-only 设备族；用户明确不要裸 App 截图，宣传图必须带标注 |
-| 我做了什么？ | 完成 build 8 IPA、浅/深色英文地图截图、6 张标注宣传图、GitHub Pages 隐私页、release CI、AppIcon/设备族修复、profile 复用、产品对标审计与三本台账；后台轮询已停止，未继续操作 |
+| 我学到了什么？ | 1.0.1 编译错误靠一次性 push + CI grep 才拿到诊断；ASC 上传可能瞬时 429，重跑即可；重提新版必须先删旧 build 再挂新 build |
+| 我做了什么？ | 修完 1.0.1 编译错误、CI 全绿、release build 23 上传、ASC 备注更新/换 build/重提审核；浏览器任务已 finish |

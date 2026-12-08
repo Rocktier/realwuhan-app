@@ -138,3 +138,14 @@
    - 确认 `WuhanOfflineMapView`、`OnboardingChecklistView` 等改动未引入任何无 `#if DEBUG` 保护的测试分支。
 3. **台账更新**：
    - 完成后更新 `task_plan.md`、`progress.md`、`findings.md` 与 `PLAN.md`。
+
+
+---
+
+## 最终执行结果（2026-12-08）
+
+- 一次性 push `e5b9191..db5794c` 后 CI run `47973819634` 三 job 全绿，1.0.1 五个任务的编译错误全部消除。
+- Release run `47984080640` 首跑上传遇 Apple HTTP 429，冷却后重跑成功；build 23 在 ASC 为 VALID，已包含全部 1.0.1 修复。
+- ASC web 已更新审核备注、删除旧 build 21、挂载 build 23，并通过 Update Review → Resubmit 重提。
+- 提交 `cc502d96-c57e-4b5d-ba0e-df3a4c570133` 状态 `WAITING_FOR_REVIEW`，项目为 `1.0 (23)`。
+- 剩余：等待 Apple 审核结果；审核期间不要再改代码或 push。
