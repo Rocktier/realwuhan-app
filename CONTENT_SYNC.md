@@ -13,14 +13,14 @@ This project includes one self-contained content generator.
 ### Node.js
 
 ```bash
-cd "/Users/danglei/Documents/vibe coding/realwuhan-app"
+cd "/Users/danglei/Documents/vibe coding/iOS/realwuhan-app"
 npx tsx scripts/generate-content-package.ts
 ```
 
 ### TypeScript
 
 ```bash
-cd "/Users/danglei/Documents/vibe coding/realwuhan-app"
+cd "/Users/danglei/Documents/vibe coding/iOS/realwuhan-app"
 npx tsx scripts/generate-content-package.ts
 ```
 

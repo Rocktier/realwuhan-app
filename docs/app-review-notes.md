@@ -2,7 +2,35 @@
 
 Paste the section below into App Store Connect → App Review Information → Notes
 for every submission. This version directly addresses the Guideline 5.6 rejection
-of build 21.
+of build 23 (and the earlier 5.6 rejections of builds 2 and 21).
+
+---
+
+## Response to Guideline 5.6 (build 1.0 (24))
+
+We have re-audited the app specifically against Guideline 5.6.
+
+1. **Nothing is hidden or review-specific.** The App Store binary contains no
+   debug launch arguments, no reviewer detection, no unlock codes, no remote
+   flags and no feature that appears only after approval. Every screen in the
+   app is reachable from the five tabs with a normal launch.
+2. **The map now shows the provider logo as well as the required OpenStreetMap
+   attribution.** The previous build hid the MapLibre logo; that was the only
+   view hidden anywhere in the UI, and it is now visible. Nothing else in the
+   interface is hidden or conditionally suppressed.
+3. **Screenshots match the shipping app.** They are captured from the same
+   five-tab UI, with no pre-seeded private state: Home, Stories, Places
+   (including the offline map), Survival, Plan and Settings are all reachable in
+   a normal run. A trip shown on the Plan tab is created in the app itself.
+4. **No environment-based differences.** The app behaves identically in every
+   offered region and on every supported device. There is no different content
+   for reviewers, new users, or specific locales.
+5. **No hidden monetisation.** There is no in-app purchase, subscription, promo
+   code, account or gated content of any kind.
+
+If a specific screen or behavior still looks intentionally concealed, please
+name the screen or send a screenshot and we will remove or clarify it
+immediately. We are also glad to join a call and walk through the app live.
 
 ---
 

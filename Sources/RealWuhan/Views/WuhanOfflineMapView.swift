@@ -47,7 +47,9 @@ struct WuhanOfflineMapView: UIViewRepresentable {
         // ODbL requires visible © OpenStreetMap attribution for the tileset.
         // Protomaps' style already carries the attribution string; keep the
         // native button so it stays on screen without custom UI.
-        mapView.logoView.isHidden = true
+        // Keep the provider logo and attribution visible: nothing in the UI may
+        // look hidden or review-specific (Guideline 5.6 feedback).
+        mapView.logoView.isHidden = false
         mapView.delegate = context.coordinator
         context.coordinator.colorScheme = colorScheme
         return mapView
