@@ -13,7 +13,7 @@
 | 仓库 | `/Users/danglei/Documents/vibe coding/iOS/realwuhan-app`（2026-12-11 由 `RealWuhan/` 移入）；`origin` = `Rocktier/realwuhan-app`，`main` |
 | Bundle / ASC | `app.realwuhan.offline`；ASC App ID `6835152760`；Team `7384875SK5` |
 | 1.0 状态 | **`REJECTED`**（Guideline 5.6）；提交单 `cc502d96-c57e-4b5d-ba0e-df3a4c570133` `UNRESOLVED_ISSUES` |
-| Builds | build 23 `18e1dd06` `VALID`；**build 24 已上传**（release run `48813448761`，`Uploaded RealWuhan`，ASC 处理中，尚未在 API 列表出现） |
+| Builds | build 23 `18e1dd06` `VALID`；**build 24 `VALID`**（release run `48813448761`，上传 2026-12-11 07:31 PT；仅记录，未挂包） |
 | 审核沟通 | Resolution Center 已回复（2026-12-11，消息 9）；App Review Notes 已更新（3938/4000 字符） |
 | 代码修复 | `b2c444d`：MapLibre logo 不再隐藏 + 5.6 专项审核说明 + 文档路径修正 |
 | CI | `main` push CI 正常；release 内置断言：release 二进制不得包含 `-UITest` 字符串 |
@@ -167,7 +167,9 @@ npx tsx scripts/generate-content-package.ts
 > 当前 `1.0` 处于 **HOLD（禁止挂包、禁止重提）**，所有新代码严格在独立分支 `feat/1.1-citywalk` 推进，不污染当前 `main` 与 `build 24`。
 
 1. **离线包与 `build 24` 合规预检（零真机依赖）**：
-   - 用 `scripts/asc_api.py` 确认 `build 24` 已处于 `VALID` 状态；复核 `content/v2026.08.08/` 下 `metro.json`、`TripTemplate` 坐标及 `Place.post` slug 关联完整性（无断链、无缺失坐标）。
+   - ✅ `build 24` 已 `VALID`（2026-12-11 07:31 PT）。
+   - ✅ 内容完整性审计（2026-12-12）：101 篇文章 / 40 个地点；`Place.post` 断链 0；地点坐标越界 0；文章图片缺文件 0。
+   - ⚠️ **metro.json 的 39 个站点没有坐标**（只有 id/name/nameZh/lines/landmarks），`Place.metro` 是自由文本。因此「最近地铁站步行距离」按现数据无法实现；需先补站点坐标或改为基于 Place.metro 文案展示。
 2. **`4.3 去套壳 / City Walk` 独立分支预研与编译验证**：
    - 实现 `VisitedStampStore`（三镇本地打卡印章）、`metro.json` 最近地铁站纯离线步行距离计算器、`VoiceCardSheet`（合并 `TaxiCardView` + `AVSpeechSynthesizer`）、以及 `WuhanOfflineMapView` 的 `MLNShapeSource` + `MLNPolylineStyleLayer` 轨迹图层与水平卡片 `flyTo` 联动；本机跑 `xcodegen generate` + `swiftc -parse` 及 CI 编译验证。
 3. **留待 SE 2 到货后拍板**：
