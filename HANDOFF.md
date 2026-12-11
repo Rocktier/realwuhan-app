@@ -124,3 +124,51 @@ npx tsx scripts/generate-content-package.ts
 - ASC: Notes 3938 字符；Resolution Center 消息 9 已发送；**未挂包、未重提**
 - Hold: 等 Gemini 三应用复盘；之后再决定 build 24 是否直接重提
 - Local verify (2026-12-12): `xcodegen generate` OK；`swiftc -parse` 全部 `Sources/` + `Tests/` 无错误；未做 ASC 操作
+
+
+---
+
+## 8. 代码级深度准备包（差异化功能亮点 & 地图/抽屉极致动效 · 2026-12-12 源码审计）
+
+> **红线声明**：当前 `1.0` 处于 **HOLD（禁止挂包、禁止重提）** 等整体复盘与 SE 2 离线验证。以下方案作为 **4.3 去套壳 / 1.1 质感跃升** 的代码级预案，待确认 build 24 提审策略后再决定合入时机。
+
+### A. 严苛审核（5.6 & 4.3 去套壳）与现存结构短板
+
+1. **避免「文章目录 + 通用 POI 地图」套壳感**：
+   - 当前 `PlacesView`（`MLNPointAnnotation` 纯圆点 + `.sheet` 看地址营业时间）叠加 `PlaceDetailView` 底部 `Open in Apple Maps`、`ArticleDetailView` 底部 `Open on realwuhan.com`，容易被严格审核视为网站搬运或通用地图列表。
+   - `TripTemplate.all`（`classic-3-days` / `layover-48h`）与 `metro.json` 目前纯文本/纯列表展示，**未绑定到 `WuhanOfflineMapView` 地图图层**。
+
+### B. 竞品空白功能亮点（直接基于 `wuhan-core.pmtiles` / `TripTemplate` / `metro.json` / `AVSpeechSynthesizer`）
+
+1. **City Walk 离线轨迹图层 + 最近地铁步行接驳（空间化路线）**
+   - **代码方案**：
+     - 在 `WuhanOfflineMapView.swift` 引入 `MLNShapeSource` + `MLNPolylineStyleLayer` 与编号站点图层（`1, 2, 3...`），直接把 `TripTemplate` 的分日步行路线与过江轮渡/长江大桥连线渲染在 `wuhan-core.pmtiles` 离线底图上。
+     - 新增纯离线距离计算器：在 `PlaceDetailView` 基于 `metro.json` 坐标实时算出距离最近地铁站（如步行几百米/约几分钟），彻底替代依赖外部在线地图的体感。
+2. **「街头文化故事点 & 一键救急语音卡」闭环**
+   - **代码方案**：
+     - 利用 `Place.post`（`ContentManifest.swift:167`）已关联 `ArticleSummary` slug 的既有结构，在地图上用差异化图钉标注「有街头故事的地点」（如过早摊点、老租界建筑），点击即可在地图边走边读故事，将 `Stories` 从独立博客列表变成地图上的空间叙事。
+     - 统一封装 `TaxiCardView.swift` 与 `PhrasebookViewModel.speak(_:)`（`AVSpeechSynthesizer` `zh-CN`）为全局可唤起的 `VoiceCardSheet`，在 `PlaceDetailView` 与路线站点卡提供「给司机看 + 现场播报中文点单/问路」一键入口。
+3. **三镇离线手账打卡印章（零账号本地状态）**
+   - **代码方案**：扩展 `FavoritesStore.swift` 增加本地 `VisitedStampStore`（`UserDefaults`），用户到达或手动打卡盖下「汉口 / 武昌 / 汉阳」专属印章，生成「My Wuhan Walk」纯本地离线手账卡片（可导出图片分享），把纯只读指南变成有参与感的探索工具。
+
+### C. 极致动效与地图手势规格
+
+1. **地图 × 底部水平卡片轮播联动 `flyTo`（替代生硬半屏 `.sheet` 遮挡）**：
+   - 在 `PlacesView` / `Plan` 路线地图模式中，用底部横向分页卡片（`ScrollView(.horizontal)` + `.scrollTargetBehavior(.paging)`）替代 `.sheet(item: $previewPlace)`；
+   - 左右滑动切换站点卡片时，同步触发 `mapView.setCamera(..., animated: true)` 平滑 `flyTo` 下一站（自动将目标点相机偏移到屏幕上半区，避开底部卡片高度），选中 pin 增加脉冲放大光环。
+2. **全屏司机卡物理翻转/上推手势**：
+   - `TaxiCardView`（64pt 黑底高对比中文卡）增加顺滑的卡片翻转/下拉手势阻尼关闭与亮度自动提亮（退出恢复），优化街头阳光下向司机展示的真实可用性。
+3. **商业化预留（非大陆游客向）**：
+   - 短期维持纯免费无账号口碑基线；中长期若引入 StoreKit 2，采用**一次性买断深度 City Walk 主题离线路线包（如汉口建筑线 / 过早江湖线 / 东湖骑行线 + 离线手账导出）**，避免低频游客对订阅制的抵触，也杜绝基础攻略收费引发的 4.3 风险。
+
+
+### D. 真机到位前可执行队列（Pre-Device Sprint · 不等 SE 2）
+
+> 当前 `1.0` 处于 **HOLD（禁止挂包、禁止重提）**，所有新代码严格在独立分支 `feat/1.1-citywalk` 推进，不污染当前 `main` 与 `build 24`。
+
+1. **离线包与 `build 24` 合规预检（零真机依赖）**：
+   - 用 `scripts/asc_api.py` 确认 `build 24` 已处于 `VALID` 状态；复核 `content/v2026.08.08/` 下 `metro.json`、`TripTemplate` 坐标及 `Place.post` slug 关联完整性（无断链、无缺失坐标）。
+2. **`4.3 去套壳 / City Walk` 独立分支预研与编译验证**：
+   - 实现 `VisitedStampStore`（三镇本地打卡印章）、`metro.json` 最近地铁站纯离线步行距离计算器、`VoiceCardSheet`（合并 `TaxiCardView` + `AVSpeechSynthesizer`）、以及 `WuhanOfflineMapView` 的 `MLNShapeSource` + `MLNPolylineStyleLayer` 轨迹图层与水平卡片 `flyTo` 联动；本机跑 `xcodegen generate` + `swiftc -parse` 及 CI 编译验证。
+3. **留待 SE 2 到货后拍板**：
+   - 用 SE 2 飞行模式实测 `build 24`（71 层离线底图、`MapLibre logo` 可见性、TTS、4.7 寸小屏），再最终决定是直接挂 `build 24` 重提 `1.0`，还是合入 `feat/1.1-citywalk` 彻底升级后再提审。
