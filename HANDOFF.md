@@ -123,3 +123,4 @@ npx tsx scripts/generate-content-package.ts
 - Commits: `b2c444d`（logo 可见 + 5.6 回复 + 文档路径）
 - ASC: Notes 3938 字符；Resolution Center 消息 9 已发送；**未挂包、未重提**
 - Hold: 等 Gemini 三应用复盘；之后再决定 build 24 是否直接重提
+- Local verify (2026-12-12): `xcodegen generate` OK；`swiftc -parse` 全部 `Sources/` + `Tests/` 无错误；未做 ASC 操作
