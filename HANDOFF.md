@@ -179,7 +179,7 @@ npx tsx scripts/generate-content-package.ts
 
 ### E. 全尺寸安全区与适配审计（2026-12-12 · SE 2 ↔ iPhone 16 Pro Max）
 
-- **P0 遮挡真因（SE 2 真机必先验）**：`PlacesView.swift:160` 与 `PlaceDetailView.swift:271` 对 `WuhanOfflineMapView` 使用 `.ignoresSafeArea(edges: .bottom)`，导致 `MapLibre logoView` 与 `attributionButton`（距底 ~8-12pt）在 SE 2（TabBar 49pt）与 16 Pro Max（TabBar 83pt）上**直接被不透明 TabBar 盖住**。若真机确认被挡，严禁用 build 24 硬重提 5.6，须移除两处 `.ignoresSafeArea(edges: .bottom)` 并将悬浮按钮底距同步收至 `DesignSystem.Space.md`。
+- **✅ SE 2 飞行模式实测结论（2026-12-12）**：底栏 **未遮挡** `MapLibre logoView`（可作为 `build 24` 保留底栏的实机依据）。但大屏（16 Pro Max 83pt TabBar）下 `.ignoresSafeArea(edges: .bottom)` 仍建议在 1.1 中清理，并将悬浮按钮底距收至 `DesignSystem.Space.md`。
 - **P0/P1 裁切与热区清单**（可先在 `feat/1.1-citywalk` 落实）：
   - `PlanTabView.swift:112` `emptyState` 外层缺 `ScrollView`（SE 2 / AX 大字号必裁）。
   - `PlacesView.swift:184` `PlacePreviewSheet` 写死 `.height(280)` + 冗余 `NavigationStack`，大字号必裁 `Open details` 按钮。
