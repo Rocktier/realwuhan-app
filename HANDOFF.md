@@ -184,3 +184,12 @@ npx tsx scripts/generate-content-package.ts
   - `PlanTabView.swift:112` `emptyState` 外层缺 `ScrollView`（SE 2 / AX 大字号必裁）。
   - `PlacesView.swift:184` `PlacePreviewSheet` 写死 `.height(280)` + 冗余 `NavigationStack`，大字号必裁 `Open details` 按钮。
   - `SurvivalView.swift:983` 电话按钮组、`PackingChecklistView.swift:242` 四季横排改用 `FlowLayout`；`SurvivalView:945` / `HomeView:368` 补足 `44×44` 点击热区；`TaxiCardView` 外层补 `ScrollView`；全列表 `Space.xxl + 56`（100pt）底部冗余收窄至 `Space.lg`（24pt）。
+
+
+### F. 下一步交接（2026-12-12）
+
+- **现状**：`main` 保持 `build 24` HOLD（未出新包，故 TestFlight 仍停在旧版）。`feat/1.1-citywalk`（`6ab17c8`）已预修 `PlacesView:160` / `PlaceDetailView:271` 地图安全区遮挡 `logoView` P0、`PlacePreviewSheet` / `PlanTabView` 防裁切并过 `swiftc -parse`。
+- **下一 Agent 执行动作**：
+  1. 让用户在 SE 2 飞行模式实测当前 TestFlight `build 24` 5 Tab 与底部 TabBar 是否遮挡 `MapLibre logoView` / `attributionButton`。
+  2. 若确认遮挡（或用户需先用 TestFlight 对比验证），可从 `feat/1.1-citywalk` 打一个 `build 25`（`gh workflow run release.yml --repo Rocktier/realwuhan-app --ref feat/1.1-citywalk -f build_number=25`）并确认分发给 Internal Testing Group。
+  3. 严禁在用户明确拍板前挂包或重提 `1.0` 至 App Review。
