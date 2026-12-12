@@ -169,7 +169,8 @@ npx tsx scripts/generate-content-package.ts
 1. **离线包与 `build 24` 合规预检（零真机依赖）**：
    - ✅ `build 24` 已 `VALID`（2026-12-11 07:31 PT）。
    - ✅ 内容完整性审计（2026-12-12）：101 篇文章 / 40 个地点；`Place.post` 断链 0；地点坐标越界 0；文章图片缺文件 0。
-   - ⚠️ **metro.json 的 39 个站点没有坐标**（只有 id/name/nameZh/lines/landmarks），`Place.metro` 是自由文本。因此「最近地铁站步行距离」按现数据无法实现；需先补站点坐标或改为基于 Place.metro 文案展示。
+   - ⚠️ **metro.json 的 39 个站点没有坐标**（只有 id/name/nameZh/lines/landmarks），`Place.metro` 是自由文本。因此「最近地铁站步行距离」按现数据无法实现；需先补站点坐标或改为基于 Place.metro 文案展示。OSM/Nominatim 本机网络超时，坐标不能靠临时抓取补齐。
+   - ✅ 2026-12-12（`feat/1.1-citywalk`，`8adf1e3`）：新增 `scripts/audit-content.py`，一条命令校验文章/地点/断链/坐标/图片与地铁坐标缺口；当前 `RESULT: PASS`（仅地铁坐标 WARN）。
 2. **`4.3 去套壳 / City Walk` 独立分支预研与编译验证**：
    - 实现 `VisitedStampStore`（三镇本地打卡印章）、`metro.json` 最近地铁站纯离线步行距离计算器、`VoiceCardSheet`（合并 `TaxiCardView` + `AVSpeechSynthesizer`）、以及 `WuhanOfflineMapView` 的 `MLNShapeSource` + `MLNPolylineStyleLayer` 轨迹图层与水平卡片 `flyTo` 联动；本机跑 `xcodegen generate` + `swiftc -parse` 及 CI 编译验证。
 3. **留待 SE 2 到货后拍板**：
