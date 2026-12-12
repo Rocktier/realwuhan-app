@@ -175,3 +175,12 @@ npx tsx scripts/generate-content-package.ts
    - 实现 `VisitedStampStore`（三镇本地打卡印章）、`metro.json` 最近地铁站纯离线步行距离计算器、`VoiceCardSheet`（合并 `TaxiCardView` + `AVSpeechSynthesizer`）、以及 `WuhanOfflineMapView` 的 `MLNShapeSource` + `MLNPolylineStyleLayer` 轨迹图层与水平卡片 `flyTo` 联动；本机跑 `xcodegen generate` + `swiftc -parse` 及 CI 编译验证。
 3. **留待 SE 2 到货后拍板**：
    - 用 SE 2 飞行模式实测 `build 24`（71 层离线底图、`MapLibre logo` 可见性、TTS、4.7 寸小屏），再最终决定是直接挂 `build 24` 重提 `1.0`，还是合入 `feat/1.1-citywalk` 彻底升级后再提审。
+
+
+### E. 全尺寸安全区与适配审计（2026-12-12 · SE 2 ↔ iPhone 16 Pro Max）
+
+- **P0 遮挡真因（SE 2 真机必先验）**：`PlacesView.swift:160` 与 `PlaceDetailView.swift:271` 对 `WuhanOfflineMapView` 使用 `.ignoresSafeArea(edges: .bottom)`，导致 `MapLibre logoView` 与 `attributionButton`（距底 ~8-12pt）在 SE 2（TabBar 49pt）与 16 Pro Max（TabBar 83pt）上**直接被不透明 TabBar 盖住**。若真机确认被挡，严禁用 build 24 硬重提 5.6，须移除两处 `.ignoresSafeArea(edges: .bottom)` 并将悬浮按钮底距同步收至 `DesignSystem.Space.md`。
+- **P0/P1 裁切与热区清单**（可先在 `feat/1.1-citywalk` 落实）：
+  - `PlanTabView.swift:112` `emptyState` 外层缺 `ScrollView`（SE 2 / AX 大字号必裁）。
+  - `PlacesView.swift:184` `PlacePreviewSheet` 写死 `.height(280)` + 冗余 `NavigationStack`，大字号必裁 `Open details` 按钮。
+  - `SurvivalView.swift:983` 电话按钮组、`PackingChecklistView.swift:242` 四季横排改用 `FlowLayout`；`SurvivalView:945` / `HomeView:368` 补足 `44×44` 点击热区；`TaxiCardView` 外层补 `ScrollView`；全列表 `Space.xxl + 56`（100pt）底部冗余收窄至 `Space.lg`（24pt）。
