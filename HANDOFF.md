@@ -193,3 +193,21 @@ npx tsx scripts/generate-content-package.ts
   1. 让用户在 SE 2 飞行模式实测当前 TestFlight `build 24` 5 Tab 与底部 TabBar 是否遮挡 `MapLibre logoView` / `attributionButton`。
   2. 若确认遮挡（或用户需先用 TestFlight 对比验证），可从 `feat/1.1-citywalk` 打一个 `build 25`（`gh workflow run release.yml --repo Rocktier/realwuhan-app --ref feat/1.1-citywalk -f build_number=25`）并确认分发给 Internal Testing Group。
   3. 严禁在用户明确拍板前挂包或重提 `1.0` 至 App Review。
+
+
+### G. 外国游客离线体验与 UI 极致优化全量诊断（2026-12-12 · 源码审计）
+
+1. **离线状态提示与死胡同（P0）**：
+   - 无网络感知与外链降级：`ArticleDetailView`（`69-76, 123-134, 354-358`）直接 `openURL` 跳 `realwuhan.com`、`PlaceDetailView`（`101-108, 244-261`）直接跳 `maps.apple.com`；飞行模式下点击跳 Safari 报错且不降级到内置 `PlaceOnOfflineMapView`。错误态（`ArticleDetailView:345` / `PlacesView:406` / `SurvivalView:1068`）误用 `wifi.exclamationmark` 图标。
+   - `LocationService`（`72-79`）定位失败静默吞错；`PlacesView:162` 无权限点定位按钮无反应；`"Nearest first"` 置灰不引导去系统设置。
+   - 5 个 ViewModel（`Metro/Phrasebook/FoodGuide/InternetGuide/WeatherGuide`）硬编码 `subdirectory: "content/v2026.08.08"`，未走 `ContentClient` 动态版本探测。
+   - 地图底图缺失时 `WuhanOfflineMapView:123` 降级为空白画布无提示。
+2. **外国游客武汉实战断层（P0/P1）**：
+   - `TaxiCardView`：未自动提亮屏幕（`UIScreen.main.brightness`）、`Speak` 只读地名未读完整中文地址、`Copy` 无「Copied ✓」状态与高德/滴滴提示、缺给司机看的常用短句（打表/不绕路/路边停/扫码付款）。
+   - `SurvivalView` 地铁：`Metro.swift:21` 定义了 `landmarks` 但未渲染；站点不可点选播报/复制；缺买票/刷码/机场线指引。
+   - `Phrasebook`：朗读藏在 `.swipeActions`（`618`）中不可见，缺全屏大字卡展示；`CultureTipsView` 中文短语不能点读。
+   - 导航错误：`OnboardingChecklistView:27` 与 `SurvivalView:411` 的 `"Pay & Money"` 锚点误跳汇率换算器 `currency`，而非微信/支付宝绑卡教学；`EmergencyContactsView:18` 注明武汉美领馆暂停需打北京，但点击仍拨武汉旧号 `027-85557744`。
+   - 重复死代码：`FoodGuideView.swift` / `InternetGuideView.swift` 零引用（功能被复制内联进 `SurvivalView`，且内联版漏了 `.modernListBackground()`）。
+3. **UI 与动效极致升级（对标 Deeplog / Longown）**：
+   - 修复 Bug：`PlanTabView:74` 在 `ScrollView` 内无效 `.swipeActions`；补齐 `SurvivalView:541, 628, 729, 849` 的 `.modernListBackground()`；接通 `CurrencyConverterView` 双向转换 UI；`PackingChecklistView:76` 移除“去下离线短语包”自相矛盾文案。
+   - 质感与动效：`DesignSystem` 新增 `PressScaleButtonStyle(0.97)`、语义 `Haptic`、`.serif` 社论标题与 `.monospacedDigit()`；`WuhanOfflineMapView` 升级 `flyTo` 相机俯冲 + 选中 Pin 脉冲 + 底部横向滑动预览卡组 + `TripDetailView` 离线 Polyline 轨迹；`PlacesView` 列表卡片从 7 层减负为 3 层并做分类吸顶；`OnboardingChecklistView` 增步骤完成反馈与「离线就绪」微提示。
